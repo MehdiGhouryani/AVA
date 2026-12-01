@@ -664,3 +664,14 @@ Next action:
 - `docs/NATIVE_VERIFICATION.json`، `PROJECT_STATE.md` و Progress با نتیجهٔ واقعی ۱۵۵ تست همگام شدند.
 - Task بعدی `062-entry-auth-ui` از حالت blocked به `ready` منتقل شد؛ playbook مستقل آن اضافه شد و قراردادهای ورود صریحاً ثابت ماندند.
 - هیچ APK/AAB یا QA دستگاه واقعی تولید/اجرا نشد؛ این‌ها خارج از گیت خودکار و در صورت نیاز نیازمند مجوز/بازبینی جداگانه‌اند.
+
+
+## ۲۰۲۶-۱۲-۰۱ — آغاز task 062-entry-auth-ui روی main
+
+- Foundation در PR #31 ادغام شد: merge commit `14cc100c45c1aaa0117c4b7fe5a9cddee6625597`.
+- Task `062-entry-auth-ui` از `ready` به `in_progress` منتقل شد.
+- تنها دو فایل محصولی تغییر می‌کنند: `AuthScreens.kt` (scroll در viewport کوتاه، Phone با حداکثر عرض 520dp و SoftCard، OTP با hero/panel واکنش‌گرا) و `JourneyUiTest.kt` (تست واقعی Onboarding → Phone → OTP در 390×640dp با fontScale=1.3).
+- این دو فایل از پیش‌نویس R02 به‌صورت انتخابی منتقل شدند؛ تغییرات Foundation تکراری یا تغییرات بیرون از task منتقل نشدند.
+- Auth invariants: Route، AvaViewModel، MockAuthRepository، validation، consent action، OTP timer/lock/resend، focus logic، permission، network و محتوا دست‌نخورده می‌مانند.
+- Native source count اکنون 156 است (155 پس از Foundation + یک Journey test). CI هنوز اجرا نشده؛ نتیجهٔ 156 تست تا دریافت گزارش XML اعلام نمی‌شود.
+- Next: CI روی `main`، رفع هر شکست فقط در allowedPaths، سپس ثبت 156-test result و بستن task با شواهد.

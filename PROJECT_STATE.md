@@ -17,8 +17,9 @@
 
 - نسخهٔ Native: **۰٫۶٫۱** · versionCode **۱۶** · minSdk **۲۶** · targetSdk **۳۵**.
 - دامنهٔ محتوای توسعه: ۱ سطح، ۳ واحد، ۶ درس، ۱۷ فعالیت، ۲ قصه و ۹ صفحه؛ `approvedForRelease=false`.
-- تعداد تست‌های Native در سورس: **۱۵۵**.
+- تعداد تست‌های Native در سورس: **۱۵۶**.
 - رشته‌های Android تولیدی: **۲۹۵**.
+- شمار سورس Native پس از افزودن Journey regression در task `062-entry-auth-ui` به **۱۵۶** رسیده است؛ اجرای ۱۵۶ تست و lint برای این commit در CI جاری تأیید خواهد شد.
 - آخرین CI سبز روی `main`: [run 46623685587](https://github.com/MehdiGhouryani/AVA/actions/runs/46623685587)، commit `bb952ffba1efd61cad604fbd1e830450d25fb65e`، تاریخ **۲۰۲۶-۱۲-۰۱**.
 - آخرین اجرای Native روی main: **۱۵۴ تست واقعی، ۰ شکست، ۰ خطا، ۰ skip**؛ `testDebugUnitTest` و `lintDebug` هر دو موفق با AGP 9.3.1، Gradle 9.7.0، Kotlin داخلی AGP، Compose plugin 2.4.21، JDK 17، SDK Platform 35 و Build Tools 36.0.0.
 - CI برش Foundation در PR #31: [run 46644124125](https://github.com/MehdiGhouryani/AVA/actions/runs/46644124125) — **۱۵۵ تست واقعی، ۰ شکست، ۰ خطا، ۰ skip**؛ `lintDebug`، Sync منابع، audit، build وب و CMS همگی موفق.
@@ -31,7 +32,7 @@
 ## گیت‌ها و کارهای باز
 
 - `061-db-s3-integration`: آماده در هارنس؛ نیازمند محیط واقعی Docker/PostgreSQL/object storage.
-- `062-entry-auth-ui`: آماده در هارنس؛ task بعدی UI، بدون دست‌زدن به منطق mock-auth.
+- `062-entry-auth-ui`: در حال اجرا روی `main`؛ فقط چیدمان واکنش‌گرا و Journey regression، بدون دست‌زدن به منطق mock-auth.
 - `080-account-privacy-operations`: آماده در هارنس.
 - بازبین آموزشی، حقوق صوت و QA دسترس‌پذیری/دستگاه، گیت انسانی‌اند و عامل خودکار حق بستن آن‌ها را ندارد.
 - فازهای CMS و offline sync تا رفع dependencyهایشان مسدود می‌مانند.
