@@ -176,10 +176,9 @@ private val PersianDigits=VisualTransformation { value -> TransformedText(Annota
                     color=AvaColors.cream,
                     shadowElevation=AvaElevation.sheet
                 ) {
-                    BoxWithConstraints(Modifier.fillMaxSize()) {
+                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                         Column(
                             Modifier.widthIn(max=520.dp).fillMaxWidth()
-                                .align(Alignment.TopCenter)
                                 .verticalScroll(rememberScrollState())
                                 .padding(horizontal=AvaSpacing.page,vertical=if(compact)AvaSpacing.sm else AvaSpacing.lg),
                             horizontalAlignment=Alignment.CenterHorizontally,
