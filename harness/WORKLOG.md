@@ -636,7 +636,7 @@ Next action:
 - Baseline: `main` @ `a9e10b2eecbd6cea4d3f506d1917dc0dcb7e584c`.
 - علت بازپایه‌گذاری: شاخهٔ قبلی `phase-062-r01-ui-foundation` نسبت به main جاری ۳۱ commit عقب بود و برای HEAD آن اجرای CI پیدا نشد؛ PR #3 نیز تغییرات Foundation و Entry/Auth را در یک شاخهٔ واگرا ترکیب کرده بود.
 - فقط فایل‌های برش Foundation از شاخهٔ قبلی انتخاب و روی tree آخرین main قرار گرفتند؛ commitهای قدیمی و تغییرات Auth جداگانه cherry-pick نشدند.
-- محدودهٔ سورس: `AvaUI.kt`، wrapperهای `ui/screens/Components.kt)، گالری و تست کامپوننت، نگاشت generated `Art.kt`، منبع/خروجی VectorDrawable تزئینی Onboarding، manifest دارایی‌ها و پشتیبانی audit از ابعاد VectorDrawable.
+- محدودهٔ سورس: `AvaUI.kt`، wrapperهای `ui/screens/Components.kt`، گالری و تست کامپوننت، نگاشت generated `Art.kt`، منبع/خروجی VectorDrawable تزئینی Onboarding، manifest دارایی‌ها و پشتیبانی audit از ابعاد VectorDrawable.
 - مستندات و Harness: inventory صد‌موردی UI غیرآموزشی، playbook، task `062-uiux-foundation`، Design System، Project Map، Docs index، Progress و Worklog.
 - تغییر `AuthScreens.kt` صرفاً جایگزینی تزئین قدیمی Onboarding با asset اختصاصیِ ثبت‌شده در manifest است؛ قرارداد ورود mock، کد آزمایشی، validation، OTP و navigation تغییر نمی‌کند.
 - **read in code:** مسیر فایل‌های تولیدی با manifest و منبع public بررسی شد؛ کپی drawable اندروید همان فایل VectorDrawable ثبت‌شده در public است. تست regression wrapperهای قدیمی و حالت‌های فعال/غیرفعال AvaMenuRow به سورس افزوده شده است.
