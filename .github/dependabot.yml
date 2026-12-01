@@ -8,9 +8,6 @@ updates:
       time: "06:00"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 3
-    labels:
-      - dependencies
-      - ci
     groups:
       github-actions:
         patterns:
@@ -28,8 +25,6 @@ updates:
       time: "06:00"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 3
-    labels:
-      - dependencies
     groups:
       vite-toolchain:
         patterns:
@@ -48,8 +43,6 @@ updates:
       time: "06:00"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 3
-    labels:
-      - dependencies
     groups:
       payload-framework:
         patterns:
@@ -70,8 +63,6 @@ updates:
       time: "06:00"
       timezone: "Etc/UTC"
     open-pull-requests-limit: 3
-    labels:
-      - dependencies
     groups:
       android-build-toolchain:
         patterns:
