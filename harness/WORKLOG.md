@@ -642,3 +642,12 @@ Next action:
 - **read in code:** مسیر فایل‌های تولیدی با manifest و منبع public بررسی شد؛ کپی drawable اندروید همان فایل VectorDrawable ثبت‌شده در public است. تست regression wrapperهای قدیمی و حالت‌های فعال/غیرفعال AvaMenuRow به سورس افزوده شده است.
 - **Not run:** در زمان ساخت این commit هیچ فرمان محلی Harness، Sync، audit، Gradle، unit test یا lint اجرا نشده است. گزارش موفقیت فقط پس از اجرای گیت‌های همین شاخه/PR ثبت می‌شود.
 - Next action: اجرای CI روی PR این برش؛ در صورت شکست، اصلاح فقط در `allowedPaths` و ثبت خروجی واقعی، سپس بازبینی مستقل diff پیش از ادغام.
+
+
+## ۲۰۲۶-۱۲-۰۱ — رفع snapshot mismatch در CI فاز Foundation
+
+- CI run `46643591811` شکست audit را در `scripts/check-docs.py` نشان داد: یک تست regression جدید در `AvaComponentsTest.kt` تعداد annotationهای سورس را از ۱۵۴ به ۱۵۵ رسانده بود، اما snapshot `PROJECT_STATE.md` هنوز ۱۵۴ ثبت می‌کرد.
+- قرارداد تست و رفتار محصول مشکل نداشت؛ audit همهٔ گیت‌های content، audio، CMS prototype، Harness و bundle را تا پیش از docs consistency با موفقیت گذراند.
+- `PROJECT_STATE.md` به شمار سورس ۱۵۵ به‌روزرسانی شد و مقدار ۱۵۴ در توصیف آخرین CI روی main حفظ شد؛ چون آن CI واقعاً پیش از افزودن این تست اجرا شده بود.
+- برای هم‌راستایی scope، مسیر دقیق `PROJECT_STATE.md` به `allowedPaths` همان task Foundation افزوده شد؛ دامنهٔ تغییر محصول گسترده نشد.
+- CI شکست‌خورده به‌عنوان موفق گزارش نمی‌شود؛ push بعدی باید تمام jobها را از نو اجرا کند.
