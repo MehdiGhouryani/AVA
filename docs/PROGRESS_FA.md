@@ -367,3 +367,15 @@ Payload برای prototype از حالت ADR خارج و به سورس اجرا�
 - Journey regression مسیر Onboarding → Phone → OTP را در 390×640dp و fontScale=1.3 پوشش می‌دهد.
 - منطق mock-auth، validation، consent action، OTP و navigation تغییر نکرده است.
 - شمار تست‌های Native در سورس 156 است؛ نتیجهٔ اجرا در CI همین commit بررسی می‌شود.
+
+
+## تکمیل responsive Entry/Auth — ۲۰۲۶-۱۲-۰۱
+
+- Task `062-entry-auth-ui` روی main تکمیل شد.
+- CI run `46654375451` روی commit `f796658618d1e363443d0b89a3c8d8544a5f083e`: هر چهار job موفق.
+- Native: **۱۵۶ تست، ۰ شکست، ۰ خطا، ۰ skip**؛ `lintDebug` و resource sync موفق.
+- Journey تازه مسیر Onboarding → Phone → OTP را در 390×640dp با fontScale=1.3 اجرا می‌کند.
+- audit/Harness (۱۶ task در ۵ phase، صفر مشکل docs)، build وب و CMS نیز موفق شدند.
+- خطای lint یک BoxWithConstraints اضافی بود؛ با Box هم‌تراز TopCenter جایگزین شد و اجرای بعدی lint سبز شد.
+- Route/state، منطق mock-auth، validation، OTP و محتوای آموزشی تغییر نکردند. QA دستگاه/TalkBack، human review آموزشی و حقوق صوت همچنان بازند.
+- task بعدیِ آماده در فاز integration: `061-db-s3-integration`.

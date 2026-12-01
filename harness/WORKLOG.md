@@ -675,3 +675,17 @@ Next action:
 - Auth invariants: Route، AvaViewModel، MockAuthRepository، validation، consent action، OTP timer/lock/resend، focus logic، permission، network و محتوا دست‌نخورده می‌مانند.
 - Native source count اکنون 156 است (155 پس از Foundation + یک Journey test). CI هنوز اجرا نشده؛ نتیجهٔ 156 تست تا دریافت گزارش XML اعلام نمی‌شود.
 - Next: CI روی `main`، رفع هر شکست فقط در allowedPaths، سپس ثبت 156-test result و بستن task با شواهد.
+
+
+## ۲۰۲۶-۱۲-۰۱ — تکمیل task 062-entry-auth-ui روی main
+
+- پیاده‌سازی responsive Entry/Auth مستقیماً روی `main` انجام شد؛ دو فایل محصولی `AuthScreens.kt` و `JourneyUiTest.kt` تغییر کردند.
+- Onboarding در viewport کوتاه و فونت بزرگ scroll می‌شود؛ Phone با حداکثر عرض 520dp و فرم SoftCard گروه‌بندی شده؛ OTP hero/panel در حالت compact و متن بزرگ متناسب‌تر است.
+- Journey regression واقعی مسیر Onboarding → Phone → OTP را در 390×640dp با fontScale=1.3 طی می‌کند؛ hint ورود آزمایشی، consent، legal links، شماره و OTP را بررسی می‌کند.
+- CI نهایی `46654375451` روی commit `f796658618d1e363443d0b89a3c8d8544a5f083e`: هر چهار job موفق.
+- Native: **156 JUnit tests، 0 failures، 0 errors، 0 skipped**؛ `lintDebug` = `BUILD SUCCESSFUL`.
+- اولین lint همین برش یک error واقعی `UnusedBoxWithConstraintsScope` در پنل OTP نشان داد؛ scope اضافی به Box ساده با alignment برابر TopCenter تبدیل شد. تست‌ها سبز ماندند و lint در اجرای بعدی موفق شد.
+- Resource sync، full audit/Harness (16 tasks در 5 phases؛ docs check صفر مشکل)، build وب و CMS frozen install/typecheck/tests/build همگی موفق.
+- هیچ Route، ViewModel، reducer، MockAuthRepository، phone validation، consent action، OTP timer/lock/resend/focus، permission، network یا محتوای آموزشی تغییر نکرد.
+- هیچ APK/AAB یا QA دستگاه واقعی اجرا/تولید نشد.
+- وضعیت task در Harness به `completed` تغییر کرد؛ task بعدی قابل انتخاب، `061-db-s3-integration` است (نیازمند Docker/DB/MinIO واقعی).

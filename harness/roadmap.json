@@ -203,7 +203,7 @@
         "Sync منابع، audit پروژه، تست‌های Native و lint روی commit نهایی موفق باشند."
       ],
       "tasks": [
-                {
+        {
           "id": "062-uiux-foundation",
           "titleFa": "اتصال دیزاین‌سیستم R01، کامپوننت‌های مشترک و دارایی‌های پایه",
           "priority": "P0",
@@ -267,13 +267,12 @@
               ]
             }
           ]
-        }
-      ,
-                {
+        },
+        {
           "id": "062-entry-auth-ui",
           "titleFa": "بازطراحی واکنش‌گرای ورود، شماره‌تلفن و OTP",
           "priority": "P0",
-          "status": "in_progress",
+          "status": "completed",
           "automationAllowed": true,
           "dependsOn": [
             "062-uiux-foundation"
@@ -291,7 +290,8 @@
             "android/app/src/test/java/com/ava/reading/JourneyUiTest.kt",
             "docs/**",
             "harness/**",
-            "PROJECT_STATE.md"
+            "PROJECT_STATE.md",
+            "docs/NATIVE_VERIFICATION.json"
           ],
           "acceptance": [
             "Onboarding در ارتفاع کوتاه و fontScale بزرگ بدون حذف CTA قابل اسکرول باشد.",
@@ -307,7 +307,8 @@
             "docs/NATIVE_VERIFICATION.json",
             "PROJECT_STATE.md",
             "harness/WORKLOG.md",
-            "docs/design/UI_UX_BACKLOG_NON_LESSON_FA.md"
+            "docs/design/UI_UX_BACKLOG_NON_LESSON_FA.md",
+            "harness/roadmap.json"
           ],
           "gates": [
             {

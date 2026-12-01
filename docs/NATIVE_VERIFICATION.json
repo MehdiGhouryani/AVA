@@ -4,9 +4,9 @@
   "date": "2026-12-01",
   "delivery": "final source package; APK explicitly authorized but environment-blocked",
   "provenance": "Continued from AVA 0.6.0; prior progress and verification preserved under docs/history.",
-  "latestCommand": "./gradlew testDebugUnitTest --no-daemon --stacktrace; JUnit XML summary parser -> 155 tests, 0 failures, 0 errors, 0 skipped; ./gradlew lintDebug --no-daemon --stacktrace (cwd android; AGP 9.3.1; Gradle 9.7.0; Kotlin built into AGP; Compose compiler plugin 2.4.21; Temurin JDK 17.0.21; Android SDK Platform 35; Build Tools 36.0.0; PR #31 CI run 46644124125)",
-  "latestResult": "2026-12-01 — PR #31 Foundation CI run 46644124125 on commit 69024b1102e2fca80281428433f187e94b4bcbb0: all 4 jobs succeeded. Native testDebugUnitTest: 155 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug BUILD SUCCESSFUL. Resource sync --check and full repository audit passed; Harness validated 15 tasks across 5 phases; root web build and Payload CMS frozen install/typecheck/tests/build all succeeded. No APK/AAB was built. The final docs-only task-status update is validated again by the subsequent CI run.",
-  "nativeTestCount": 155,
+  "latestCommand": "python3 scripts/sync-android-resources.py --check; python3 scripts/audit-project.py; ./gradlew testDebugUnitTest --no-daemon --stacktrace; JUnit XML summary parser -> 156 tests, 0 failures, 0 errors, 0 skipped; ./gradlew lintDebug --no-daemon --stacktrace (cwd android; AGP 9.3.1; Gradle 9.7.0; Kotlin built into AGP; Compose compiler plugin 2.4.21; Temurin JDK 17.0.21; Android SDK Platform 35; Build Tools 36.0.0; main CI run 46654375451)",
+  "latestResult": "2026-12-01 — main CI run 46654375451 on commit f796658618d1e363443d0b89a3c8d8544a5f083e: all 4 jobs succeeded. Native testDebugUnitTest: 156 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug BUILD SUCCESSFUL. Resource sync and full repository audit passed; Harness validated 16 tasks across 5 phases and docs check reported 0 problems. Root web prototype build and Payload CMS frozen install/typecheck/tests/build succeeded. The first lint attempt on the prior commit exposed UnusedBoxWithConstraintsScope in the OTP sheet; the unused inner constraint scope was replaced with a Box preserving TopCenter alignment, then all gates passed. No APK/AAB was built.",
+  "nativeTestCount": 156,
   "nativeTestsExecuted": true,
   "nativeTestSources": [
     {
@@ -66,8 +66,8 @@
     },
     {
       "name": "JourneyUiTest",
-      "tests": 4,
-      "execution": "passed 2026-11-07 on the owner's Windows machine (fresh --rerun-tasks gate: 143 tests, 0 failures); journey tests with the real ViewModel"
+      "tests": 5,
+      "execution": "Four established end-to-end journeys plus the new compact large-text entry/auth Journey; passed 2026-12-01 in main CI run 46654375451 as part of 156 JUnit tests, 0 failures, 0 errors, 0 skipped."
     },
     {
       "name": "WidthsUiTest",
@@ -87,12 +87,12 @@
     "cmsContract": "passed: 6 roles, 5 separation rules, 3 Payload-shaped spike records and 4 publication blockers",
     "payloadPrototype": "passed: exact 3.92.1 dependency set, generated types, production build, 5 collections, 6 roles and 18/18 domain tests; source inspection and delivery-ready release gates are fail-closed",
     "payloadInfrastructure": "not executed: PostgreSQL/MinIO compose is present but Docker is unavailable in this environment",
-    "codingAgentHarness": "passed: 14 tasks across 4 phases, acyclic dependencies, scoped paths, allowlisted commands and non-automatable human gates",
+    "codingAgentHarness": "passed: 16 tasks across 5 phases, acyclic dependencies, scoped paths, allowlisted commands and non-automatable human gates; docs check 0 problems.",
     "bundleCompiler": "passed: deterministic byte-identical compile, valid verify and tamper rejection",
     "strictJson": "passed: 76 JSON files; duplicate object keys rejected by release validators",
     "python": "passed: compile validation",
     "uiContentBoundary": "passed static audit: zero direct Catalog reads in production screens",
-    "nativeUnitAndCompose": "passed 2026-11-07 on the owner's Windows machine (fresh --rerun-tasks gate, all 38 tasks re-executed, 13 XML files dated 2026-11-07): gradlew.bat testDebugUnitTest lintDebug --rerun-tasks -Pkotlin.compiler.execution.strategy=in-process --no-daemon -> 143 tests, 0 failures, 0 errors; lint BUILD SUCCESSFUL (JDK 17.0.20.1, Gradle 8.11.1, SDK D:/SDK); first real run was 2026-11-06 (140 tests, then 143 with the audio playback tests). R01 design-system increment 2026-11-11: same gate -> 154 tests (143 + 11 AvaComponentsTest), 0 failures, 0 errors; lint BUILD SUCCESSFUL + 2026-12-01 final CI run 46623685587 on main: AGP 9.3.1, Gradle 9.7.0, built-in Kotlin, Compose plugin 2.4.21, JDK 17, SDK Platform 35/Build Tools 36.0.0; 154 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug BUILD SUCCESSFUL. + 2026-12-01 PR #31 CI run 46644124125 on commit 69024b1102e2fca80281428433f187e94b4bcbb0: 155 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug BUILD SUCCESSFUL.",
+    "nativeUnitAndCompose": "passed 2026-11-07 on the owner's Windows machine (fresh --rerun-tasks gate, all 38 tasks re-executed, 13 XML files dated 2026-11-07): gradlew.bat testDebugUnitTest lintDebug --rerun-tasks -Pkotlin.compiler.execution.strategy=in-process --no-daemon -> 143 tests, 0 failures, 0 errors; lint BUILD SUCCESSFUL (JDK 17.0.20.1, Gradle 8.11.1, SDK D:/SDK); first real run was 2026-11-06 (140 tests, then 143 with the audio playback tests). R01 design-system increment 2026-11-11: same gate -> 154 tests (143 + 11 AvaComponentsTest), 0 failures, 0 errors; lint BUILD SUCCESSFUL + 2026-12-01 final CI run 46623685587 on main: AGP 9.3.1, Gradle 9.7.0, built-in Kotlin, Compose plugin 2.4.21, JDK 17, SDK Platform 35/Build Tools 36.0.0; 154 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug BUILD SUCCESSFUL. + 2026-12-01 PR #31 CI run 46644124125 on commit 69024b1102e2fca80281428433f187e94b4bcbb0: 155 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug BUILD SUCCESSFUL. + 2026-12-01 main CI run 46654375451 on commit f796658618d1e363443d0b89a3c8d8544a5f083e: 156 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug BUILD SUCCESSFUL.",
     "apkBuild": "not attempted: no APK/AAB requested (source-only increment); Gradle run is blocked in this sandbox by other_tcp Deny",
     "finalSourceHygiene": "passed: canonical paths documented; cache, node_modules, local SDK paths, secrets, keystores, APK/AAB and build outputs excluded from source ZIP",
     "manifestPermissions": "passed: no INTERNET or RECORD_AUDIO permission",
@@ -421,10 +421,40 @@
       "errors": 0,
       "skipped": 0,
       "apkBuilt": false
+    },
+    {
+      "date": "2026-12-01",
+      "workflow": "AVA repository quality",
+      "runId": 46654375451,
+      "commit": "f796658618d1e363443d0b89a3c8d8544a5f083e",
+      "runner": "ubuntu-latest",
+      "java": "Temurin 17.0.21",
+      "androidGradlePlugin": "9.3.1",
+      "gradle": "9.7.0",
+      "kotlinMode": "AGP built-in Kotlin",
+      "kotlinComposePlugin": "2.4.21",
+      "androidPlatform": "35",
+      "buildTools": "36.0.0",
+      "commands": [
+        "python3 scripts/sync-android-resources.py --check",
+        "python3 scripts/audit-project.py",
+        "./gradlew testDebugUnitTest --no-daemon --stacktrace",
+        "JUnit XML summary parser",
+        "./gradlew lintDebug --no-daemon --stacktrace",
+        "npm ci && npm run build",
+        "pnpm install --frozen-lockfile && pnpm typecheck && pnpm test && pnpm build"
+      ],
+      "result": "success",
+      "junitCountCaptured": true,
+      "testCount": 156,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "apkBuilt": false
     }
   ],
-  "latestMainCommit": "bb952ffba1efd61cad604fbd1e830450d25fb65e",
-  "latestCiRun": 46623685587,
+  "latestMainCommit": "f796658618d1e363443d0b89a3c8d8544a5f083e",
+  "latestCiRun": 46654375451,
   "latestPullRequestCiRun": 46644124125,
   "latestPullRequestCommit": "69024b1102e2fca80281428433f187e94b4bcbb0"
 }
