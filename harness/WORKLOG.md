@@ -628,3 +628,39 @@ Next action:
 - Tree: 539 entries، 441 blobs، 98 trees؛ 17 duplicate groups از mirrorهای عمدی asset/font.
 - Not run: APK/AAB، PostgreSQL/MinIO integration، device/TalkBack QA و human approval. هیچ UI/art/content canonical تغییر نکرد.
 - Documentation restoration: محتوای کامل `docs/PROGRESS_FA.md`، `docs/REPOSITORY_HYGIENE_AUDIT_FA.md` و `harness/WORKLOG.md` از snapshot سالم `1c9b8b35e426321ac58c5a443f42ad9ac03794a3` بازیابی شد؛ بخش‌های افزودهٔ قبلی حفظ و snapshot نهایی به انتهای آن‌ها اضافه شد.
+
+
+## ۲۰۲۶-۱۲-۰۱ — بازپایه‌گذاری انتخابی Foundation UI روی main جاری
+
+- Task ID: `062-uiux-foundation`؛ شاخهٔ کاری: `phase-062-foundation-rebase`.
+- Baseline: `main` @ `a9e10b2eecbd6cea4d3f506d1917dc0dcb7e584c`.
+- علت بازپایه‌گذاری: شاخهٔ قبلی `phase-062-r01-ui-foundation` نسبت به main جاری ۳۱ commit عقب بود و برای HEAD آن اجرای CI پیدا نشد؛ PR #3 نیز تغییرات Foundation و Entry/Auth را در یک شاخهٔ واگرا ترکیب کرده بود.
+- فقط فایل‌های برش Foundation از شاخهٔ قبلی انتخاب و روی tree آخرین main قرار گرفتند؛ commitهای قدیمی و تغییرات Auth جداگانه cherry-pick نشدند.
+- محدودهٔ سورس: `AvaUI.kt`، wrapperهای `ui/screens/Components.kt`، گالری و تست کامپوننت، نگاشت generated `Art.kt`، منبع/خروجی VectorDrawable تزئینی Onboarding، manifest دارایی‌ها و پشتیبانی audit از ابعاد VectorDrawable.
+- مستندات و Harness: inventory صد‌موردی UI غیرآموزشی، playbook، task `062-uiux-foundation`، Design System، Project Map، Docs index، Progress و Worklog.
+- تغییر `AuthScreens.kt` صرفاً جایگزینی تزئین قدیمی Onboarding با asset اختصاصیِ ثبت‌شده در manifest است؛ قرارداد ورود mock، کد آزمایشی، validation، OTP و navigation تغییر نمی‌کند.
+- **read in code:** مسیر فایل‌های تولیدی با manifest و منبع public بررسی شد؛ کپی drawable اندروید همان فایل VectorDrawable ثبت‌شده در public است. تست regression wrapperهای قدیمی و حالت‌های فعال/غیرفعال AvaMenuRow به سورس افزوده شده است.
+- **Not run:** در زمان ساخت این commit هیچ فرمان محلی Harness، Sync، audit، Gradle، unit test یا lint اجرا نشده است. گزارش موفقیت فقط پس از اجرای گیت‌های همین شاخه/PR ثبت می‌شود.
+- Next action: اجرای CI روی PR این برش؛ در صورت شکست، اصلاح فقط در `allowedPaths` و ثبت خروجی واقعی، سپس بازبینی مستقل diff پیش از ادغام.
+
+
+## ۲۰۲۶-۱۲-۰۱ — رفع snapshot mismatch در CI فاز Foundation
+
+- CI run `46643591811` شکست audit را در `scripts/check-docs.py` نشان داد: یک تست regression جدید در `AvaComponentsTest.kt` تعداد annotationهای سورس را از ۱۵۴ به ۱۵۵ رسانده بود، اما snapshot `PROJECT_STATE.md` هنوز ۱۵۴ ثبت می‌کرد.
+- قرارداد تست و رفتار محصول مشکل نداشت؛ audit همهٔ گیت‌های content، audio، CMS prototype، Harness و bundle را تا پیش از docs consistency با موفقیت گذراند.
+- `PROJECT_STATE.md` به شمار سورس ۱۵۵ به‌روزرسانی شد و مقدار ۱۵۴ در توصیف آخرین CI روی main حفظ شد؛ چون آن CI واقعاً پیش از افزودن این تست اجرا شده بود.
+- برای هم‌راستایی scope، مسیر دقیق `PROJECT_STATE.md` به `allowedPaths` همان task Foundation افزوده شد؛ دامنهٔ تغییر محصول گسترده نشد.
+- CI شکست‌خورده به‌عنوان موفق گزارش نمی‌شود؛ push بعدی باید تمام jobها را از نو اجرا کند.
+
+
+## ۲۰۲۶-۱۲-۰۱ — تکمیل Foundation UI فاز ۰۶۲ و آماده‌سازی برش Entry/Auth
+
+- Task `062-uiux-foundation` پس از اجرای واقعی تمام گیت‌ها به `completed` رسید.
+- PR #31 / CI run `46644124125` روی commit `69024b1102e2fca80281428433f187e94b4bcbb0`: هر چهار job موفق.
+- Android: `testDebugUnitTest` = **۱۵۵ JUnit tests، ۰ failure، ۰ error، ۰ skipped**؛ `lintDebug` = `BUILD SUCCESSFUL`.
+- Resource Sync: `python3 scripts/sync-android-resources.py --check` موفق؛ audit کامل و Harness (۱۵ task در ۵ phase) موفق؛ وب و CMS typecheck/tests/build موفق.
+- یک تست تازه در `AvaComponentsTest`، پل سازگاری wrapperهای قدیمی به Foundation و منوی قابل‌دسترس را پوشش می‌دهد؛ شمار این کلاس ۱۲ و مجموع سورس/اجرا ۱۵۵ شد.
+- هیچ route/state، منطق mock-auth، validation، OTP، permission، dependency، محتوای آموزشی یا شناسهٔ محتوا تغییر نکرد. onboarding فقط artwork تزئینی اختصاصی ثبت‌شده در manifest را مصرف می‌کند.
+- `docs/NATIVE_VERIFICATION.json`، `PROJECT_STATE.md` و Progress با نتیجهٔ واقعی ۱۵۵ تست همگام شدند.
+- Task بعدی `062-entry-auth-ui` از حالت blocked به `ready` منتقل شد؛ playbook مستقل آن اضافه شد و قراردادهای ورود صریحاً ثابت ماندند.
+- هیچ APK/AAB یا QA دستگاه واقعی تولید/اجرا نشد؛ این‌ها خارج از گیت خودکار و در صورت نیاز نیازمند مجوز/بازبینی جداگانه‌اند.

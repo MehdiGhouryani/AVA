@@ -329,3 +329,32 @@ Payload برای prototype از حالت ADR خارج و به سورس اجرا�
 - Dependabot config اصلاح شد تا labelهای تعریف‌نشدهٔ `dependencies` و `ci` را درخواست نکند؛ گروه‌بندی toolchain و سقف PRها حفظ شد.
 - فقط PR #3 مربوط به UI/Entry/Auth باز مانده؛ در این فاز merge نشد. PRهای ناسازگار TypeScript/Android قدیمی بسته شدند؛ Compose BOM جدید که به compileSdk 37.1 نیاز داشت نیز تا تصمیم مستقل پلتفرم بسته ماند.
 - هویت Living Garden، UI، artwork، محتوای canonical و رفتار محصول دست‌نخورده ماند. APK/AAB، integration واقعی DB/S3، QA دستگاه و human review اجرا نشدند.
+
+
+## شروع Foundation فاز ۰۶۲ روی شاخهٔ تازه — ۲۰۲۶-۱۲-۰۱
+
+- Task ID: `062-uiux-foundation` · وضعیت: `in_progress`.
+- Baseline: `main` @ `a9e10b2eecbd6cea4d3f506d1917dc0dcb7e584c`.
+- Working branch: `phase-062-foundation-rebase`.
+- برش R01 فقط به‌صورت انتخابی از شاخهٔ قدیمی برداشته شد: اتصال wrapperهای موجود به AvaUI، افزودن AvaMenuRow، پوشش حالت‌های منو در گالری/تست و ثبت/اعتبارسنجی VectorDrawable تزئینی Onboarding.
+- تغییر مسیر، ViewModel، reducer، محتوای آموزشی، شناسه‌ها، مجوزها، وابستگی‌ها یا منطق احراز هویت جزو این برش نیست.
+- وضعیت تکمیل اعلام نمی‌شود تا Sync، audit، تست‌های Native و lint روی همین شاخه/commit اجرا و نتیجه ثبت شوند.
+- اجرا نشده در زمان ثبت این یادداشت: `harness.py validate/status/next`، `sync-android-resources.py --check`، `audit-project.py` و Gradle gates. نتیجهٔ CI شاخه پس از بازشدن PR جداگانه ثبت خواهد شد.
+
+
+## اصلاح snapshot تعداد تست‌ها در PR Foundation — ۲۰۲۶-۱۲-۰۱
+
+- یک تست regression برای اتصال wrapperهای قدیمی به Foundation اضافه شد؛ بنابراین تعداد annotationهای Native در سورس از ۱۵۴ به ۱۵۵ رسید.
+- عدد ۱۵۴ در سند وضعیت به ۱۵۵ به‌روزرسانی شد؛ نتیجهٔ اجرای CI قبلی main همچنان با عدد ۱۵۴ و تاریخ خودش باقی ماند.
+- نتیجهٔ تست ۱۵۵تایی فقط پس از تکمیل CI شاخهٔ PR #31 قابل اعلام است.
+
+
+## تکمیل Foundation UI فاز ۰۶۲ — ۲۰۲۶-۱۲-۰۱
+
+- Task `062-uiux-foundation` پس از CI واقعی PR #31 تکمیل شد.
+- CI run `46644124125` روی commit `69024b1102e2fca80281428433f187e94b4bcbb0`: هر چهار job موفق.
+- Native: **۱۵۵ تست، ۰ شکست، ۰ خطا، ۰ skip**؛ `lintDebug` و resource sync موفق.
+- Audit کامل repository/Harness، build وب و Payload CMS typecheck/tests/build نیز موفق شدند.
+- `PROJECT_STATE.md` و `docs/NATIVE_VERIFICATION.json` شمار تست و نتیجهٔ واقعی را ثبت کردند.
+- task بعدی `062-entry-auth-ui` با dependency تکمیل‌شده اکنون `ready` است؛ تنها layout و responsive behavior را تغییر می‌دهد و منطق mock-auth/OTP ثابت می‌ماند.
+- هیچ APK/AAB یا QA دستگاه واقعی انجام نشد.
