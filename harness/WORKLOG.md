@@ -628,3 +628,17 @@ Next action:
 - Tree: 539 entries، 441 blobs، 98 trees؛ 17 duplicate groups از mirrorهای عمدی asset/font.
 - Not run: APK/AAB، PostgreSQL/MinIO integration، device/TalkBack QA و human approval. هیچ UI/art/content canonical تغییر نکرد.
 - Documentation restoration: محتوای کامل `docs/PROGRESS_FA.md`، `docs/REPOSITORY_HYGIENE_AUDIT_FA.md` و `harness/WORKLOG.md` از snapshot سالم `1c9b8b35e426321ac58c5a443f42ad9ac03794a3` بازیابی شد؛ بخش‌های افزودهٔ قبلی حفظ و snapshot نهایی به انتهای آن‌ها اضافه شد.
+
+
+## ۲۰۲۶-۱۲-۰۱ — بازپایه‌گذاری انتخابی Foundation UI روی main جاری
+
+- Task ID: `062-uiux-foundation`؛ شاخهٔ کاری: `phase-062-foundation-rebase`.
+- Baseline: `main` @ `a9e10b2eecbd6cea4d3f506d1917dc0dcb7e584c`.
+- علت بازپایه‌گذاری: شاخهٔ قبلی `phase-062-r01-ui-foundation` نسبت به main جاری ۳۱ commit عقب بود و برای HEAD آن اجرای CI پیدا نشد؛ PR #3 نیز تغییرات Foundation و Entry/Auth را در یک شاخهٔ واگرا ترکیب کرده بود.
+- فقط فایل‌های برش Foundation از شاخهٔ قبلی انتخاب و روی tree آخرین main قرار گرفتند؛ commitهای قدیمی و تغییرات Auth جداگانه cherry-pick نشدند.
+- محدودهٔ سورس: `AvaUI.kt`، wrapperهای `ui/screens/Components.kt)، گالری و تست کامپوننت، نگاشت generated `Art.kt`، منبع/خروجی VectorDrawable تزئینی Onboarding، manifest دارایی‌ها و پشتیبانی audit از ابعاد VectorDrawable.
+- مستندات و Harness: inventory صد‌موردی UI غیرآموزشی، playbook، task `062-uiux-foundation`، Design System، Project Map، Docs index، Progress و Worklog.
+- تغییر `AuthScreens.kt` صرفاً جایگزینی تزئین قدیمی Onboarding با asset اختصاصیِ ثبت‌شده در manifest است؛ قرارداد ورود mock، کد آزمایشی، validation، OTP و navigation تغییر نمی‌کند.
+- **read in code:** مسیر فایل‌های تولیدی با manifest و منبع public بررسی شد؛ کپی drawable اندروید همان فایل VectorDrawable ثبت‌شده در public است. تست regression wrapperهای قدیمی و حالت‌های فعال/غیرفعال AvaMenuRow به سورس افزوده شده است.
+- **Not run:** در زمان ساخت این commit هیچ فرمان محلی Harness، Sync، audit، Gradle، unit test یا lint اجرا نشده است. گزارش موفقیت فقط پس از اجرای گیت‌های همین شاخه/PR ثبت می‌شود.
+- Next action: اجرای CI روی PR این برش؛ در صورت شکست، اصلاح فقط در `allowedPaths` و ثبت خروجی واقعی، سپس بازبینی مستقل diff پیش از ادغام.

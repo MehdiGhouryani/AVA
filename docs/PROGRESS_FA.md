@@ -329,3 +329,14 @@ Payload برای prototype از حالت ADR خارج و به سورس اجرا�
 - Dependabot config اصلاح شد تا labelهای تعریف‌نشدهٔ `dependencies` و `ci` را درخواست نکند؛ گروه‌بندی toolchain و سقف PRها حفظ شد.
 - فقط PR #3 مربوط به UI/Entry/Auth باز مانده؛ در این فاز merge نشد. PRهای ناسازگار TypeScript/Android قدیمی بسته شدند؛ Compose BOM جدید که به compileSdk 37.1 نیاز داشت نیز تا تصمیم مستقل پلتفرم بسته ماند.
 - هویت Living Garden، UI، artwork، محتوای canonical و رفتار محصول دست‌نخورده ماند. APK/AAB، integration واقعی DB/S3، QA دستگاه و human review اجرا نشدند.
+
+
+## شروع Foundation فاز ۰۶۲ روی شاخهٔ تازه — ۲۰۲۶-۱۲-۰۱
+
+- Task ID: `062-uiux-foundation` · وضعیت: `in_progress`.
+- Baseline: `main` @ `a9e10b2eecbd6cea4d3f506d1917dc0dcb7e584c`.
+- Working branch: `phase-062-foundation-rebase`.
+- برش R01 فقط به‌صورت انتخابی از شاخهٔ قدیمی برداشته شد: اتصال wrapperهای موجود به AvaUI، افزودن AvaMenuRow، پوشش حالت‌های منو در گالری/تست و ثبت/اعتبارسنجی VectorDrawable تزئینی Onboarding.
+- تغییر مسیر، ViewModel، reducer، محتوای آموزشی، شناسه‌ها، مجوزها، وابستگی‌ها یا منطق احراز هویت جزو این برش نیست.
+- وضعیت تکمیل اعلام نمی‌شود تا Sync، audit، تست‌های Native و lint روی همین شاخه/commit اجرا و نتیجه ثبت شوند.
+- اجرا نشده در زمان ثبت این یادداشت: `harness.py validate/status/next`، `sync-android-resources.py --check`، `audit-project.py` و Gradle gates. نتیجهٔ CI شاخه پس از بازشدن PR جداگانه ثبت خواهد شد.
