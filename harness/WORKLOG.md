@@ -651,3 +651,16 @@ Next action:
 - `PROJECT_STATE.md` به شمار سورس ۱۵۵ به‌روزرسانی شد و مقدار ۱۵۴ در توصیف آخرین CI روی main حفظ شد؛ چون آن CI واقعاً پیش از افزودن این تست اجرا شده بود.
 - برای هم‌راستایی scope، مسیر دقیق `PROJECT_STATE.md` به `allowedPaths` همان task Foundation افزوده شد؛ دامنهٔ تغییر محصول گسترده نشد.
 - CI شکست‌خورده به‌عنوان موفق گزارش نمی‌شود؛ push بعدی باید تمام jobها را از نو اجرا کند.
+
+
+## ۲۰۲۶-۱۲-۰۱ — تکمیل Foundation UI فاز ۰۶۲ و آماده‌سازی برش Entry/Auth
+
+- Task `062-uiux-foundation` پس از اجرای واقعی تمام گیت‌ها به `completed` رسید.
+- PR #31 / CI run `46644124125` روی commit `69024b1102e2fca80281428433f187e94b4bcbb0`: هر چهار job موفق.
+- Android: `testDebugUnitTest` = **۱۵۵ JUnit tests، ۰ failure، ۰ error، ۰ skipped**؛ `lintDebug` = `BUILD SUCCESSFUL`.
+- Resource Sync: `python3 scripts/sync-android-resources.py --check` موفق؛ audit کامل و Harness (۱۵ task در ۵ phase) موفق؛ وب و CMS typecheck/tests/build موفق.
+- یک تست تازه در `AvaComponentsTest`، پل سازگاری wrapperهای قدیمی به Foundation و منوی قابل‌دسترس را پوشش می‌دهد؛ شمار این کلاس ۱۲ و مجموع سورس/اجرا ۱۵۵ شد.
+- هیچ route/state، منطق mock-auth، validation، OTP، permission، dependency، محتوای آموزشی یا شناسهٔ محتوا تغییر نکرد. onboarding فقط artwork تزئینی اختصاصی ثبت‌شده در manifest را مصرف می‌کند.
+- `docs/NATIVE_VERIFICATION.json`، `PROJECT_STATE.md` و Progress با نتیجهٔ واقعی ۱۵۵ تست همگام شدند.
+- Task بعدی `062-entry-auth-ui` از حالت blocked به `ready` منتقل شد؛ playbook مستقل آن اضافه شد و قراردادهای ورود صریحاً ثابت ماندند.
+- هیچ APK/AAB یا QA دستگاه واقعی تولید/اجرا نشد؛ این‌ها خارج از گیت خودکار و در صورت نیاز نیازمند مجوز/بازبینی جداگانه‌اند.

@@ -27,6 +27,7 @@
 | adr/0004-content-delivery-v1-bundled-fa.md | پیشنهاد تحویل bundle محتوا و صوت در نسخهٔ ۱؛ منتظر تأیید مالک |
 | ../ZCODE.md | نقطه ورود coding agentها و هارنس ادامه پروژه |
 | ../harness/roadmap.json | ترتیب ماشین‌خوان taskها، dependency، scope و gate |
+| ../harness/phases/062_ENTRY_AUTH_UI_FA.md | معیارهای اجرایی مستقل بازطراحی Onboarding، Phone و OTP |
 | ../harness/ZCODE_SYSTEM_PROMPT_FA.md | دستور ثابت و محدودیت‌های عامل خودکار |
 | READINESS_REVIEW_FA.md | بازبینی تا این مرحله: یافته‌ها، ماتریس شواهد، ریسک‌ها و چک‌لیست ادامه |
 | COMPLETION_PLAN_FA.md | برنامهٔ تکمیل: فهرست صفحه‌ها، زیرساخت محتوا و ترتیب (اول صفحه‌ها، بعد محتوا) |
