@@ -76,11 +76,9 @@ updates:
       android-build-toolchain:
         patterns:
           - "com.android.application"
-          - "org.jetbrains.kotlin.android"
+          - "org.jetbrains.kotlin.plugin.compose"
           - "gradle-wrapper"
         update-types:
-          - major
-          - minor
           - patch
       android-test-runtime:
         patterns:
