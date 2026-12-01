@@ -19,9 +19,9 @@
 - دامنهٔ محتوای توسعه: ۱ سطح، ۳ واحد، ۶ درس، ۱۷ فعالیت، ۲ قصه و ۹ صفحه؛ `approvedForRelease=false`.
 - تعداد تست‌های Native در سورس: **۱۵۴**.
 - رشته‌های Android تولیدی: **۲۹۵**.
-- آخرین اجرای CI روی `main` در **۲۰۲۶-۱۲-۰۱**: `testDebugUnitTest` و `lintDebug` هر دو `BUILD SUCCESSFUL` با Gradle 8.11.1، JDK 17 و Android SDK 35؛ این اجرا پس از پاک‌سازی‌های مخزن انجام شد.
-- آخرین اجرای CI در **۲۰۲۶-۱۲-۰۱**: **۱۵۴ تست واقعی، ۰ شکست، ۰ خطا، ۰ skip**؛ `lintDebug` نیز موفق. شمار از XML گزارش Gradle استخراج شده است.
-- همان اجرای CI: audit مخزن، Sync منابع، build وب، و typecheck/test/build پروژهٔ CMS موفق شدند؛ هیچ APK/AAB ساخته نشد.
+- آخرین CI سبز روی `main`: [run 46616694536](https://github.com/MehdiGhouryani/AVA/actions/runs/46616694536)، commit `668e76762f4c6c8f607228d10c105d13444b32a4`، تاریخ **۲۰۲۶-۱۲-۰۱**.
+- Native: **۱۵۴ تست واقعی، ۰ شکست، ۰ خطا، ۰ skip**؛ `testDebugUnitTest` و `lintDebug` هر دو موفق با Gradle 8.11.1، JDK 17 و Android SDK 35.
+- همان اجرا: audit مخزن، Sync منابع، build وب، و CMS typecheck/test/build موفق؛ هیچ APK/AAB ساخته نشد.
 - CMS prototype: Payload، پنج collection و ۱۸ تست دامنه؛ اتصال واقعی DB/object storage هنوز اثبات نشده است.
 - صوت انسانی تحویل‌شده: **صفر**؛ inventory شامل ۲۲ نیاز صوتی است.
 
