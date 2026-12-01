@@ -118,11 +118,11 @@ jobs:
               sys.exit(1)
 
           summary = (
-              "### Native unit and Compose test results\\n\\n"
-              f"- Tests: **{totals['tests']}**\\n"
-              f"- Failures: **{totals['failures']}**\\n"
-              f"- Errors: **{totals['errors']}**\\n"
-              f"- Skipped: **{totals['skipped']}**\\n"
+              "### Native unit and Compose test results\n\n"
+              f"- Tests: **{totals['tests']}**\n"
+              f"- Failures: **{totals['failures']}**\n"
+              f"- Errors: **{totals['errors']}**\n"
+              f"- Skipped: **{totals['skipped']}**\n"
           )
           print(summary)
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as output:
