@@ -89,6 +89,49 @@ jobs:
         working-directory: android
         run: ./gradlew testDebugUnitTest --no-daemon --stacktrace
 
+      - name: Summarize Native test results
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import glob
+          import os
+          import sys
+          import xml.etree.ElementTree as ET
+
+          reports = sorted(glob.glob("android/app/build/test-results/testDebugUnitTest/*.xml"))
+          if not reports:
+              print("No JUnit XML reports found for testDebugUnitTest.")
+              sys.exit(1)
+
+          totals = {"tests": 0, "failures": 0, "errors": 0, "skipped": 0}
+          for report in reports:
+              root = ET.parse(report).getroot()
+              suites = list(root) if root.tag == "testsuites" else [root]
+              for suite in suites:
+                  if suite.tag != "testsuite":
+                      continue
+                  for key in totals:
+                      totals[key] += int(suite.attrib.get(key, "0"))
+
+          if totals["tests"] == 0:
+              print("JUnit reports contained no test cases.")
+              sys.exit(1)
+
+          summary = (
+              "### Native unit and Compose test results\\n\\n"
+              f"- Tests: **{totals['tests']}**\\n"
+              f"- Failures: **{totals['failures']}**\\n"
+              f"- Errors: **{totals['errors']}**\\n"
+              f"- Skipped: **{totals['skipped']}**\\n"
+          )
+          print(summary)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as output:
+              output.write(summary)
+
+          if totals["failures"] or totals["errors"]:
+              sys.exit(1)
+          PY
+
       - name: Run Android lint
         working-directory: android
         run: ./gradlew lintDebug --no-daemon --stacktrace

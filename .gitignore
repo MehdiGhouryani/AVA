@@ -1,9 +1,13 @@
 node_modules/
 dist/
 .env
-.env.local
+.env.*
+!.env.example
 *.log
 __pycache__/
+coverage/
+.DS_Store
+Thumbs.db
 android/.gradle/
 android/.kotlin/
 android/**/build/
@@ -11,7 +15,6 @@ android/local.properties
 *.jks
 *.keystore
 cms/payload/.next/
-cms/payload/coverage/
 cms/payload/audio-assets/
 *.tsbuildinfo
 ava-final-artifacts/
