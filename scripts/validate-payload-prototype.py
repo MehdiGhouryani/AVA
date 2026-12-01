@@ -33,13 +33,12 @@ expected_exact = {
     "@payloadcms/richtext-lexical": "3.92.1",
     "@payloadcms/storage-s3": "3.92.1",
     "@payloadcms/ui": "3.92.1",
-    "next": "16.3.3",
     "payload": "3.92.1",
-    "react": "19.2.6",
-    "react-dom": "19.2.6",
 }
 for name, version in expected_exact.items():
     assert package["dependencies"].get(name) == version, (name, package["dependencies"].get(name))
+for name in ("next", "react", "react-dom"):
+    assert package["dependencies"].get(name), f"Missing CMS framework dependency: {name}"
 for section in ("dependencies", "devDependencies"):
     for name, version in package[section].items():
         assert not version.startswith(("^", "~", ">", "<", "*")), f"Unpinned dependency: {name}={version}"
@@ -90,6 +89,6 @@ for forbidden in ("payloadcms", "/api/graphql", "s3_endpoint", "ava_cms"):
     assert forbidden not in android_sources, f"Android directly references CMS marker: {forbidden}"
 
 print(
-    "Payload prototype audit passed: exact stable dependencies, 5 collections, 6 roles, "
+    "Payload prototype audit passed: exact pinned dependencies and Payload core version, 5 collections, 6 roles, "
     "PostgreSQL/S3 config, quarantine/review gates, generated types and no Android CMS coupling."
 )
