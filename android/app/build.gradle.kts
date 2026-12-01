@@ -9,7 +9,7 @@ android {
  packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
 }
 dependencies {
- implementation(platform("androidx.compose:compose-bom:2025.04.01"))
+ implementation(platform("androidx.compose:compose-bom:2026.11.01"))
  implementation("androidx.activity:activity-compose:1.10.1")
  implementation("androidx.compose.ui:ui")
  implementation("androidx.compose.foundation:foundation")
@@ -24,7 +24,7 @@ dependencies {
  testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0")
  testImplementation("org.robolectric:robolectric:4.18.1")
  testImplementation("androidx.test:core:1.6.1")
- testImplementation(platform("androidx.compose:compose-bom:2025.04.01"))
+ testImplementation(platform("androidx.compose:compose-bom:2026.11.01"))
  testImplementation("androidx.compose.ui:ui-test-junit4")
  debugImplementation("androidx.compose.ui:ui-test-manifest")
 }
