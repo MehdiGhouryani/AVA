@@ -101,7 +101,7 @@
 - `PROJECT_STATE.md` به snapshot عملیاتی کوتاه تبدیل شد؛ وضعیت جزئی و شواهد در `docs/PROGRESS_FA.md` و `docs/NATIVE_VERIFICATION.json` باقی مانده‌اند.
 - اسناد اولیهٔ React/Google AI Studio از ریشه به `docs/history/web-prototype/` منتقل شدند؛ منابع مشترک و کد `src/` عمداً جابه‌جا نشدند.
 - گالری صرفاً تستی از فایل production به source set تست منتقل شد؛ تست Gradle بعد از این جابه‌جایی اجرا نشده است.
-- wrapper تکراری `scripts/validate-harness.py` حذف و فراخوانی‌ها به `scripts/harness.py validate` منتقل شدند.
+- wrapper تکراری scripts/validate-harness.py حذف و فراخوانی‌ها به `scripts/harness.py validate` منتقل شدند.
 - `.gitattributes` در commit `4b6b1edc86c42a2bf2c0ff7c6ffe52bbdf0d849f` اضافه شد. سه blob مهارت pinned و blob فایل generated `Catalog.kt` با parent مقایسه و بدون تغییر بودند؛ هیچ renormalization سراسری انجام نشد.
 
 ### تصمیم‌های بازبینی تازه

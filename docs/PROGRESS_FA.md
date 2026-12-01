@@ -283,7 +283,7 @@ Payload برای prototype از حالت ADR خارج و به سورس اجرا�
 
 ## بروزرسانی ۲۰۲۶-۱۱-۱۹ — دقیق‌سازی مرز پوشه‌های مستثنا در docs checker
 
-- تابع `is_skipped()` اکنون فقط مسیرهای دقیق و زیرشاخه‌های واقعی را مستثنا می‌کند؛ نام‌های مشابه مانند `docs/history-notes/` یا `docs/previewing/` دیگر اشتباهاً skip نمی‌شوند.
+- تابع `is_skipped()` اکنون فقط مسیرهای دقیق و زیرشاخه‌های واقعی را مستثنا می‌کند؛ نام‌های مشابه مانند docs/history-notes/ یا docs/previewing/ دیگر اشتباهاً skip نمی‌شوند.
 - یک آزمون واحد برای مرز پوشه‌ها افزوده شد؛ مجموع آزمون‌های `scripts/test-docs-check.py` اکنون **۷** است.
 - **اجراشده در محیط موقت:** سورس دقیق checker و آزمون از GitHub در `/tmp/ava-cleanup-tests` بازسازی شد؛ `python -m py_compile` و `python test-docs-check.py -v` اجرا شدند: **۷ آزمون، ۰ شکست**.
 - اجرای کامل `check-docs.py` و `audit-project.py` روی clone مخزن، Sync منابع، build وب و Gradle هنوز انجام نشده‌اند.
