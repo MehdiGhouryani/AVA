@@ -19,9 +19,11 @@
 - دامنهٔ محتوای توسعه: ۱ سطح، ۳ واحد، ۶ درس، ۱۷ فعالیت، ۲ قصه و ۹ صفحه؛ `approvedForRelease=false`.
 - تعداد تست‌های Native در سورس: **۱۵۴**.
 - رشته‌های Android تولیدی: **۲۹۵**.
-- آخرین CI سبز روی `main`: [run 46616694536](https://github.com/MehdiGhouryani/AVA/actions/runs/46616694536)، commit `668e76762f4c6c8f607228d10c105d13444b32a4`، تاریخ **۲۰۲۶-۱۲-۰۱**.
-- Native: **۱۵۴ تست واقعی، ۰ شکست، ۰ خطا، ۰ skip**؛ `testDebugUnitTest` و `lintDebug` هر دو موفق با Gradle 8.11.1، JDK 17 و Android SDK 35.
-- همان اجرا: audit مخزن، Sync منابع، build وب، و CMS typecheck/test/build موفق؛ هیچ APK/AAB ساخته نشد.
+- آخرین CI سبز روی `main`: [run 46623685587](https://github.com/MehdiGhouryani/AVA/actions/runs/46623685587)، commit `bb952ffba1efd61cad604fbd1e830450d25fb65e`، تاریخ **۲۰۲۶-۱۲-۰۱**.
+- Native: **۱۵۴ تست واقعی، ۰ شکست، ۰ خطا، ۰ skip**؛ `testDebugUnitTest` و `lintDebug` هر دو موفق با AGP 9.3.1، Gradle 9.7.0، Kotlin داخلی AGP، Compose plugin 2.4.21، JDK 17، SDK Platform 35 و Build Tools 36.0.0.
+- همان اجرا: audit مخزن، Sync منابع، build وب و CMS typecheck/test/build همگی موفق؛ هیچ APK/AAB ساخته نشد.
+- Prototype وب: TypeScript 7.0.2، Vite 8 و `@vitejs/plugin-react` 6. CMS: Payload 3.92.1، Next 16.4.6، React 19.3.1، GraphQL 16.15.0، TypeScript 7.0.2، Vitest 5.1.2، `cross-env` 10.1.0 و pnpm 11.25.0.
+- Android dependencies: DataStore 1.3.0؛ coroutines Android/test هر دو 1.11.0؛ Robolectric 4.18.1.
 - CMS prototype: Payload، پنج collection و ۱۸ تست دامنه؛ اتصال واقعی DB/object storage هنوز اثبات نشده است.
 - صوت انسانی تحویل‌شده: **صفر**؛ inventory شامل ۲۲ نیاز صوتی است.
 

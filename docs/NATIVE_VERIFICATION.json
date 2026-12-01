@@ -4,8 +4,8 @@
   "date": "2026-12-01",
   "delivery": "final source package; APK explicitly authorized but environment-blocked",
   "provenance": "Continued from AVA 0.6.0; prior progress and verification preserved under docs/history.",
-  "latestCommand": "./gradlew testDebugUnitTest --no-daemon --stacktrace; ./gradlew lintDebug --no-daemon --stacktrace (cwd android; GitHub Actions ubuntu-latest; Gradle 8.11.1; Temurin JDK 17.0.21; Android SDK Platform 35; Build Tools 35.0.0)",
-  "latestResult": "اولین اجرای واقعی گیت (Gradle در سندباکس هرگز اجرا نشده بود؛ تاریخچهٔ قبلی این فایل همین را ثبت کرده است). اجرای اول روی ماشین ویندوز مالک ۷ شکست از ۱۴۰ نشان داد؛ هر ۷ باگ تست یا انتظار کهنه بودند، نه باگ اپ: (۱) دو بار setContent در WidthsUiTest و AllKindsUiTest (قانون compose-test قبول نمی‌کند — حلقه‌ها به الگوی state-driven تبدیل شدند)، (۲) انتظار «۶ از ۶ یادگاری» به‌جای «۴ از ۴» واقعی، (۳) wordBuilder درس index 2 را می‌دید که BuildWord ندارد — به اولین درس BuildWord اشاره شد، (۴) performScrollTo روی «بررسی کن» که در فوتر ثابت بیرون از verticalScroll است، (۵) تایپ کورِ «بردار»/توکن‌های زیر clip اسکرول که به فوتر می‌خورد — اکنون مثل کاربر واقعی اول اسکرول می‌شوند، (۶) رِیس فریم لاگین OTP: ناوبری coroutine در Robolectric گاهی یک فریم عقب است؛ waitUntil با شرط واقعی جایگزین idle کور شد. پس از اصلاح: testDebugUnitTest = ۱۴۰ تست، ۰ شکست، ۰ خطا و lintDebug = BUILD SUCCESSFUL (2026-11-06). نکتهٔ ماشین: Build Tools 35.0.0 در D:/SDK به‌صورت کپی محلی از 36.0.0 با متادیتای ویرایش‌شده ساخته شد (دانلود dl.google.com در آن شبکه بلاک است) و JAVA_TOOL_OPTIONS=-Drobolectric.dependency.dir=D:/robolectric-deps برای دور زدن باگ %20 مسیر Robolectric با نام کاربری دارای فاصله لازم است. + 2026-11-06: مسیر پخش صوت انسانی کامل شد — sync-android-resources.py تحویل‌های تأییدشدهٔ design/audio/delivery را به res/raw می‌بندل و Audio.kt تولید می‌کند؛ AndroidNarrator با audioRefِ موجود PlayedLocal می‌دهد و در غیر این صورت TTS fallback (بدون شبکه)؛ گیت کامل: ۱۴۳ تست، ۰ شکست + lint سبز. تا این لحظه ۰ فایل delivery — ضبط انسانی human_gate است. راه‌حل اجرای گیت روی این ماشین از ظهر 2026-11-06: _JAVA_OPTIONS=-Djava.net.preferIPv4Stack=true و -Pkotlin.compiler.execution.strategy=in-process. + 2026-11-07: تکمیل رسمی 061-native-toolchain روی شاخهٔ 061-native-toolchain-formal — ریشهٔ محیطی پایان‌خط اصلاح شد (core.autocrlf=true سراسری باعث CRLF شدن worktree و شکست بایتی sync --check روی Audio.kt و هش پین‌شدهٔ SKILL.md می‌شد؛ اصلاح محلی: autocrlf=input و بازسازی اجباری فقط همان دو فایل از HEAD) و گیت کامل با --rerun-tasks اجرا شد: هر ۳۸ تسک واقعاً بازاجرا شدند، ۱۳ فایل XML تازه (2026-11-07 20:37): ۱۴۳ تست، ۰ شکست، ۰ خطا + lint سبز. اجرای اولِ بدون --rerun-tasks به‌عنوان شواهد تازه پذیرفته نشد چون testDebugUnitTest به‌خاطر ورودی‌های بدون تغییر UP-TO-DATE ماند. رانر run-gates هارنس روی ویندوز با FileNotFoundError [WinError 2] روی ./gradlew شکست خورد و exact همین ثبت شد؛ معادل gradlew.bat با همان آرگومان‌ها استفاده شد. + 2026-12-01: اجرای CI روی main commit 1c9b8b35e426321ac58c5a443f42ad9ac03794a3 — testDebugUnitTest و lintDebug هر دو BUILD SUCCESSFUL؛ resource sync --check نیز موفق. Gradle test count در این run از XML گزارش استخراج/چاپ نشد، بنابراین عدد 154 در nativeTestCount صرفاً شمار test source است و به‌عنوان تعداد اجراشده گزارش نمی‌شود. هیچ APK/AAB ساخته نشد. + 2026-12-01 CI run 46613342984 on commit 6239caaa03c549e6f3156f745bdf2319a0635888: 154 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug BUILD SUCCESSFUL. Audit, web build and CMS typecheck/tests/build also succeeded. + 2026-12-01 final main run 46616694536 on commit 668e76762f4c6c8f607228d10c105d13444b32a4: 154 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug BUILD SUCCESSFUL. Audit, web build, CMS typecheck/tests/build passed after coordinated dependency upgrades.",
+  "latestCommand": "./gradlew testDebugUnitTest --no-daemon --stacktrace; ./gradlew lintDebug --no-daemon --stacktrace (cwd android; AGP 9.3.1; Gradle 9.7.0; Kotlin built into AGP; Compose compiler plugin 2.4.21; Temurin JDK 17.0.21; Android SDK Platform 35; Build Tools 36.0.0)",
+  "latestResult": "اولین اجرای واقعی گیت (Gradle در سندباکس هرگز اجرا نشده بود؛ تاریخچهٔ قبلی این فایل همین را ثبت کرده است). اجرای اول روی ماشین ویندوز مالک ۷ شکست از ۱۴۰ نشان داد؛ هر ۷ باگ تست یا انتظار کهنه بودند، نه باگ اپ: (۱) دو بار setContent در WidthsUiTest و AllKindsUiTest (قانون compose-test قبول نمی‌کند — حلقه‌ها به الگوی state-driven تبدیل شدند)، (۲) انتظار «۶ از ۶ یادگاری» به‌جای «۴ از ۴» واقعی، (۳) wordBuilder درس index 2 را می‌دید که BuildWord ندارد — به اولین درس BuildWord اشاره شد، (۴) performScrollTo روی «بررسی کن» که در فوتر ثابت بیرون از verticalScroll است، (۵) تایپ کورِ «بردار»/توکن‌های زیر clip اسکرول که به فوتر می‌خورد — اکنون مثل کاربر واقعی اول اسکرول می‌شوند، (۶) رِیس فریم لاگین OTP: ناوبری coroutine در Robolectric گاهی یک فریم عقب است؛ waitUntil با شرط واقعی جایگزین idle کور شد. پس از اصلاح: testDebugUnitTest = ۱۴۰ تست، ۰ شکست، ۰ خطا و lintDebug = BUILD SUCCESSFUL (2026-11-06). نکتهٔ ماشین: Build Tools 35.0.0 در D:/SDK به‌صورت کپی محلی از 36.0.0 با متادیتای ویرایش‌شده ساخته شد (دانلود dl.google.com در آن شبکه بلاک است) و JAVA_TOOL_OPTIONS=-Drobolectric.dependency.dir=D:/robolectric-deps برای دور زدن باگ %20 مسیر Robolectric با نام کاربری دارای فاصله لازم است. + 2026-11-06: مسیر پخش صوت انسانی کامل شد — sync-android-resources.py تحویل‌های تأییدشدهٔ design/audio/delivery را به res/raw می‌بندل و Audio.kt تولید می‌کند؛ AndroidNarrator با audioRefِ موجود PlayedLocal می‌دهد و در غیر این صورت TTS fallback (بدون شبکه)؛ گیت کامل: ۱۴۳ تست، ۰ شکست + lint سبز. تا این لحظه ۰ فایل delivery — ضبط انسانی human_gate است. راه‌حل اجرای گیت روی این ماشین از ظهر 2026-11-06: _JAVA_OPTIONS=-Djava.net.preferIPv4Stack=true و -Pkotlin.compiler.execution.strategy=in-process. + 2026-11-07: تکمیل رسمی 061-native-toolchain روی شاخهٔ 061-native-toolchain-formal — ریشهٔ محیطی پایان‌خط اصلاح شد (core.autocrlf=true سراسری باعث CRLF شدن worktree و شکست بایتی sync --check روی Audio.kt و هش پین‌شدهٔ SKILL.md می‌شد؛ اصلاح محلی: autocrlf=input و بازسازی اجباری فقط همان دو فایل از HEAD) و گیت کامل با --rerun-tasks اجرا شد: هر ۳۸ تسک واقعاً بازاجرا شدند، ۱۳ فایل XML تازه (2026-11-07 20:37): ۱۴۳ تست، ۰ شکست، ۰ خطا + lint سبز. اجرای اولِ بدون --rerun-tasks به‌عنوان شواهد تازه پذیرفته نشد چون testDebugUnitTest به‌خاطر ورودی‌های بدون تغییر UP-TO-DATE ماند. رانر run-gates هارنس روی ویندوز با FileNotFoundError [WinError 2] روی ./gradlew شکست خورد و exact همین ثبت شد؛ معادل gradlew.bat با همان آرگومان‌ها استفاده شد. + 2026-12-01: اجرای CI روی main commit 1c9b8b35e426321ac58c5a443f42ad9ac03794a3 — testDebugUnitTest و lintDebug هر دو BUILD SUCCESSFUL؛ resource sync --check نیز موفق. Gradle test count در این run از XML گزارش استخراج/چاپ نشد، بنابراین عدد 154 در nativeTestCount صرفاً شمار test source است و به‌عنوان تعداد اجراشده گزارش نمی‌شود. هیچ APK/AAB ساخته نشد. + 2026-12-01 CI run 46613342984 on commit 6239caaa03c549e6f3156f745bdf2319a0635888: 154 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug BUILD SUCCESSFUL. Audit, web build and CMS typecheck/tests/build also succeeded. + 2026-12-01 final main run 46616694536 on commit 668e76762f4c6c8f607228d10c105d13444b32a4: 154 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug BUILD SUCCESSFUL. Audit, web build, CMS typecheck/tests/build passed after coordinated dependency upgrades. + 2026-12-01 final main CI run 46623685587 on commit bb952ffba1efd61cad604fbd1e830450d25fb65e: 154 JUnit tests, 0 failures, 0 errors, 0 skipped; Gradle 9.7.0 testDebugUnitTest and lintDebug both BUILD SUCCESSFUL; AGP 9.3.1, built-in Kotlin, Compose compiler plugin 2.4.21. Web Vite 8/TypeScript 7 build, CMS frozen install/typecheck/tests/build, repository audit and asset/docs checks all succeeded. Android compileSdk/targetSdk remain 35; no APK/AAB was built.",
   "nativeTestCount": 154,
   "nativeTestsExecuted": true,
   "nativeTestSources": [
@@ -92,7 +92,7 @@
     "strictJson": "passed: 76 JSON files; duplicate object keys rejected by release validators",
     "python": "passed: compile validation",
     "uiContentBoundary": "passed static audit: zero direct Catalog reads in production screens",
-    "nativeUnitAndCompose": "passed 2026-11-07 on the owner's Windows machine (fresh --rerun-tasks gate, all 38 tasks re-executed, 13 XML files dated 2026-11-07): gradlew.bat testDebugUnitTest lintDebug --rerun-tasks -Pkotlin.compiler.execution.strategy=in-process --no-daemon -> 143 tests, 0 failures, 0 errors; lint BUILD SUCCESSFUL (JDK 17.0.20.1, Gradle 8.11.1, SDK D:/SDK); first real run was 2026-11-06 (140 tests, then 143 with the audio playback tests). R01 design-system increment 2026-11-11: same gate -> 154 tests (143 + 11 AvaComponentsTest), 0 failures, 0 errors; lint BUILD SUCCESSFUL",
+    "nativeUnitAndCompose": "passed 2026-11-07 on the owner's Windows machine (fresh --rerun-tasks gate, all 38 tasks re-executed, 13 XML files dated 2026-11-07): gradlew.bat testDebugUnitTest lintDebug --rerun-tasks -Pkotlin.compiler.execution.strategy=in-process --no-daemon -> 143 tests, 0 failures, 0 errors; lint BUILD SUCCESSFUL (JDK 17.0.20.1, Gradle 8.11.1, SDK D:/SDK); first real run was 2026-11-06 (140 tests, then 143 with the audio playback tests). R01 design-system increment 2026-11-11: same gate -> 154 tests (143 + 11 AvaComponentsTest), 0 failures, 0 errors; lint BUILD SUCCESSFUL + 2026-12-01 final CI run 46623685587 on main: AGP 9.3.1, Gradle 9.7.0, built-in Kotlin, Compose plugin 2.4.21, JDK 17, SDK Platform 35/Build Tools 36.0.0; 154 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug BUILD SUCCESSFUL.",
     "apkBuild": "not attempted: no APK/AAB requested (source-only increment); Gradle run is blocked in this sandbox by other_tcp Deny",
     "finalSourceHygiene": "passed: canonical paths documented; cache, node_modules, local SDK paths, secrets, keystores, APK/AAB and build outputs excluded from source ZIP",
     "manifestPermissions": "passed: no INTERNET or RECORD_AUDIO permission",
@@ -174,7 +174,20 @@
       "real_decode",
       "transcode",
       "delivery_job"
-    ]
+    ],
+    "toolchain": {
+      "node": "24",
+      "pnpm": "11.25.0",
+      "payload": "3.92.1",
+      "next": "16.4.6",
+      "react": "19.3.1",
+      "graphql": "16.15.0",
+      "typescript": "7.0.2",
+      "vitest": "5.1.2",
+      "crossEnv": "10.1.0",
+      "dotenv": "18.0.10",
+      "sharp": "0.35.5"
+    }
   },
   "automationHarness": {
     "schemaVersion": 1,
@@ -351,6 +364,34 @@
       "errors": 0,
       "skipped": 0,
       "apkBuilt": false
+    },
+    {
+      "date": "2026-12-01",
+      "workflow": "AVA repository quality",
+      "runId": 46623685587,
+      "commit": "bb952ffba1efd61cad604fbd1e830450d25fb65e",
+      "runner": "ubuntu-latest",
+      "java": "Temurin 17.0.21",
+      "androidGradlePlugin": "9.3.1",
+      "gradle": "9.7.0",
+      "kotlinMode": "AGP built-in Kotlin; org.jetbrains.kotlin.android removed",
+      "kotlinComposePlugin": "2.4.21",
+      "androidPlatform": "35",
+      "buildTools": "36.0.0",
+      "commands": [
+        "./gradlew testDebugUnitTest --no-daemon --stacktrace",
+        "JUnit XML summary parser",
+        "./gradlew lintDebug --no-daemon --stacktrace"
+      ],
+      "result": "success",
+      "junitCountCaptured": true,
+      "testCount": 154,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "apkBuilt": false
     }
-  ]
+  ],
+  "latestMainCommit": "bb952ffba1efd61cad604fbd1e830450d25fb65e",
+  "latestCiRun": 46623685587
 }

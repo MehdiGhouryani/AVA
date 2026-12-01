@@ -25,7 +25,7 @@
 ### پیش‌نیازها
 
 - Python 3.12 برای audit و validatorها
-- JDK 17، Android SDK Platform 35 و Build Tools 35.0.0 برای Native
+- JDK 17، Android SDK Platform 35 و Build Tools 36.0.0 برای Native (AGP 9.3.1 و Gradle Wrapper 9.7.0)
 - Node.js 24 برای prototype وب و CMS
 - pnpm 11.25.0 برای CMS
 
