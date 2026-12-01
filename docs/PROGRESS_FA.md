@@ -379,3 +379,10 @@ Payload برای prototype از حالت ADR خارج و به سورس اجرا�
 - خطای lint یک BoxWithConstraints اضافی بود؛ با Box هم‌تراز TopCenter جایگزین شد و اجرای بعدی lint سبز شد.
 - Route/state، منطق mock-auth، validation، OTP و محتوای آموزشی تغییر نکردند. QA دستگاه/TalkBack، human review آموزشی و حقوق صوت همچنان بازند.
 - task بعدیِ آماده در فاز integration: `061-db-s3-integration`.
+
+
+## آغاز integration واقعی Payload/PostgreSQL/MinIO — ۲۰۲۶-۱۲-۰۱
+
+- Task `061-db-s3-integration` پس از تکمیل Entry/Auth به‌عنوان task بعدی P0 شروع شد.
+- دامنهٔ این task فقط CMS و evidence/هارنس است؛ اپ Android و قرارداد محتوای کودک تغییر نمی‌کنند.
+- گیت‌ها باید با Compose واقعی، PostgreSQL و MinIO خصوصی، احراز هویت bootstrap و persistence پس از restart اثبات شوند.

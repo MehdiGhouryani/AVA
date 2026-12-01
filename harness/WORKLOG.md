@@ -689,3 +689,14 @@ Next action:
 - هیچ Route، ViewModel، reducer، MockAuthRepository، phone validation، consent action، OTP timer/lock/resend/focus، permission، network یا محتوای آموزشی تغییر نکرد.
 - هیچ APK/AAB یا QA دستگاه واقعی اجرا/تولید نشد.
 - وضعیت task در Harness به `completed` تغییر کرد؛ task بعدی قابل انتخاب، `061-db-s3-integration` است (نیازمند Docker/DB/MinIO واقعی).
+
+
+## ۲۰۲۶-۱۲-۰۱ — آغاز task 061-db-s3-integration
+
+- Task ID: `061-db-s3-integration`؛ وضعیت `in_progress`.
+- Baseline main: `df16074bebbbc3ab062d167c87a6f109a4d93a48`.
+- ترتیب Harness پس از تکمیل دو task فاز ۰۶۲، task P0 آمادهٔ `061-db-s3-integration` را به‌عنوان کار بعدی انتخاب کرد.
+- محدودهٔ مجاز: `cms/payload/**`، `scripts/**`، `docs/**` و `harness/**`.
+- هدف: اجرای واقعی PostgreSQL + MinIO در Compose و اثبات bootstrap مدیر نخست، منع ایجاد کاربر دوم بدون مدیر، upload فایل صوتی به bucket خصوصی/quarantine، منع anonymous download، signed download مجاز و persistence پس از restart.
+- وضعیت اولیهٔ خوانده‌شده: کد collection/hooks و Compose موجود است؛ CI CMS فعلی فقط unit/domain tests را اجرا می‌کند و PostgreSQL/MinIO واقعی را بالا نمی‌آورد. اسکن malware، decode واقعی و delivery/transcode طبق مرز ADR در این task نیستند.
+- هیچ ادعای integration یا migration موفق پیش از اجرای سرویس واقعی ثبت نمی‌شود.
