@@ -283,7 +283,8 @@
             "docs/design/AVA_DESIGN_SYSTEM.md",
             "docs/design/UI_UX_BACKLOG_NON_LESSON_FA.md",
             "android/app/src/main/java/com/ava/reading/ui/screens/AuthScreens.kt",
-            "android/app/src/test/java/com/ava/reading/JourneyUiTest.kt"
+            "android/app/src/test/java/com/ava/reading/JourneyUiTest.kt",
+            "harness/phases/062_ENTRY_AUTH_UI_FA.md"
           ],
           "allowedPaths": [
             "android/app/src/main/java/com/ava/reading/ui/screens/AuthScreens.kt",
