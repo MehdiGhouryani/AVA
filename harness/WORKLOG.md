@@ -2159,3 +2159,14 @@
 - No content/schema/ID/reducer/route/artwork/auth behavior changed.
 - Next task `062-learning-shell`: ready.
 - Real-device/TalkBack and child usability QA remain human gates.
+
+
+## ۲۰۲۶-۱۲-۱۲ — آغاز task 062-learning-shell
+
+- Task: `062-learning-shell`؛ وضعیت `in_progress`.
+- Baseline: `d3540c2ee06514627d8af21bb5c7f32977038192` روی `main`.
+- ReadFirst: AGENTS، master source، learning UX spec، phase 062 playbook، activity engine spec، LessonScreens، Components، AvaApp و Exercise.
+- Read-in-code: Question screen already has a fixed footer (content-only scroll), header, textual progress + progress bar, polite live-region feedback, check/next/skip states; `AvaViewModel.back()` confirms before leaving an unfinished lesson and MainActivity wires system BackHandler. Existing ViewModel test covers confirm-and-resume.
+- Gaps: Result compact breakpoint omits width; no explicit 320×560dp/fontScale=1.5 shell test; canceling ExitLesson confirmation has no direct regression test.
+- Planned: include width in Result compact mode; add a compact large-text shell test and cancel-exit preservation test. Avoid unnecessary renderer/reducer refactor because the existing shell structure already meets the fixed-footer ordering.
+- No reducer/session/back implementation change planned unless tests expose a defect.
