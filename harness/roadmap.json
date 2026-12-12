@@ -771,7 +771,7 @@
           "id": "062-lesson-details",
           "titleFa": "ساده‌سازی صفحه جزئیات درس و خلاصه نوع فعالیت",
           "priority": "P0",
-          "status": "in_progress",
+          "status": "completed",
           "automationAllowed": true,
           "dependsOn": [
             "062-home-learning-path"
@@ -805,7 +805,9 @@
             "docs/LEARNING_UX_SPEC_FA.md",
             "android/app/src/test/java/com/ava/reading/JourneyUiTest.kt",
             "docs/NATIVE_VERIFICATION.json",
-            "harness/WORKLOG.md"
+            "harness/WORKLOG.md",
+            "android/app/src/main/java/com/ava/reading/ui/screens/LessonScreens.kt",
+            "android/app/src/test/java/com/ava/reading/NativeUiTest.kt"
           ],
           "gates": [
             {
@@ -838,7 +840,7 @@
           "id": "062-learning-shell",
           "titleFa": "یکپارچه‌سازی پوسته درس، progress، footer و برگشت امن",
           "priority": "P0",
-          "status": "blocked",
+          "status": "ready",
           "automationAllowed": true,
           "dependsOn": [
             "062-lesson-details"

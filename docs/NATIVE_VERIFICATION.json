@@ -4,8 +4,8 @@
   "date": "2026-12-12",
   "delivery": "final source package; APK explicitly authorized but environment-blocked",
   "provenance": "Continued from AVA 0.6.0; prior progress and verification preserved under docs/history.",
-  "latestCommand": "python3 scripts/sync-android-resources.py --check; python3 scripts/audit-project.py; ./gradlew testDebugUnitTest --no-daemon --stacktrace; JUnit XML summary parser -> 158 tests, 0 failures, 0 errors, 0 skipped; ./gradlew lintDebug --no-daemon --stacktrace (cwd android; AGP 9.3.1; Gradle 9.7.0; Kotlin built into AGP; Compose compiler plugin 2.4.21; Temurin JDK 17.0.21; Android SDK Platform 35; Build Tools 36.0.0; main CI run 48978118187)",
-  "latestResult": "2026-12-12 — main CI run 48978118187 on commit e2e78efe844d98363e3ab4a21cb733d394ba4365: all 4 jobs succeeded. Native testDebugUnitTest: 158 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug BUILD SUCCESSFUL. Resource sync and full repository audit passed; Harness validated 32 tasks across 6 phases and docs check reported 0 problems. Root web prototype build and Payload CMS frozen install/typecheck/tests/build succeeded. No APK/AAB was built; no physical-device or child usability QA is claimed.",
+  "latestCommand": "python3 scripts/sync-android-resources.py --check; python3 scripts/audit-project.py; ./gradlew testDebugUnitTest --no-daemon --stacktrace; JUnit XML summary parser -> 158 tests, 0 failures, 0 errors, 0 skipped; ./gradlew lintDebug --no-daemon --stacktrace (cwd android; AGP 9.3.1; Gradle 9.7.0; Kotlin built into AGP; Compose compiler plugin 2.4.21; Temurin JDK 17.0.21; Android SDK Platform 35; Build Tools 36.0.0; main CI run 48979217568)",
+  "latestResult": "2026-12-12 — main CI run 48979217568 on commit e970a8758da26721caed810c3b75a23f37a495c4: all 4 jobs succeeded. Native testDebugUnitTest: 158 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug BUILD SUCCESSFUL. Resource sync and full repository audit passed; Harness validated 32 tasks across 6 phases and docs check reported 0 problems. Root web prototype build and Payload CMS frozen install/typecheck/tests/build succeeded. No APK/AAB was built; no physical-device or child usability QA is claimed.",
   "nativeTestCount": 158,
   "nativeTestsExecuted": true,
   "nativeTestSources": [
@@ -42,7 +42,7 @@
     {
       "name": "NativeUiTest",
       "tests": 44,
-      "execution": "passed 2026-11-07 on the owner's Windows machine (fresh --rerun-tasks gate: 143 tests, 0 failures); includes the confirm-slot position test"
+      "execution": "passed 2026-12-12 in main CI run 48979217568 as part of 158 JUnit tests, 0 failures, 0 errors and 0 skipped; includes the compact 320dp LessonDetails regression verifying task targets stay hidden before start."
     },
     {
       "name": "ProgressionTest",
@@ -92,7 +92,7 @@
     "strictJson": "passed: 76 JSON files; duplicate object keys rejected by release validators",
     "python": "passed: compile validation",
     "uiContentBoundary": "passed static audit: zero direct Catalog reads in production screens",
-    "nativeUnitAndCompose": "passed 2026-11-07 on the owner's Windows machine (fresh --rerun-tasks gate, all 38 tasks re-executed, 13 XML files dated 2026-11-07): gradlew.bat testDebugUnitTest lintDebug --rerun-tasks -Pkotlin.compiler.execution.strategy=in-process --no-daemon -> 143 tests, 0 failures, 0 errors; lint BUILD SUCCESSFUL (JDK 17.0.20.1, Gradle 8.11.1, SDK D:/SDK); first real run was 2026-11-06 (140 tests, then 143 with the audio playback tests). R01 design-system increment 2026-11-11: same gate -> 154 tests (143 + 11 AvaComponentsTest), 0 failures, 0 errors; lint BUILD SUCCESSFUL + 2026-12-01 final CI run 46623685587 on main: AGP 9.3.1, Gradle 9.7.0, built-in Kotlin, Compose plugin 2.4.21, JDK 17, SDK Platform 35/Build Tools 36.0.0; 154 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug BUILD SUCCESSFUL. + 2026-12-01 PR #31 CI run 46644124125 on commit 69024b1102e2fca80281428433f187e94b4bcbb0: 155 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug BUILD SUCCESSFUL. + 2026-12-01 main CI run 46654375451 on commit f796658618d1e363443d0b89a3c8d8544a5f083e: 156 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug BUILD SUCCESSFUL. Main CI run 48978118187 on 2026-12-12: 158 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug BUILD SUCCESSFUL.",
+    "nativeUnitAndCompose": "passed 2026-11-07 on the owner's Windows machine (fresh --rerun-tasks gate, all 38 tasks re-executed, 13 XML files dated 2026-11-07): gradlew.bat testDebugUnitTest lintDebug --rerun-tasks -Pkotlin.compiler.execution.strategy=in-process --no-daemon -> 143 tests, 0 failures, 0 errors; lint BUILD SUCCESSFUL (JDK 17.0.20.1, Gradle 8.11.1, SDK D:/SDK); first real run was 2026-11-06 (140 tests, then 143 with the audio playback tests). R01 design-system increment 2026-11-11: same gate -> 154 tests (143 + 11 AvaComponentsTest), 0 failures, 0 errors; lint BUILD SUCCESSFUL + 2026-12-01 final CI run 46623685587 on main: AGP 9.3.1, Gradle 9.7.0, built-in Kotlin, Compose plugin 2.4.21, JDK 17, SDK Platform 35/Build Tools 36.0.0; 154 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug BUILD SUCCESSFUL. + 2026-12-01 PR #31 CI run 46644124125 on commit 69024b1102e2fca80281428433f187e94b4bcbb0: 155 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug BUILD SUCCESSFUL. + 2026-12-01 main CI run 46654375451 on commit f796658618d1e363443d0b89a3c8d8544a5f083e: 156 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug BUILD SUCCESSFUL. Main CI run 48978118187 on 2026-12-12: 158 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug BUILD SUCCESSFUL. Main CI run 48979217568 on 2026-12-12: 158 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug BUILD SUCCESSFUL.",
     "apkBuild": "not attempted: no APK/AAB requested (source-only increment); Gradle run is blocked in this sandbox by other_tcp Deny",
     "finalSourceHygiene": "passed: canonical paths documented; cache, node_modules, local SDK paths, secrets, keystores, APK/AAB and build outputs excluded from source ZIP",
     "manifestPermissions": "passed: no INTERNET or RECORD_AUDIO permission",
@@ -194,7 +194,7 @@
     "phases": 6,
     "tasks": 32,
     "readyTasks": [
-      "062-lesson-details",
+      "062-learning-shell",
       "080-account-privacy-operations"
     ],
     "humanGates": [
@@ -207,7 +207,7 @@
   },
   "sourceSha256": {
     "AGENTS.md": "042670924b930a4eaba86c03c68d7e5545b222c9bc98f77903a91c1511b126b3",
-    "PROJECT_STATE.md": "fcb8e6b4deda7a204c356e738a4ee228f5761480757daa100cfc74b3dc53be45",
+    "PROJECT_STATE.md": "24b802a40bf478e10a28902529a9777ca901e426aff9096496d4972562ccf42a",
     "ZCODE.md": "a1a29a8e2deecd940f5ce90e8b2f7f679cf5db25172d47a45e6759663773da5c",
     "android/app/build.gradle.kts": "f99581663b3f2f0930c6f4a1f0f1e5061f0fbb411c71e9d25231b4515477c251",
     "android/app/src/main/AndroidManifest.xml": "a110e94402a986a25ebdf88b724e3c44061c42139a2d40cc1699ad6f50578124",
@@ -221,7 +221,7 @@
     "android/app/src/main/java/com/ava/reading/ui/screens/AuthScreens.kt": "fa018fd5f88a093cebedfe70c3dcdd32596285534edd664f9210fc11e33d1888",
     "android/app/src/main/java/com/ava/reading/ui/screens/AvaApp.kt": "ebbeb0622c469bfe7c124c687f6ef73ebca50d3652be42024ef635190dea5156",
     "android/app/src/main/java/com/ava/reading/ui/screens/HomeScreen.kt": "f028acb0671e5677269126203f3829a4180c1858f7ab792c5d136e145ee5829c",
-    "android/app/src/main/java/com/ava/reading/ui/screens/LessonScreens.kt": "913bd82c3d61fc1bcdec8883f3b1b2b4e9d9972284cb094c290f02cfde19f3a5",
+    "android/app/src/main/java/com/ava/reading/ui/screens/LessonScreens.kt": "826dd3b453f1934b692f0689e3a942821dabec7621695c3b0207335ca1cb959b",
     "android/app/src/main/java/com/ava/reading/ui/screens/PracticeScreen.kt": "fb13eacc5528aa0cc292262a1195961755b4f041b6659ae934ac1253bd4ca3b2",
     "android/app/src/main/java/com/ava/reading/ui/screens/ProfileScreens.kt": "4d862a7f3a96e45b673e321dc1d41dba405b0e470d41b2cbe992b17947fea414",
     "android/app/src/main/java/com/ava/reading/ui/screens/StoryScreens.kt": "c17a5d40b30a9bb3b485747021ceefba4cc4d566d1413e4d90cfc2cc7d685235",
@@ -236,7 +236,7 @@
     "android/app/src/test/java/com/ava/reading/JourneyUiTest.kt": "cafda460c1fc60b3aad88d9c79bcf542a4b516a5e26f031b6ca32a39e70cdbb0",
     "android/app/src/test/java/com/ava/reading/MainActivityTest.kt": "69683433418e35c87b9ae2b75394baaa044adf48cfcc1238ad814df0f5ba4be8",
     "android/app/src/test/java/com/ava/reading/ModelTest.kt": "30d3bc3c9ab97f352cd0dffaf776b9e6fd586aeead0a98fbb18a7c2a74a5d9c0",
-    "android/app/src/test/java/com/ava/reading/NativeUiTest.kt": "6b74b92ce9d22f26d9cb1d578dfdb3313d601a2e1d48d96ba4e4757a45fbd77f",
+    "android/app/src/test/java/com/ava/reading/NativeUiTest.kt": "83d666bbe6cad1100a9b4e0ead3f58ac82f92be341b6e719ed5df9ee2d819c04",
     "android/app/src/test/java/com/ava/reading/WidthsUiTest.kt": "4742a46692c2c308e1570570ce6f38b56af03ef1b5575f3881edb6a3c06c013f",
     "cms/payload/package.json": "8e5b8331700807e8a0f20fab9dfebb81a8154a5ca94bdc9f6dad4835abdef49f",
     "cms/payload/pnpm-lock.yaml": "832389dd11e705f34e6fffb8142929cacdc6ccb210b6d77d8564d4f573e4ee49",
@@ -269,7 +269,7 @@
     "harness/WORKLOG.md": "e8ad2d636a1e5d8d3dba832bcc9ab0ce6cb1a1c2de16ab4c701be281dc48b098",
     "harness/ZCODE_SYSTEM_PROMPT_FA.md": "10c32b0ba0a960f7d6b39e3cee3e2304f0b67e9adeff4024dfc235e55cda2143",
     "harness/cli.py": "125e9d20ac10a9f218ee9e3365e89e9cc520e5334f33140981939879bec2303b",
-    "harness/roadmap.json": "682ac6f586c8f9eb193806c616dc2665db4d29228f9a12d0af6f7e6e8d0692dd",
+    "harness/roadmap.json": "79ac6e66032fbee816ec16fecbf01d4030b5024a78e2d58273029b85ed94716f",
     "harness/roadmap.schema.json": "9f5542ecb05fe957f48f2389399e0b51b56161a4007bf1bdaf7bd6d9181bdff3",
     "harness/validate.py": "177dd2009d85d256d33a1031658399156712ff9f1e0c4df076be3ef2d5910530",
     "scripts/audit-project.py": "2103ac529ca7c9bff985703f13663df930cc95016e0244387f52eb789d0068af",
@@ -456,8 +456,8 @@
       "apkBuilt": false
     }
   ],
-  "latestMainCommit": "e2e78efe844d98363e3ab4a21cb733d394ba4365",
-  "latestCiRun": 48978118187,
+  "latestMainCommit": "e970a8758da26721caed810c3b75a23f37a495c4",
+  "latestCiRun": 48979217568,
   "latestPullRequestCiRun": 46644124125,
   "latestPullRequestCommit": "69024b1102e2fca80281428433f187e94b4bcbb0"
 }

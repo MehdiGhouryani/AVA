@@ -19,8 +19,8 @@
 - دامنهٔ محتوای توسعه: ۱ سطح، ۳ واحد، ۶ درس، ۱۷ فعالیت، ۲ قصه و ۹ صفحه؛ `approvedForRelease=false`.
 - تعداد تست‌های Native در سورس: **۱۵۸**.
 - رشته‌های Android تولیدی: **۲۹۵**.
-- آخرین CI سبز روی `main`: [run 48978118187](https://github.com/MehdiGhouryani/AVA/actions/runs/48978118187)، commit `e2e78efe844d98363e3ab4a21cb733d394ba4365`، تاریخ **۲۰۲۶-۱۲-۱۲**.
-- آخرین اجرای Native روی main: **۱۵۸ تست واقعی، ۰ شکست، ۰ خطا، ۰ skip**؛ `testDebugUnitTest` و `lintDebug` هر دو در run 48978118187 موفق با AGP 9.3.1، Gradle 9.7.0، Kotlin داخلی AGP، Compose plugin 2.4.21، JDK 17، SDK Platform 35 و Build Tools 36.0.0.
+- آخرین CI سبز روی `main`: [run 48979217568](https://github.com/MehdiGhouryani/AVA/actions/runs/48979217568)، commit `e970a8758da26721caed810c3b75a23f37a495c4`، تاریخ **۲۰۲۶-۱۲-۱۲**.
+- آخرین اجرای Native روی main: **۱۵۸ تست واقعی، ۰ شکست، ۰ خطا، ۰ skip**؛ `testDebugUnitTest` و `lintDebug` هر دو در run 48979217568 موفق با AGP 9.3.1، Gradle 9.7.0، Kotlin داخلی AGP، Compose plugin 2.4.21، JDK 17، SDK Platform 35 و Build Tools 36.0.0.
 - Sync منابع، audit/Harness، build وب و CMS typecheck/tests/build در همان run موفق‌اند.
 - همان اجرا: audit مخزن، Sync منابع، build وب و CMS typecheck/test/build همگی موفق؛ هیچ APK/AAB ساخته نشد.
 - Prototype وب: TypeScript 7.0.2، Vite 8 و `@vitejs/plugin-react` 6. CMS: Payload 3.92.1، Next 16.4.6، React 19.3.1، GraphQL 16.15.0، TypeScript 7.0.2، Vitest 5.1.2، `cross-env` 10.1.0 و pnpm 11.25.0.
@@ -33,7 +33,8 @@
 
 - `061-db-s3-integration`: طبق ADR-0004 برای بعد از v1 به‌تعویق افتاده و در roadmap `blocked` است؛ این task حذف یا completed نشده.
 - `062-entry-auth-ui`: تکمیل شد؛ Journey در viewport 390×640dp و fontScale=1.3 موفق؛ منطق mock-auth/OTP دست‌نخورده.
-- `062-home-learning-path`: تکمیل شد؛ مسیر باغ بر اساس hierarchy واقعی Level/Unit/Lesson گروه‌بندی شده؛ `062-lesson-details` اکنون `ready` است.
+- `062-home-learning-path`: تکمیل شد؛ مسیر باغ بر اساس hierarchy واقعی Level/Unit/Lesson گروه‌بندی شده.
+- `062-lesson-details`: تکمیل شد؛ targetهای فعالیت پیش از شروع پنهان و خلاصهٔ نوع فعالیت حفظ شده؛ `062-learning-shell` اکنون `ready` است.
 - `080-account-privacy-operations`: آماده در هارنس.
 - بازبین آموزشی، حقوق صوت و QA دسترس‌پذیری/دستگاه، گیت انسانی‌اند و عامل خودکار حق بستن آن‌ها را ندارد.
 - فازهای CMS و offline sync تا رفع dependencyهایشان مسدود می‌مانند.
@@ -128,3 +129,13 @@ python3 scripts/harness.py next
 - دو تست جدید Progression/Journey به مجموعه افزوده شد؛ ۱۵۸ تست روی CI واقعی موفق‌اند.
 - task بعدی `062-lesson-details` اکنون `ready` است.
 - QA دستگاه واقعی/TalkBack و مشاهده کودک انجام نشده‌اند؛ این human gates باز می‌مانند.
+
+
+## تکمیل task 062-lesson-details — ۲۰۲۶-۱۲-۱۲
+
+- Commit: `e970a8758da26721caed810c3b75a23f37a495c4`.
+- CI run `48979217568`: هر چهار job موفق؛ Native ۱۵۸ تست، ۰ شکست، ۰ خطا، ۰ skip؛ lint موفق؛ audit/Harness، web build و CMS typecheck/tests/build موفق.
+- Preview هدف هر task از LessonDetails حذف شد؛ هدف و عنوان درس، تعداد/تنوع فعالیت، resume/replay و CTA حفظ شدند.
+- Compact breakpoint جزئیات درس اکنون width<360dp، height<640dp یا fontScale>1.15 است.
+- Regression در viewport ۳۲۰×۵۶۰dp و fontScale=1.3 تأیید می‌کند targetهای درس قبل از شروع نمایش داده نمی‌شوند.
+- task بعدی `062-learning-shell` اکنون `ready` است؛ QA دستگاه/TalkBack و child review همچنان human gates هستند.

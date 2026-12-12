@@ -2146,3 +2146,16 @@
 - NativeUiTest نام regression را به «خلاصه فعالیت بدون افشای target» تغییر داد و برای همهٔ targetهای درس assertDoesNotExist اضافه کرد؛ viewport=320×560dp و fontScale=1.3.
 - هیچ محتوا، شناسه، schema، reducer، artwork یا route تغییر نکرد.
 - Resource sync، audit، Native tests و lint هنوز باید روی commit اجرا شوند.
+
+
+## ۲۰۲۶-۱۲-۱۲ — تکمیل task 062-lesson-details
+
+- Task `062-lesson-details`: completed.
+- Commit: `e970a8758da26721caed810c3b75a23f37a495c4`.
+- CI run `48979217568`: all 4 jobs success; Native ۱۵۸ tests, ۰ failures, ۰ errors, ۰ skipped; lintDebug success; resource sync/audit/Harness success; Web build and Payload CMS typecheck/tests/build success.
+- `LessonDetailsScreen`: target preview row and preview heading removed; lesson title/goal, activity count/type summary, resume/replay state and primary CTA retained.
+- Compact layout uses width<360dp, height<640dp or fontScale>1.15.
+- NativeUiTest compact 320×560dp/fontScale=1.3 verifies all lesson task targets are absent before starting.
+- No content/schema/ID/reducer/route/artwork/auth behavior changed.
+- Next task `062-learning-shell`: ready.
+- Real-device/TalkBack and child usability QA remain human gates.

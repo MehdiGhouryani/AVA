@@ -397,3 +397,13 @@ Payload برای prototype از حالت ADR خارج و به سورس اجرا�
 - CI run `48978118187`: هر ۴ job موفق؛ ۱۵۸ Native tests، صفر failure/error/skip؛ lint، resource sync، repository audit/Harness، web build و CMS typecheck/tests/build موفق.
 - `062-lesson-details` اکنون نخستین task آمادهٔ بعدی است.
 - QA دستگاه واقعی، TalkBack، educator review، حقوق صوت و مشاهده کودک همچنان human gates هستند.
+
+
+## تکمیل LessonDetails — ۲۰۲۶-۱۲-۱۲
+
+- `062-lesson-details` در commit `e970a8758da26721caed810c3b75a23f37a495c4` تکمیل شد.
+- preview هدف taskها حذف شد؛ عنوان، هدف درس، شمار و نوع فعالیت، وضعیت resume/replay و CTA اصلی حفظ شدند.
+- compact breakpoint برای width<360dp، height<640dp یا fontScale>1.15 اعمال شد.
+- تست Native در ۳۲۰×۵۶۰dp و fontScale=1.3 عدم نمایش target پیش از شروع را تأیید می‌کند.
+- CI run `48979217568`: هر ۴ job موفق؛ ۱۵۸ Native tests، صفر failure/error/skip؛ lint، sync، audit/Harness، web و CMS موفق.
+- `062-learning-shell` اکنون نخستین task آماده بعدی است.
