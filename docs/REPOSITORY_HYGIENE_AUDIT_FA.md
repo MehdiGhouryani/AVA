@@ -220,3 +220,48 @@
 - PR #3 مربوط به UI/Entry/Auth باز و merge‌نشده ماند؛ تغییر محصول در cleanup فاز ۱ ادغام نشد.
 - هیچ فایل یا کامپوننت محصول بدون اثبات نبود مصرف‌کننده حذف نشد. React/Vite تاریخی، metadata پلتفرمی، توکن‌های طراحی، کامپوننت‌های migration و mirrorهای assets حفظ شدند.
 - هیچ UI، artwork، محتوای canonical، رفتار محصول یا هویت Living Garden تغییر نکرد. APK/AAB ساخته نشد؛ DB/S3 integration واقعی، device QA و بازبینی انسانی همچنان گیت‌های مستقل هستند.
+
+
+## ۱۳. ممیزی جاری main — ۲۰۲۶-۱۲-۱۲
+
+**Baseline:** `main` در `15d6a430278eda793f320029acd76fca4c937383`. این بخش snapshot جاری را به نتایج تاریخی بالا اضافه می‌کند و آن‌ها را بازنویسی نمی‌کند.
+
+### شمار و ساختار درخت
+
+- Recursive Git tree: **۵۴۹ entry**.
+- توزیع مسیرهای اصلی: `.agents/` ۱۱۹ فایل؛ `docs/` ۱۱۶؛ `android/` ۱۰۸؛ `cms/` ۵۹؛ `src/` ۳۵؛ `scripts/` ۲۷؛ `public/` ۲۵؛ `harness/` ۱۷؛ `design/` ۱۷؛ `reference/` ۸.
+- Blobهای تکراری: **۱۸ گروه**؛ ۱۷ گروه mirror عمدی artwork از `public/ava-assets` به drawableهای Android (۱۶ raster و یک VectorDrawable) و یک گروه فونت Vazirmatn از `public/fonts` به Android font resource.
+- در snapshot جاری duplicate blob مستقل دیگری خارج از این mirrorهای generator دیده نشد. Git blobهای همسان را یک‌بار ذخیره می‌کند؛ حذف مسیر تولیدی هم‌محتوا فضای object database را به‌طور معنادار کم نمی‌کند و منبع/خروجی sync را می‌شکند.
+
+### تصمیم فایل‌ها و مسیرهای حساس
+
+| مسیر/گروه | شواهد مصرف یا نقش | تصمیم |
+|---|---|---|
+| `public/ava-assets` و `android/app/src/main/res/drawable-nodpi` | `scripts/sync-android-resources.py` آن‌ها را mirror می‌کند؛ CI با `--check` hash/محتوا را کنترل می‌کند | هر دو حفظ؛ Android خروجی تولیدی است |
+| `public/fonts/Vazirmatn.ttf` و `android/.../res/font/vazirmatn.ttf` | منبع و خروجی generator | هر دو حفظ |
+| `design/` | content، schema، release hash، tokens و asset manifest canonical | حفظ؛ تغییر فقط با validator/generator |
+| `.agents/` | ۳ skill قفل‌شده با SHA256 و license؛ audit هر سه را verify می‌کند | هیچ فایل skill حذف/ویرایش نشود مگر با فرآیند lock |
+| `reference/` و تصاویر تاریخچه | در `design/screen-references.audit.json` ثبت و audit با hash و set دقیق کنترل می‌شوند | حفظ؛ تصویر خارج از manifest به‌عنوان فایل اضافی تلقی نشود |
+| `src/` و Vite ریشه | root `npm run check` شامل audit و build است؛ `tsconfig.json` به `src` و `design` وابسته است | فعلاً حفظ؛ انتقال فقط با extraction کامل build و مسیرهای asset |
+| `metadata.json` | metadata پلتفرمی Google AI Studio؛ نبود import کد، بی‌نیازی پلتفرم را ثابت نمی‌کند | حفظ |
+| `cms/payload/` و lockfileها | پروژه مستقل Payload/Next با pnpm و lockfile خودش | حفظ جداسازی؛ ادغام lockfile ممنوع |
+| `DesignTokens.kt` و `AvaTokens.kt` | اولی خروجی رنگ‌های خام از JSON؛ دومی نقش‌های معنایی/spacing/motion/elevation | دو مسئولیت متفاوت؛ ادغام/حذف نشود |
+| `AvaUI.kt` و `ui/screens/Components.kt` | migration کامپوننت‌های قدیمی به R01 هنوز همهٔ صفحه‌ها را پوشش نداده | تا مهاجرت آخرین مصرف‌کننده حفظ |
+| `README.md` و `docs/README.md` | یکی quick start ریشه و دیگری index اسناد تخصصی است | هر دو حفظ |
+| `docs/history/` و `harness/WORKLOG.md` | تاریخچه و شواهد اجرای قابل ردیابی | حفظ؛ خلاصه‌سازی به معنی حذف شواهد نیست |
+
+### گیت‌های واقعی روی همین baseline
+
+CI run `48928540858` روی commit `15d6a430278eda793f320029acd76fca4c937383` کامل و موفق شد:
+
+- Native: **۱۵۶ تست، ۰ failure، ۰ error، ۰ skipped**؛ `testDebugUnitTest` و `lintDebug` موفق.
+- Web prototype build: موفق.
+- Payload CMS typecheck، tests و build: موفق.
+- Contracts/assets/repository hygiene: موفق؛ Harness معتبر (۲۲ task در ۶ phase)، Activity kinds tests برابر ۷/۷، Docs check صفر مشکل و Project audit موفق.
+- Project audit: content/release/audio/CMS contracts، Payload prototype، harness، deterministic bundle/tamper، migration، docs consistency، asset dimensions، ۳ skill hash، ۱۰ design references، font و generated native resources را کنترل کرد.
+
+### نتیجهٔ پاک‌سازی
+
+هیچ فایل/پوشه‌ای حذف یا جابه‌جا نشد؛ هیچ کاندیدای حذف با شواهد کافی برای نبود مصرف‌کننده، نبود نقش generator، نبود نیاز تاریخی و نبود اثر بر audit اثبات نشد. این **نتیجهٔ مثبت ممیزی** است، نه توقف کار: ساختار موجود مرزهای روشن دارد و حذف کپی‌های تولیدی/تاریخی فقط برای کاهش شمار فایل‌ها آسیب‌زا خواهد بود.
+
+**محدودیت:** GitHub recursive tree، فایل‌های tracked را نشان می‌دهد؛ وضعیت working tree محلی یا فایل untracked روی رایانهٔ مالک از این ابزار قابل مشاهده نیست. CI audit روی checkout خودش موفق است، اما این به معنی مشاهدهٔ فایل‌های محلی کاربر نیست.

@@ -218,7 +218,7 @@
           "id": "060-learning-ux",
           "titleFa": "طراحی UX/UI آموزشی و تعامل کودک برای مسیر یادگیری",
           "priority": "P0",
-          "status": "in_progress",
+          "status": "completed",
           "automationAllowed": true,
           "dependsOn": [
             "060-curriculum-specs"
@@ -272,7 +272,7 @@
           "id": "060-repository-hygiene",
           "titleFa": "پاک‌سازی کنترل‌شده ساختار فایل‌ها و آماده‌سازی زیرساخت",
           "priority": "P1",
-          "status": "blocked",
+          "status": "completed",
           "automationAllowed": true,
           "dependsOn": [
             "060-master-source"
@@ -306,7 +306,8 @@
           "evidenceFiles": [
             "docs/REPOSITORY_HYGIENE_AUDIT_FA.md",
             "docs/PROJECT_MAP_FA.md",
-            "harness/WORKLOG.md"
+            "harness/WORKLOG.md",
+            "PROJECT_STATE.md"
           ],
           "gates": [
             {
@@ -329,7 +330,7 @@
           "id": "060-implementation-plan",
           "titleFa": "تبدیل مشخصات آموزشی و UX به برش‌های پیاده‌سازی قابل‌آزمون",
           "priority": "P1",
-          "status": "blocked",
+          "status": "in_progress",
           "automationAllowed": true,
           "dependsOn": [
             "060-curriculum-specs",
@@ -358,7 +359,9 @@
           "evidenceFiles": [
             "docs/AVA_MASTER_SOURCE_FA.md",
             "harness/roadmap.json",
-            "harness/WORKLOG.md"
+            "harness/WORKLOG.md",
+            "docs/LEARNING_UX_SPEC_FA.md",
+            "docs/LESSON_ACTIVITY_SPECS_FA.md"
           ],
           "gates": [
             {

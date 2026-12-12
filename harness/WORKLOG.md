@@ -833,3 +833,17 @@ Next action:
 - Updated: `docs/UX_CONFORMANCE_FA.md` با baseline جدید و تفکیک read-in-code از device/child QA؛ `docs/README.md`، master source و roadmap evidenceFiles نیز به‌روزرسانی شدند.
 - No UI code, content JSON, schema, generated resource or artwork changed.
 - Child usability/educator approval/device QA remain human gates; CI gates for this commit pending.
+
+
+## ۲۰۲۶-۱۲-۱۲ — تکمیل UX و ممیزی ساختار مخزن
+
+- Task `060-learning-ux`: completed.
+- Commit UX: `15d6a430278eda793f320029acd76fca4c937383`.
+- CI run `48928540858`: workflow کامل success؛ Native ۱۵۶ تست/۰ failure/۰ error/۰ skip؛ lint موفق؛ web build موفق؛ Payload CMS typecheck/tests/build موفق؛ repository audit موفق؛ Harness ۲۲ task/۶ phase معتبر؛ Activity Kinds ۷/۷؛ Docs check صفر مشکل.
+- Task `060-repository-hygiene`: completed.
+- Tree baseline: ۵۴۹ entry؛ ۱۸ گروه duplicate blob: ۱۷ mirror artwork و یک mirror فونت. این‌ها خروجی‌های generator هستند؛ حذفشان منبع/خروجی sync را می‌شکند و فضای object database را کم نمی‌کند.
+- Root Vite build همچنان `src/` و `design/` را مصرف می‌کند؛ CMS و lockfile مستقل؛ metadata پلتفرمی؛ skills pinned؛ reference/history تحت audit؛ tokens و component migration هم‌پوشانی ظاهری اما نقش متفاوت دارند.
+- No file/folder deleted or moved. No safe deletion candidate met all evidence gates.
+- Corrected asset count in master source: ۱۷ artwork + Vazirmatn.
+- Project map clarified ۲۲ operational destinations plus Splash.
+- Next task `060-implementation-plan`: in_progress.

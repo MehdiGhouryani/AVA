@@ -7,7 +7,7 @@
 | data/AuthRepository.kt | قرارداد و mock قابل تزریق، انقضا/قفل |
 | storage/LearnerRepository.kt | مدل داده، DataStore و مخزن حافظه |
 | platform/AndroidNarrator.kt | voice فارسی آفلاین و صدای تشویق کوتاه |
-| ui/AvaViewModel.kt | state و رفتار ۲۲ مقصد، صف ذخیره، auth و یادگیری |
+| ui/AvaViewModel.kt | state و رفتار ۲۲ مقصد عملیاتی (به‌علاوه Splash آغازین)، صف ذخیره، auth و یادگیری |
 | ui/AvaActions.kt | قرارداد رویداد مستقل از ViewModel برای نمایش |
 | ui/screens/ | صفحات ورود، یادگیری، قصه، پروفایل و اجزای مشترک |
 | ui/theme/ | typography و semantic palette |
@@ -80,3 +80,10 @@
 - `Exercise.wrongCount` و دکمهٔ «رد کردن این قدم» پس از دو پاسخ نادرست.
 - `scripts/`: `jvm-core-check.py` (+ `jvm-core-check/`)، `export-educator-pack.py`، `test-activity-kinds.py`، `check-docs.py`.
 - `docs/`: `EXECUTION_PHASES_FA.md`، `COMPLETION_PLAN_FA.md`، `UX_CONFORMANCE_FA.md`، `EDUCATOR_REVIEW_PACK_FA.md`، `CURRICULUM_BLUEPRINT_FA.md`، `READINESS_REVIEW_FA.md`.
+
+
+## ممیزی مسیرهای جاری در main — ۲۰۲۶-۱۲-۱۲
+
+- ماتریس مسیرها ۲۳ route را پوشش می‌دهد؛ این شمارش Splash را هم شامل می‌شود. ۲۲ مقصد عملیاتی ViewModel از Splash جدا هستند.
+- `src/` پروتوتایپ تاریخی محصول نهایی نیست، اما هنوز در build وب ریشه استفاده می‌شود: `package.json` دستور check را به audit و `npm run build` وصل می‌کند و `tsconfig.json` شامل `src` و `design` است. انتقال آن بدون جدا کردن build و public مشترک مجاز نیست.
+- `cms/payload/` پروژهٔ مستقل با pnpm و lockfile مستقل است؛ lockfile ریشهٔ npm جایگزین آن نیست.

@@ -1,6 +1,6 @@
 # وضعیت جاری پروژه AVA
 
-**آخرین بازبینی:** ۲۰۲۶-۱۲-۰۱  
+**آخرین بازبینی:** ۲۰۲۶-۱۲-۱۲  
 **مخزن:** `MehdiGhouryani/AVA` · شاخهٔ اصلی: `main`
 
 این فایل فقط snapshot عملیاتی کوتاه است. برای جزئیات و شواهد، اسناد canonical زیر را بخوانید؛ تاریخچهٔ آزمون‌ها در این فایل تکثیر نمی‌شود.
@@ -94,3 +94,15 @@ python3 scripts/harness.py next
 - Baseline main در شروع پژوهش: `61a552327cc8d108125554bd24d82d818f40a9de`.
 - محتوای canonical همچنان `0.6.1-dev.1` و `approvedForRelease=false` است.
 - هیچ تغییر محتوای آموزشی/شناسه/کد در این مرحله مجاز نشده است.
+
+
+## وضعیت جاری چرخه ۰۶۰ — ۲۰۲۶-۱۲-۱۲
+
+- `060-master-source`: completed.
+- `060-curriculum-research`: completed.
+- `060-curriculum-specs`: completed؛ ۴۴ درس/۱۶۷ فعالیت مستند شده‌اند.
+- `060-learning-ux`: completed؛ UX مسیر یادگیری، stateها، wireframeها و conformance ثبت شده‌اند. آزمون کودک و QA دستگاه همچنان human gate هستند.
+- `060-repository-hygiene`: completed؛ ممیزی ۵۴۹ entry و ۱۸ گروه mirror انجام شد؛ هیچ حذف/جابجایی غیرموجهی انجام نشد.
+- `060-implementation-plan`: in_progress؛ برنامهٔ برش‌های کدنویسی و ترتیب gateها در حال تدوین است.
+- آخرین CI کامل: [run 48928540858](https://github.com/MehdiGhouryani/AVA/actions/runs/48928540858) — چهار job موفق؛ ۱۵۶ Native tests، صفر failure/error/skip و lint موفق.
+- تعداد artwork در manifest: ۱۷؛ به‌علاوهٔ فونت Vazirmatn. محتوا همچنان `approvedForRelease=false`.
