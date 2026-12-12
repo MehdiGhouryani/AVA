@@ -93,6 +93,22 @@ class AvaViewModelTest {
         val v=vm(MemoryLearnerRepository(Learner(mistakes=setOf(later,"removed:0",earlier))));runCurrent()
         v.review(ReviewMode.Mistakes);assertEquals(listOf(earlier,later),v.state.value.reviewKeys)
     }
+
+    @Test fun lessonExitCancelKeepsCurrentQuestionAndSession()=runTest {
+        val repo=MemoryLearnerRepository()
+        val v=vm(repo);runCurrent();v.continueLearning()
+        v.choose(v.state.value.tasks[0].target);v.check();v.advance();runCurrent()
+        val index=v.state.value.exercise.index
+        val taskId=v.state.value.tasks[index].id
+        assertTrue(v.back())
+        assertEquals(Confirmation.ExitLesson,v.state.value.confirmation)
+        v.confirm(null);runCurrent()
+        assertEquals(Route.Lesson,v.state.value.route)
+        assertEquals(index,v.state.value.exercise.index)
+        assertEquals(taskId,v.state.value.tasks[v.state.value.exercise.index].id)
+        assertEquals(index,repo.data.value.activeIndex)
+    }
+
     @Test fun lessonExitConfirmsAndResumesCompletedStep()=runTest {
         val repo=MemoryLearnerRepository();val v=vm(repo);runCurrent();v.continueLearning();v.choose(v.state.value.tasks[0].target);v.check();v.advance();assertTrue(v.back());assertEquals(Confirmation.ExitLesson,v.state.value.confirmation)
         v.confirmAction();runCurrent();assertEquals(Route.Home,v.state.value.route);v.continueLearning();assertEquals(1,v.state.value.exercise.index);assertEquals(1,repo.data.value.activeIndex)

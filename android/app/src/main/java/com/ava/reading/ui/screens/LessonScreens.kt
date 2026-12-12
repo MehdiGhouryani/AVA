@@ -300,7 +300,7 @@ private fun kindKey(kind: TaskKind)=when(ActivityRegistry[kind].family) {
 
 @Composable private fun LessonResultScreen(s: AvaState,a: AvaActions) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        val compact=maxHeight<LayoutThresholds.compactHeight || LocalDensity.current.fontScale>1.15f
+        val compact=maxWidth<LayoutThresholds.compactWidth || maxHeight<LayoutThresholds.compactHeight || LocalDensity.current.fontScale>1.15f
         val next=nextLesson(s.learner.completed,s.lessons)
         val allDone=s.lessons.all {it.id in s.learner.completed}
         Page(if(s.reviewing)txt("practice_title") else s.lesson.title,a.back) {

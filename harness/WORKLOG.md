@@ -2170,3 +2170,13 @@
 - Gaps: Result compact breakpoint omits width; no explicit 320×560dp/fontScale=1.5 shell test; canceling ExitLesson confirmation has no direct regression test.
 - Planned: include width in Result compact mode; add a compact large-text shell test and cancel-exit preservation test. Avoid unnecessary renderer/reducer refactor because the existing shell structure already meets the fixed-footer ordering.
 - No reducer/session/back implementation change planned unless tests expose a defect.
+
+
+## ۲۰۲۶-۱۲-۱۲ — سخت‌سازی پوسته درس (در انتظار CI)
+
+- Task `062-learning-shell`: `in_progress`.
+- `LessonResultScreen` اکنون compact breakpoint مشترک width<360dp، height<640dp یا fontScale>1.15 را لحاظ می‌کند.
+- `WidthsUiTest` امکان fontScale واقعی را می‌پذیرد و regression در ۳۲۰×۵۶۰dp/fontScale=1.5 اضافه شد؛ عنوان، stimulus و CTA ثابتِ footer بررسی می‌شوند.
+- `AvaViewModelTest` تست لغو ExitLesson را اضافه کرد؛ dialog بسته می‌شود و route، exercise index، task جاری و persisted activeIndex حفظ می‌شوند.
+- سؤال فعلی از قبل content-only scroll، footer ثابت، progress متن/نوار، feedback polite live region، skip gate و system/header back confirmation داشت؛ reducer و session logic عمداً بازنویسی نشدند.
+- Native tests/lint/audit برای commit جدید هنوز اجرا نشده‌اند.

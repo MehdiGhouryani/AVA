@@ -32,10 +32,10 @@ import org.robolectric.annotation.*
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class WidthsUiTest {
     @get:Rule val ui=createAndroidComposeRule<ComponentActivity>()
-    private fun render(state: ()->AvaState,actions:AvaActions=AvaActions(),width:Int,height:Int) {
+    private fun render(state: ()->AvaState,actions:AvaActions=AvaActions(),width:Int,height:Int,fontScale:Float=1f) {
         ui.setContent {
             val density=LocalDensity.current
-            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl,LocalDensity provides Density(density.density,1f)) {
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl,LocalDensity provides Density(density.density,fontScale)) {
                 AvaTheme {Box(Modifier.requiredSize(width.dp,height.dp)) {AvaApp(state(),actions)}}
             }
         }
@@ -65,6 +65,16 @@ class WidthsUiTest {
         ui.onNodeWithText("پ").performScrollTo().assertIsDisplayed()
         val radio=SemanticsMatcher.expectValue(SemanticsProperties.Role,Role.RadioButton)
         ui.onAllNodes(radio).assertCountEquals(3)
+        ui.onNodeWithText("بررسی کن").assertIsDisplayed()
+    }
+
+
+    @Config(qualifiers="w320dp-h560dp-mdpi")
+    @Test fun lessonShellKeepsFooterVisibleAt320dpLargeText() {
+        val first=Catalog.lessons.first()
+        render({AvaState(route=Route.Lesson)},width=320,height=560,fontScale=1.5f)
+        ui.onNodeWithText(first.title).assertIsDisplayed()
+        ui.onAllNodesWithText(first.tasks.first().target)[1].performScrollTo().assertIsDisplayed()
         ui.onNodeWithText("بررسی کن").assertIsDisplayed()
     }
 
