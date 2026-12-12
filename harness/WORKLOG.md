@@ -740,3 +740,17 @@ Next action:
 - نکتهٔ مهم زمینه‌ای: شبکه رشد سازمان پژوهش، کتاب نو نگاشت «فارسی می‌خوانم» پایه اول را در ۱۴۰۵ معرفی می‌کند و گزارش‌های ۱۴۰۵ از گسترش برنامه درسی مدرسه‌ای از ۸ مدرسه آزمایشی به حدود ۲۰۰ مدرسه منتخب خبر می‌دهند. نسخهٔ برنامه هدف AVA باید پیش از تثبیت mapping مشخص شود.
 - خروجی در حال تهیه: ثبت شواهد با نمونه/روش/محدودیت، تحلیل آوا/نویسه/اعراب/اتصال، ممیزی طرح ۱۰ واحدی و پرسش‌های باز برای متخصص.
 - Commands: در این مرحله هنوز gateهای پژوهش اجرا نشده‌اند؛ CI قبلی فقط برای task قبلی معتبر است.
+
+
+## ۲۰۲۶-۱۲-۱۲ — پژوهش سوادآموزی فارسی و ممیزی طرح ۱۰ واحدی
+
+- Task ID: `060-curriculum-research` — `in_progress`.
+- Baseline: `main` `2a9438d4d66e00cc32850a66145024de7f7309a2`.
+- Files changed in this research commit: `docs/PERSIAN_LITERACY_RESEARCH_FA.md` (new)، `docs/RESEARCH_FA.md`، `docs/CURRICULUM_BLUEPRINT_FA.md`، `docs/AVA_MASTER_SOURCE_FA.md`، `docs/README.md`، `harness/WORKLOG.md`.
+- Sources opened/read: راهنمای رسمی OERP ۱۴۰۱–۰۲ ص. ۶۸–۶۹؛ Rahbari & Sénéchal 2010؛ Bakhtiar et al. 2021؛ Mohseni & McBride 2020؛ Akbari et al. 2019؛ Zarifian & Fotuhi 2020؛ Hermena 2021؛ Changizi et al. 2026؛ IES/WWC K–3؛ معرفی رسمی شبکه رشد برای «فارسی می‌خوانم» پایه اول.
+- Static source inspection: content baseline 0.6.1-dev.1، ۱ سطح، ۳ واحد، ۶ درس، ۱۷ فعالیت و approvedForRelease=false؛ گزینه‌های انحرافی و واژه‌های فعلی بررسی شدند.
+- Findings: شمارش distractor به‌عنوان حروف آموخته‌شده خطای پیش‌نیاز می‌سازد؛ واژه‌های دارای ترکیب مصوت بلند/کوتاه از heuristic فعلی جا می‌مانند؛ «د» در واژه‌های طرح پیش از معرفی صریح استفاده شده؛ نقش الف/آ و و/ی باید تفکیک شود؛ ۱۰ واحد طرح همه مهارت‌های پایه اول و ۳۲ حرف را پوشش نمی‌دهد؛ مسیرهای سنی ۴–۷ باید تفکیک شوند.
+- Evidence quality: یافته‌های بزرگسالان برای UX و تمایز نقطه فقط شواهد غیرمستقیم‌اند؛ مطالعه‌های مقطعی/همبستگی علت‌ومعلول اثبات نمی‌کنند؛ هیچ منبعی اثربخشی AVA را آزمایش نکرده است.
+- Commands/gates: در این مرحله هنوز `scripts/harness.py validate` و `scripts/audit-project.py` برای commit جدید اجرا نشده‌اند؛ نتیجه CI قبلی فقط task مرجع مادر را پوشش می‌دهد.
+- Human gate: EDU-01 تا EDU-12 برای مخاطب، نسخه curriculum، اعراب، نقش و/ی، شکل‌های پیوسته، دامنه الفبا، نگارش، واژگان، صوت و طول درس باز هستند.
+- Next action: CI commit پژوهش را بررسی و gateها را تأیید کن؛ سپس بسته مشخصات هر درس/فعالیت را بر اساس همین یافته‌ها تدوین کن.
