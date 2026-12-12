@@ -248,7 +248,8 @@
             "docs/AVA_MASTER_SOURCE_FA.md",
             "docs/UX_CONFORMANCE_FA.md",
             "docs/SCREEN_MATRIX_FA.md",
-            "harness/WORKLOG.md"
+            "harness/WORKLOG.md",
+            "docs/LEARNING_UX_SPEC_FA.md"
           ],
           "gates": [
             {

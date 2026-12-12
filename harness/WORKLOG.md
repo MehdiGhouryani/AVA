@@ -820,3 +820,16 @@ Next action:
 - محدودیت‌ها و blockers مستندند؛ هیچ محتوا/شناسه/renderer/schema تغییر نکرده و `approvedForRelease=false` باقی است.
 - Task بعدی `060-learning-ux`: in_progress؛ dependency تکمیل شد.
 - Scope این task: مستندات UX، screen matrix، design system و playbook؛ هنوز کد UI تغییر نمی‌کند.
+
+
+## ۲۰۲۶-۱۲-۱۲ — آغاز و تدوین مشخصات UX/UI مسیر یادگیری
+
+- Task ID: `060-learning-ux` — `in_progress`.
+- Baseline: `c9bf3f4f6789305e4fe63fa34bee84d980d65668` روی main.
+- ReadFirst: AGENTS، master source، SCREEN_MATRIX، UX_CONFORMANCE، ACTIVITY_ENGINE، AVA_UX_DISCOVERY، AVA_DESIGN_SYSTEM و UI_UX_BACKLOG.
+- Source reviewed: HomeScreen.kt، LessonScreens.kt، PracticeScreen.kt، AvaApp.kt، AvaTheme.kt، AvaViewModel.kt، Progression.kt، Models.kt و رشته‌های فارسی UI.
+- Findings: ۴۴ lesson node باید unit-group شود؛ LessonDetails targetهای هر task را پیش‌نمایش می‌دهد؛ Initial/Final از ListenCard عمومی استفاده می‌کنند؛ Blend/BuildWord هر دو TokenBuild با target آشکارند؛ Practice learnedTaskKeys شامل همه taskهای درس‌های completed است و spaced repetition/mastery نیست؛ skip وضعیت مستقل در progress ندارد؛ assetRefs در renderer مصرف نمی‌شود؛ breakpointها بین صفحه‌ها یکسان نیستند.
+- Created: `docs/LEARNING_UX_SPEC_FA.md` شامل wireframeهای Home/Details/Lesson/Practice، state matrix، مشخصات ۷ نوع فعالیت اصلی و وضعیت Find/Bubble/Match/Segment/PositionalForm، feedback/completion/review، artwork، responsive، RTL، accessibility و QA checklist.
+- Updated: `docs/UX_CONFORMANCE_FA.md` با baseline جدید و تفکیک read-in-code از device/child QA؛ `docs/README.md`، master source و roadmap evidenceFiles نیز به‌روزرسانی شدند.
+- No UI code, content JSON, schema, generated resource or artwork changed.
+- Child usability/educator approval/device QA remain human gates; CI gates for this commit pending.

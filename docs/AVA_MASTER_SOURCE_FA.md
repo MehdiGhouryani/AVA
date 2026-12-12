@@ -488,3 +488,11 @@ AVA زمانی از نظر محصول/مهندسی آماده اعلام تکم�
 - `060-learning-ux`: in_progress؛ طراحی حالت‌به‌حالت مسیر یادگیری و صفحه‌های آموزشی آغاز می‌شود.
 - `060-repository-hygiene` و `060-implementation-plan`: blocked تا تکمیل پیش‌نیازهایشان.
 - Human gates EDU-01…EDU-14 همچنان باز هستند؛ تکمیل مشخصات به معنی approval آموزشی یا انتشار نیست.
+
+
+## UX/UI مسیر یادگیری — ۲۰۲۶-۱۲-۱۲
+
+- `docs/LEARNING_UX_SPEC_FA.md` مرجع draft برای Home path، LessonDetails، Activity renderers، feedback، completion و Practice/review است.
+- مسیر ۴۴ درس باید بر اساس ۱۰ واحد گروه‌بندی شود؛ نمایش هم‌زمان ۴۴ node توصیه نمی‌شود.
+- محدودیت‌های واقعی renderer، promptهای Initial/Final، وضعیت assetRefs و نادرستی تعبیر «آموخته‌ها» در Practice ثبت شده‌اند.
+- این سند طراحی است؛ هیچ UI code یا asset در این task تغییر نکرده و usability با کودک هنوز آزموده نشده است.
