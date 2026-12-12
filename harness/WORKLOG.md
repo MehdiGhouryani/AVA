@@ -2123,3 +2123,15 @@
 - Current canonical seed remains ۳ units/۶ lessons/۱۷ activities; ۱۰ units/۴۴ lessons are not fabricated.
 - Next task `062-lesson-details`: ready.
 - Real-device/TalkBack QA and child usability review remain human gates.
+
+
+## ۲۰۲۶-۱۲-۱۲ — آغاز task 062-lesson-details
+
+- Task: `062-lesson-details`؛ وضعیت `in_progress`.
+- Baseline: `f15c2ebf46e5b0e5f1adf0df00f8c13ed5691831` روی `main`.
+- CI baseline: run `48978727628` روی commit `f15c2ebf46e5b0e5f1adf0df00f8c13ed5691831` موفق؛ ۱۵۸ Native tests، صفر failure/error/skip، lint و هر چهار job workflow موفق.
+- ReadFirst: AGENTS، master source، learning UX spec، phase 062 playbook، lesson/activity specs، LessonScreens و Components.
+- Finding: `LessonDetailsScreen` هم خلاصه تعداد/نوع فعالیت را نشان می‌دهد و هم target واقعی هر task را در کارت‌های preview تکرار می‌کند؛ این target preview پاسخ/محرک فعالیت را پیش از شروع آشکار و صفحه را در عرض کم شلوغ می‌کند.
+- Scope: حذف preview targetهای task؛ حفظ عنوان، هدف درس، تعداد و تنوع فعالیت، وضعیت resume/replay و CTA اصلی. فقط layout محلی LessonDetails در width/height/fontScale compact تنظیم می‌شود.
+- No lesson/task IDs, content JSON, schema, reducer, audio, route, artwork or authentication logic changes.
+- Tests and CI gates pending.

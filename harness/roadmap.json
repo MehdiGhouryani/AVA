@@ -771,7 +771,7 @@
           "id": "062-lesson-details",
           "titleFa": "ساده‌سازی صفحه جزئیات درس و خلاصه نوع فعالیت",
           "priority": "P0",
-          "status": "ready",
+          "status": "in_progress",
           "automationAllowed": true,
           "dependsOn": [
             "062-home-learning-path"
