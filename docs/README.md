@@ -5,6 +5,7 @@
 |---|---|
 | AVA_MASTER_SOURCE_FA.md | مرجع مادر محصول، پژوهش، curriculum، UX/UI، معماری، hygiene و اجرای صفر تا صد |
 | PERSIAN_LITERACY_RESEARCH_FA.md | پژوهش سوادآموزی فارسی، منابع اولیه و ممیزی علمی/آموزشی طرح ۱۰ واحدی |
+| LESSON_ACTIVITY_SPECS_FA.md | مشخصات هدف، پیش‌نیاز، تعامل، distractor، صوت، fallback و معیار پایان برای ۴۴ درس/۱۶۷ فعالیت |
 | ../README.md | معرفی مخزن، معماری و راه‌اندازی سریع |
 | AVA_MASTER_ROADMAP_FA.md | دامنه، فازها و دروازه‌های تکمیل |
 | PAGE_DESIGN_PLAN_FA.md | ممیزی تصاویر، مشخصات صفحه‌به‌صفحه و ترتیب تکمیل |

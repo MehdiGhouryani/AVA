@@ -788,3 +788,16 @@ Next action:
 - بازیابی از نسخه سالم همان سند در commit `61a552327cc8d108125554bd24d82d818f40a9de` انجام شد؛ طول نسخه بازیابی‌شده ۲۶٬۴۵۶ کاراکتر بود و سپس پیوند پژوهش و وضعیت taskها دوباره افزوده شد.
 - هیچ کد یا داده canonical تغییر نکرد. فایل‌های دیگر در بازبینی سالم بودند؛ Worklog و roadmap حفظ شدند.
 - این commit فقط `docs/AVA_MASTER_SOURCE_FA.md` را بازیابی و این Worklog را ثبت می‌کند.
+
+
+## ۲۰۲۶-۱۲-۱۲ — تدوین مشخصات ۴۴ درس و ۱۶۷ فعالیت
+
+- Task ID: `060-curriculum-specs` — `in_progress`.
+- Baseline main: `9062c0ac85fafd278a70e7e6ca1168e8c2c109e9`.
+- ReadFirst: AGENTS، master source، پژوهش فارسی، curriculum blueprint، level sequence، Activity Engine، Educator Review Pack و content schema.
+- Renderer/registry/validator مطالعه شد: ActivityRegistry.kt، Models.kt، LessonScreens.kt، Exercise.kt، validate-content-contract.py، validate-audio-inventory.py و export-educator-pack.py.
+- Findings: Recognize target را آشکار می‌کند؛ Blend/BuildWord هر دو TokenBuild با target آشکارند و blending واجی نیست؛ Initial/Final از ListenCard مشترک استفاده می‌کنند و prompt فعلی با واژه محرک دقیق نیست؛ assetRefs در renderer مصرف نمی‌شود؛ Match در validator انتشار مسدود است؛ Segment/PositionalForm renderer آموزشی اختصاصی ندارند؛ task schema prompt/hint/feedback اختصاصی ندارد.
+- Specs: ۶ درس/۱۷ task موجود با ID ثابت؛ ۳۸ درس/۱۵۰ task پیشنهادی با candidate ID؛ هدف/پیش‌نیاز/معیار پایان؛ پروفایل نوع فعالیت؛ prompt/response/distractor/hint/feedback/retry/audioRef/fallback/asset/completion؛ blocker واژه‌ها و گیت انسانی.
+- هیچ canonical JSON/schema/renderer/assets/audio inventory تغییر نکرد.
+- بازیابی master source از commit سالم `61a552327cc8d108125554bd24d82d818f40a9de` قبلاً انجام و در Worklog ثبت شده است.
+- Gateهای این commit هنوز اجرا نشده‌اند.

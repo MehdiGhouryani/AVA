@@ -470,3 +470,11 @@ AVA زمانی از نظر محصول/مهندسی آماده اعلام تکم�
 - `060-curriculum-research`: completed؛ گزارش پژوهش و ممیزی طرح ثبت شد؛ gateهای Harness و Project Audit در job مربوط به run `48925578248` موفق‌اند. این نتیجه تأیید انسانی برنامه درسی نیست.
 - `060-curriculum-specs`: in_progress؛ تدوین شناسنامه دقیق درس و فعالیت آغاز شده است.
 - `060-learning-ux`، `060-repository-hygiene` و `060-implementation-plan`: blocked تا پیش‌نیازهای تعریف‌شده در roadmap تکمیل شوند.
+
+
+## مشخصات درس‌ها و فعالیت‌ها — ۲۰۲۶-۱۲-۱۲
+
+- `docs/LESSON_ACTIVITY_SPECS_FA.md` مشخصات draft برای ۶ درس/۱۷ فعالیت فعلی و ۳۸ درس/۱۵۰ فعالیت پیشنهادی را ثبت می‌کند.
+- IDهای فعلی ثابت‌اند؛ IDهای جدید فقط candidate هستند.
+- مشخصات با ActivityRegistry/schema فعلی محدود شده‌اند؛ Match، Segment و PositionalForm برای استفاده آموزشی/انتشار مستقل آماده نیستند.
+- هیچ فعالیت جدیدی به content.fa.json منتقل نشده و `approvedForRelease=false` حفظ می‌شود.
