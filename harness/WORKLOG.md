@@ -2048,3 +2048,15 @@
 - علت دقیق: task `080-child-usability-review` مسیر `docs/PROJECT_STATE.md` را به‌عنوان readFirst/evidence معرفی کرده بود، درحالی‌که فایل واقعی در ریشه با نام `PROJECT_STATE.md` قرار دارد.
 - مسیر به `PROJECT_STATE.md` اصلاح شد؛ هیچ کد محصول یا محتوای canonical تغییر نکرد.
 - این commit صرفاً اصلاح خطای مسیر است؛ نتیجهٔ نهایی CI جدید هنوز در زمان ثبت این خط سطر معلوم نیست.
+
+
+## ۲۰۲۶-۱۲-۱۲ — آغاز task 062-home-learning-path
+
+- Task: `062-home-learning-path`؛ وضعیت `in_progress`.
+- Baseline: `302d764fbebcb27adf8470e3f3577cd87e197fe8` روی `main`.
+- CI baseline برنامه اجرایی: run `48976436112` موفق؛ Harness ۳۲ task/۶ فاز، audit موفق، Native ۱۵۶ تست/۰ failure/۰ error/۰ skip، lint موفق، Web build موفق و CMS typecheck/tests/build موفق.
+- ReadFirst: `AGENTS.md`، master source، learning UX spec، phase 062 playbook، Project Map، HomeScreen، Progression، Models و JourneyUiTest.
+- Read-in-code: `AvaState.content` دارای `ContentSnapshot.levels` و hierarchy واقعی Level/Unit/Lesson است؛ `HomeScreen` فعلی lessonها را به‌صورت flat و offset یکی‌درمیان نشان می‌دهد؛ `pathNodes` منطق current/done/locked را از ترتیب flat lessons مشتق می‌کند.
+- Seed فعلی فقط ۳ واحد و ۶ درس دارد؛ ۱۰ واحد/۴۴ درس برنامه توسعه‌اند و نباید به‌صورت محتوای ساختگی نمایش داده شوند. پیاده‌سازی باید با hierarchy موجود scale شود و تعداد فعلی را صادقانه نشان دهد.
+- Planned: گروه‌بندی unit-based، باز بودن واحد جاری، جمع‌شدن واحدهای تکمیل‌شده با امکان بازکردن، و نمایش خلاصه/قفل برای واحدهای آینده؛ حفظ stable IDs، unlock/resume و progress.
+- No product code changed yet; implementation and tests are in progress.

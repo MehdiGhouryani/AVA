@@ -695,7 +695,7 @@
           "id": "062-home-learning-path",
           "titleFa": "بازطراحی مسیر باغ با گروه‌بندی واحدها و وضعیت‌های ادامه",
           "priority": "P0",
-          "status": "ready",
+          "status": "in_progress",
           "automationAllowed": true,
           "dependsOn": [
             "060-implementation-plan",
