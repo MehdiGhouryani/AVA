@@ -35,6 +35,350 @@
   ],
   "phases": [
     {
+      "id": "060",
+      "titleFa": "مبنای یکپارچه‌سازی، پژوهش آموزشی و طراحی AVA",
+      "playbook": "harness/phases/060_MASTER_SOURCE_FA.md",
+      "exitGate": [
+        "مرجع مادر AVA با وضعیت واقعی، سلسله‌مراتب منابع، اصول آموزشی، UX، معماری و نقشه اجرای یکپارچه نگهداری شود.",
+        "پژوهش سوادآموزی فارسی با منابع اولیه و تفکیک شواهد از داوری طراحی تکمیل شود.",
+        "برای هر درس و فعالیت، هدف، پیش‌نیاز، محرک، تعامل، بازخورد، دارایی بصری و معیار پایان مشخص باشد.",
+        "طراحی تجربه یادگیری و صفحه‌های آموزشی با قراردادهای کودک، RTL و دسترس‌پذیری منطبق باشد.",
+        "پاک‌سازی فقط بر اساس شواهد مصرف/تولید و با حفظ فایل‌های تاریخی، مرجع و تولیدشده انجام شود.",
+        "پیاده‌سازی به برش‌های کوچک با شناسه پایدار، تست و گیت انسانی تقسیم شود."
+      ],
+      "tasks": [
+        {
+          "id": "060-master-source",
+          "titleFa": "ایجاد سند مرجع مادر و هم‌ترازی اسناد پروژه",
+          "priority": "P0",
+          "status": "in_progress",
+          "automationAllowed": true,
+          "dependsOn": [],
+          "readFirst": [
+            "AGENTS.md",
+            "README.md",
+            "PROJECT_STATE.md",
+            "docs/README.md",
+            "docs/PROGRESS_FA.md",
+            "docs/PROJECT_MAP_FA.md",
+            "docs/RESEARCH_FA.md",
+            "docs/LEVEL1_SEQUENCE_FA.md",
+            "docs/CURRICULUM_BLUEPRINT_FA.md",
+            "docs/PAGE_DESIGN_PLAN_FA.md",
+            "docs/SCREEN_MATRIX_FA.md",
+            "docs/UX_CONFORMANCE_FA.md",
+            "docs/REPOSITORY_HYGIENE_AUDIT_FA.md",
+            "docs/design/AVA_UX_DISCOVERY.md",
+            "docs/design/AVA_DESIGN_SYSTEM.md",
+            "docs/design/UI_UX_BACKLOG_NON_LESSON_FA.md"
+          ],
+          "allowedPaths": [
+            "docs/**",
+            "harness/**",
+            "PROJECT_STATE.md"
+          ],
+          "acceptance": [
+            "docs/AVA_MASTER_SOURCE_FA.md یک مرجع زنده و فارسی با baseline، مرزهای محصول، منابع حقیقت، اصول آموزشی، UX/UI، معماری، پاک‌سازی، گیت‌ها و نقشه اجرای صفر تا صد داشته باشد.",
+            "وضعیت موجود، پیشنهاد طراحی، شواهد پژوهشی و گیت انسانی در سند از هم تفکیک شوند؛ هیچ پیش‌نویس آموزشی approvedForRelease معرفی نشود.",
+            "منابع اولیه و پژوهش‌های اختصاصی سوادآموزی فارسی با مشخصات کتابشناختی و محدودیت تعمیم ثبت شوند.",
+            "اسناد تخصصی فعلی حذف یا بی‌دلیل تکثیر نشوند و سند مادر به‌عنوان نقطه ورود به آن‌ها ارجاع دهد.",
+            "نقشه taskها و playbook فاز 060 با dependency، allowedPaths، acceptance و gate معتبر تعریف شوند.",
+            "docs/README.md و PROJECT_STATE.md به سند مادر و قدم بعدی اشاره کنند.",
+            "WORKLOG فقط اجرای واقعی و محدودیت ابزار را ثبت کند؛ هیچ تست اجرا‌نشده passed گزارش نشود."
+          ],
+          "evidenceFiles": [
+            "docs/AVA_MASTER_SOURCE_FA.md",
+            "docs/README.md",
+            "PROJECT_STATE.md",
+            "harness/roadmap.json",
+            "harness/phases/060_MASTER_SOURCE_FA.md",
+            "harness/WORKLOG.md"
+          ],
+          "gates": [
+            {
+              "cwd": ".",
+              "command": [
+                "python3",
+                "scripts/harness.py validate"
+              ]
+            },
+            {
+              "cwd": ".",
+              "command": [
+                "python3",
+                "scripts/audit-project.py"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "060-curriculum-research",
+          "titleFa": "پژوهش عمیق سوادآموزی فارسی و بازبینی نقشه یادگیری",
+          "priority": "P0",
+          "status": "blocked",
+          "automationAllowed": true,
+          "dependsOn": [
+            "060-master-source"
+          ],
+          "readFirst": [
+            "AGENTS.md",
+            "docs/AVA_MASTER_SOURCE_FA.md",
+            "docs/RESEARCH_FA.md",
+            "docs/LEVEL1_SEQUENCE_FA.md",
+            "docs/CURRICULUM_BLUEPRINT_FA.md",
+            "docs/EDUCATOR_REVIEW_PACK_FA.md"
+          ],
+          "allowedPaths": [
+            "docs/**",
+            "harness/**"
+          ],
+          "acceptance": [
+            "منابع رسمی آموزش فارسی پایه اول و پژوهش‌های داوری‌شده درباره رشد خواندن فارسی، واکه‌ها، واج‌آگاهی و رمزگشایی بررسی شوند.",
+            "برای هر ادعای آموزشی منبع اولیه، جمعیت/سن، روش، محدودیت و سطح اطمینان ثبت شود.",
+            "تفاوت واج/نام حرف/نویسه، مصوت کوتاه و بلند، اعراب، چندنمایی املایی و شکل‌های پیوسته فارسی صریح تحلیل شود.",
+            "نقشه موجود ۱۰ واحدی با شواهد و اهداف پایه اول مقایسه و نقاط قابل اصلاح پیشنهاد شوند؛ هیچ approval انسانی جعل نشود.",
+            "تصمیم‌های باز آموزشی به شکل پرسش روشن برای متخصص ثبت شوند."
+          ],
+          "evidenceFiles": [
+            "docs/RESEARCH_FA.md",
+            "docs/CURRICULUM_BLUEPRINT_FA.md",
+            "docs/AVA_MASTER_SOURCE_FA.md",
+            "harness/WORKLOG.md"
+          ],
+          "gates": [
+            {
+              "cwd": ".",
+              "command": [
+                "python3",
+                "scripts/harness.py validate"
+              ]
+            },
+            {
+              "cwd": ".",
+              "command": [
+                "python3",
+                "scripts/audit-project.py"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "060-curriculum-specs",
+          "titleFa": "تدوین مشخصات کامل درس و فعالیت‌های آموزشی",
+          "priority": "P0",
+          "status": "blocked",
+          "automationAllowed": true,
+          "dependsOn": [
+            "060-curriculum-research"
+          ],
+          "readFirst": [
+            "AGENTS.md",
+            "docs/AVA_MASTER_SOURCE_FA.md",
+            "docs/RESEARCH_FA.md",
+            "docs/CURRICULUM_BLUEPRINT_FA.md",
+            "docs/LEVEL1_SEQUENCE_FA.md",
+            "docs/ACTIVITY_ENGINE_FA.md",
+            "docs/EDUCATOR_REVIEW_PACK_FA.md"
+          ],
+          "allowedPaths": [
+            "docs/**",
+            "harness/**"
+          ],
+          "acceptance": [
+            "هر درس هدف قابل مشاهده، پیش‌نیاز، مهارت هدف، توالی فعالیت و معیار پایان داشته باشد.",
+            "هر فعالیت محرک، پاسخ، distractor، hint، بازخورد، تلاش مجدد، متن کودک، audioRef و fallback مشخص داشته باشد.",
+            "هر فعالیت دارایی بصری لازم و دلیل نیاز یا عدم نیاز به تصویر را مشخص کند.",
+            "شناسه‌های موجود ثابت بمانند؛ تغییر ساختار محتوای canonical تا گیت انسانی و migration متوقف بماند.",
+            "مشخصات با نوع‌های واقعاً قابل اجرا در ActivityRegistry و validator منطبق باشد."
+          ],
+          "evidenceFiles": [
+            "docs/AVA_MASTER_SOURCE_FA.md",
+            "docs/EDUCATOR_REVIEW_PACK_FA.md",
+            "docs/ACTIVITY_ENGINE_FA.md",
+            "harness/WORKLOG.md"
+          ],
+          "gates": [
+            {
+              "cwd": ".",
+              "command": [
+                "python3",
+                "scripts/harness.py validate"
+              ]
+            },
+            {
+              "cwd": ".",
+              "command": [
+                "python3",
+                "scripts/audit-project.py"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "060-learning-ux",
+          "titleFa": "طراحی UX/UI آموزشی و تعامل کودک برای مسیر یادگیری",
+          "priority": "P0",
+          "status": "blocked",
+          "automationAllowed": true,
+          "dependsOn": [
+            "060-curriculum-specs"
+          ],
+          "readFirst": [
+            "AGENTS.md",
+            "docs/AVA_MASTER_SOURCE_FA.md",
+            "docs/SCREEN_MATRIX_FA.md",
+            "docs/UX_CONFORMANCE_FA.md",
+            "docs/ACTIVITY_ENGINE_FA.md",
+            "docs/design/AVA_UX_DISCOVERY.md",
+            "docs/design/AVA_DESIGN_SYSTEM.md",
+            "docs/design/UI_UX_BACKLOG_NON_LESSON_FA.md"
+          ],
+          "allowedPaths": [
+            "docs/**",
+            "harness/**"
+          ],
+          "acceptance": [
+            "برای Home learning path، LessonDetails، rendererهای فعالیت، feedback، lesson completion و review flow مشخصات حالت‌به‌حالت ارائه شود.",
+            "برای هر نوع فعالیت، wireframe توصیفی، hierarchy، artwork، gesture/tap، صوت، fallback و accessibility ثبت شود.",
+            "تعامل‌های ضروری و تزئینی از هم تفکیک و از شلوغی/ناوبری اضافه جلوگیری شود.",
+            "طرح با RTL، متن فارسی، اندازه لمس کودک، fontScale، reduced motion و برگشت قابل پیش‌بینی سازگار باشد.",
+            "هیچ ادعای usability/efficacy بدون آزمون با کودک مطرح نشود."
+          ],
+          "evidenceFiles": [
+            "docs/AVA_MASTER_SOURCE_FA.md",
+            "docs/UX_CONFORMANCE_FA.md",
+            "docs/SCREEN_MATRIX_FA.md",
+            "harness/WORKLOG.md"
+          ],
+          "gates": [
+            {
+              "cwd": ".",
+              "command": [
+                "python3",
+                "scripts/harness.py validate"
+              ]
+            },
+            {
+              "cwd": ".",
+              "command": [
+                "python3",
+                "scripts/audit-project.py"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "060-repository-hygiene",
+          "titleFa": "پاک‌سازی کنترل‌شده ساختار فایل‌ها و آماده‌سازی زیرساخت",
+          "priority": "P1",
+          "status": "blocked",
+          "automationAllowed": true,
+          "dependsOn": [
+            "060-master-source"
+          ],
+          "readFirst": [
+            "AGENTS.md",
+            "docs/AVA_MASTER_SOURCE_FA.md",
+            "docs/REPOSITORY_HYGIENE_AUDIT_FA.md",
+            "docs/PROJECT_MAP_FA.md",
+            "docs/README.md"
+          ],
+          "allowedPaths": [
+            "android/**",
+            "cms/**",
+            "design/**",
+            "docs/**",
+            "harness/**",
+            "public/**",
+            "scripts/**",
+            ".gitignore",
+            ".gitattributes",
+            "PROJECT_STATE.md"
+          ],
+          "acceptance": [
+            "برای هر حذف یا جابه‌جایی، نبود مصرف‌کننده، نبود نقش generator/source، نبود ارجاع تاریخی و نبود نیاز audit اثبات شود.",
+            "src/ و Vite تاریخی، reference، docs/history، مهارت‌های pinned، فایل‌های canonical و خروجی‌های تولیدی موردنیاز حذف نشوند.",
+            "کپی‌های Android/public فقط با اثبات مسیر تولید و امکان بازتولید تغییر کنند.",
+            "ساختار و نام‌گذاری پوشه‌ها یکدست شود، بدون refactor گسترده و بی‌ارتباط.",
+            "audit، sync، content/audio/CMS validators و تست‌های مرتبط پس از هر برش اجرا شوند."
+          ],
+          "evidenceFiles": [
+            "docs/REPOSITORY_HYGIENE_AUDIT_FA.md",
+            "docs/PROJECT_MAP_FA.md",
+            "harness/WORKLOG.md"
+          ],
+          "gates": [
+            {
+              "cwd": ".",
+              "command": [
+                "python3",
+                "scripts/audit-project.py"
+              ]
+            },
+            {
+              "cwd": ".",
+              "command": [
+                "python3",
+                "scripts/harness.py validate"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "060-implementation-plan",
+          "titleFa": "تبدیل مشخصات آموزشی و UX به برش‌های پیاده‌سازی قابل‌آزمون",
+          "priority": "P1",
+          "status": "blocked",
+          "automationAllowed": true,
+          "dependsOn": [
+            "060-curriculum-specs",
+            "060-learning-ux",
+            "060-repository-hygiene"
+          ],
+          "readFirst": [
+            "AGENTS.md",
+            "docs/AVA_MASTER_SOURCE_FA.md",
+            "docs/CURRICULUM_BLUEPRINT_FA.md",
+            "docs/ACTIVITY_ENGINE_FA.md",
+            "docs/UX_CONFORMANCE_FA.md",
+            "harness/roadmap.json"
+          ],
+          "allowedPaths": [
+            "docs/**",
+            "harness/**"
+          ],
+          "acceptance": [
+            "پیاده‌سازی به taskهای کوچک با dependency و allowedPaths محدود تقسیم شود.",
+            "هر task معیار پذیرش قابل مشاهده و gate قابل اجرا داشته باشد.",
+            "مهاجرت شناسه‌ها، منابع تولیدشده، تست reducer/UI، CI و QA دستگاه در ترتیب درست قرار گیرند.",
+            "گیت‌های متخصص آموزش، حقوق صوت و آزمون کودک/device از کار خودکار جدا بمانند.",
+            "هیچ task اجرایی قبل از تکمیل پیش‌نیازها ready نشود."
+          ],
+          "evidenceFiles": [
+            "docs/AVA_MASTER_SOURCE_FA.md",
+            "harness/roadmap.json",
+            "harness/WORKLOG.md"
+          ],
+          "gates": [
+            {
+              "cwd": ".",
+              "command": [
+                "python3",
+                "scripts/harness.py validate"
+              ]
+            },
+            {
+              "cwd": ".",
+              "command": [
+                "python3",
+                "scripts/audit-project.py"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "061",
       "titleFa": "بستن گیت‌های prototype",
       "playbook": "harness/phases/061_INTEGRATION_FA.md",

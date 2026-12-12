@@ -700,3 +700,17 @@ Next action:
 - هدف: اجرای واقعی PostgreSQL + MinIO در Compose و اثبات bootstrap مدیر نخست، منع ایجاد کاربر دوم بدون مدیر، upload فایل صوتی به bucket خصوصی/quarantine، منع anonymous download، signed download مجاز و persistence پس از restart.
 - وضعیت اولیهٔ خوانده‌شده: کد collection/hooks و Compose موجود است؛ CI CMS فعلی فقط unit/domain tests را اجرا می‌کند و PostgreSQL/MinIO واقعی را بالا نمی‌آورد. اسکن malware، decode واقعی و delivery/transcode طبق مرز ADR در این task نیستند.
 - هیچ ادعای integration یا migration موفق پیش از اجرای سرویس واقعی ثبت نمی‌شود.
+
+
+## ۲۰۲۶-۱۲-۱۲ — فاز ۰۶۰، شروع مرجع مادر AVA
+
+- Date (Asia/Tehran): ۲۰۲۶-۱۲-۱۲
+- Task ID: `060-master-source`
+- Agent/tool: ChatGPT GPT-6.2، GitHub connector؛ مجوز مستقیم روی `main` از مالک دریافت شد.
+- Baseline source hash/version: `main` `1b5ce86770a8f3581f91b6e6d52c0aae184735fc`، Native ۰٫۶٫۱.
+- Files changed: `docs/AVA_MASTER_SOURCE_FA.md`، `docs/README.md`، `PROJECT_STATE.md`، `harness/roadmap.json`، `harness/phases/060_MASTER_SOURCE_FA.md`، این فایل.
+- Commands actually executed: خواندن GitHub API برای HEAD/tree/files، بررسی CI run `46656018274` و logهای آن، بازرسی ایستای اسناد و schema هارنس. هیچ فرمان shell محلی در این مرحله اجرا نشد.
+- Results: baseline روی commit مبنا تأیید شد؛ ۱۵۶ تست Native، صفر شکست/خطا/skip و lint موفق در CI مبنا ثبت شده است. مرجع مادر و فاز ۰۶۰ ایجاد شد؛ taskهای پژوهش، مشخصات آموزشی، UX، hygiene و implementation plan با dependency تعریف شدند. این ثبت به معنی اجرای gateهای task جدید نیست.
+- Blocked by: gateهای `python3 scripts/harness.py validate` و `python3 scripts/audit-project.py` برای commit جدید هنوز اجرا/تأیید نشده‌اند.
+- Evidence paths: `docs/AVA_MASTER_SOURCE_FA.md`، `harness/roadmap.json`، CI baseline `46656018274`.
+- Next action: بررسی CI commit این تغییر و ثبت نتیجه واقعی؛ سپس ادامه با `060-curriculum-research`.
