@@ -1999,7 +1999,7 @@
             "docs/AVA_MASTER_SOURCE_FA.md",
             "docs/LEARNING_UX_SPEC_FA.md",
             "docs/EDUCATOR_REVIEW_PACK_FA.md",
-            "docs/PROJECT_STATE.md"
+            "PROJECT_STATE.md"
           ],
           "allowedPaths": [
             "docs/**",
@@ -2015,7 +2015,7 @@
           "evidenceFiles": [
             "docs/LEARNING_UX_SPEC_FA.md",
             "docs/UX_CONFORMANCE_FA.md",
-            "docs/PROJECT_STATE.md",
+            "PROJECT_STATE.md",
             "harness/WORKLOG.md"
           ],
           "gates": [
