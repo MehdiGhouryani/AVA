@@ -17,7 +17,7 @@
 
 - نسخهٔ Native: **۰٫۶٫۱** · versionCode **۱۶** · minSdk **۲۶** · targetSdk **۳۵**.
 - دامنهٔ محتوای توسعه: ۱ سطح، ۳ واحد، ۶ درس، ۱۷ فعالیت، ۲ قصه و ۹ صفحه؛ `approvedForRelease=false`.
-- تعداد تست‌های Native در سورس: **۱۵۸**.
+- تعداد تست‌های Native در سورس: **۱۶۰**.
 - رشته‌های Android تولیدی: **۲۹۵**.
 - آخرین CI سبز روی `main`: [run 48979217568](https://github.com/MehdiGhouryani/AVA/actions/runs/48979217568)، commit `e970a8758da26721caed810c3b75a23f37a495c4`، تاریخ **۲۰۲۶-۱۲-۱۲**.
 - آخرین اجرای Native روی main: **۱۵۸ تست واقعی، ۰ شکست، ۰ خطا، ۰ skip**؛ `testDebugUnitTest` و `lintDebug` هر دو در run 48979217568 موفق با AGP 9.3.1، Gradle 9.7.0، Kotlin داخلی AGP، Compose plugin 2.4.21، JDK 17، SDK Platform 35 و Build Tools 36.0.0.
@@ -139,3 +139,10 @@ python3 scripts/harness.py next
 - Compact breakpoint جزئیات درس اکنون width<360dp، height<640dp یا fontScale>1.15 است.
 - Regression در viewport ۳۲۰×۵۶۰dp و fontScale=1.3 تأیید می‌کند targetهای درس قبل از شروع نمایش داده نمی‌شوند.
 - task بعدی `062-learning-shell` اکنون `ready` است؛ QA دستگاه/TalkBack و child review همچنان human gates هستند.
+
+
+## وضعیت task 062-learning-shell — ۲۰۲۶-۱۲-۱۲
+
+- Task در حال اجرا روی `main`؛ دو regression test جدید اضافه شده‌اند، بنابراین سورس اکنون ۱۶۰ annotation تست Native دارد.
+- آخرین CI سبز قبل از این تغییرات، run `48979217568` با ۱۵۸ تست بود؛ نتیجهٔ ۱۶۰ تست جدید هنوز در انتظار CI است.
+- تغییرات: breakpoint عرضی Result؛ آزمون shell در ۳۲۰×۵۶۰dp و fontScale=1.5؛ آزمون لغو ExitLesson و حفظ task/session.

@@ -4,9 +4,9 @@
   "date": "2026-12-12",
   "delivery": "final source package; APK explicitly authorized but environment-blocked",
   "provenance": "Continued from AVA 0.6.0; prior progress and verification preserved under docs/history.",
-  "latestCommand": "python3 scripts/sync-android-resources.py --check; python3 scripts/audit-project.py; ./gradlew testDebugUnitTest --no-daemon --stacktrace; JUnit XML summary parser -> 158 tests, 0 failures, 0 errors, 0 skipped; ./gradlew lintDebug --no-daemon --stacktrace (cwd android; AGP 9.3.1; Gradle 9.7.0; Kotlin built into AGP; Compose compiler plugin 2.4.21; Temurin JDK 17.0.21; Android SDK Platform 35; Build Tools 36.0.0; main CI run 48979217568)",
+  "latestCommand": "Native source currently contains 160 @Test annotations (158 passed in previous main CI run 48979217568; 2 new shell regression tests pending next CI); testDebugUnitTest and lintDebug are required before task completion.",
   "latestResult": "2026-12-12 — main CI run 48979217568 on commit e970a8758da26721caed810c3b75a23f37a495c4: all 4 jobs succeeded. Native testDebugUnitTest: 158 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug BUILD SUCCESSFUL. Resource sync and full repository audit passed; Harness validated 32 tasks across 6 phases and docs check reported 0 problems. Root web prototype build and Payload CMS frozen install/typecheck/tests/build succeeded. No APK/AAB was built; no physical-device or child usability QA is claimed.",
-  "nativeTestCount": 158,
+  "nativeTestCount": 160,
   "nativeTestsExecuted": true,
   "nativeTestSources": [
     {
@@ -21,7 +21,7 @@
     },
     {
       "name": "AvaViewModelTest",
-      "tests": 30,
+      "tests": 31,
       "execution": "passed 2026-11-07 on the owner's Windows machine (fresh --rerun-tasks gate: 143 tests, 0 failures); includes 2 new content-load regression tests and the back-during-success-delay login test"
     },
     {
@@ -71,7 +71,7 @@
     },
     {
       "name": "WidthsUiTest",
-      "tests": 2,
+      "tests": 3,
       "execution": "passed 2026-11-07 on the owner's Windows machine (fresh --rerun-tasks gate: 143 tests, 0 failures); 360dp and 412dp width tests"
     },
     {
@@ -194,7 +194,6 @@
     "phases": 6,
     "tasks": 32,
     "readyTasks": [
-      "062-learning-shell",
       "080-account-privacy-operations"
     ],
     "humanGates": [
@@ -207,7 +206,7 @@
   },
   "sourceSha256": {
     "AGENTS.md": "042670924b930a4eaba86c03c68d7e5545b222c9bc98f77903a91c1511b126b3",
-    "PROJECT_STATE.md": "24b802a40bf478e10a28902529a9777ca901e426aff9096496d4972562ccf42a",
+    "PROJECT_STATE.md": "dac5371978a43cdee37edcbfa827847f863ef54557874740533a5290676cbac1",
     "ZCODE.md": "a1a29a8e2deecd940f5ce90e8b2f7f679cf5db25172d47a45e6759663773da5c",
     "android/app/build.gradle.kts": "f99581663b3f2f0930c6f4a1f0f1e5061f0fbb411c71e9d25231b4515477c251",
     "android/app/src/main/AndroidManifest.xml": "a110e94402a986a25ebdf88b724e3c44061c42139a2d40cc1699ad6f50578124",
@@ -221,7 +220,7 @@
     "android/app/src/main/java/com/ava/reading/ui/screens/AuthScreens.kt": "fa018fd5f88a093cebedfe70c3dcdd32596285534edd664f9210fc11e33d1888",
     "android/app/src/main/java/com/ava/reading/ui/screens/AvaApp.kt": "ebbeb0622c469bfe7c124c687f6ef73ebca50d3652be42024ef635190dea5156",
     "android/app/src/main/java/com/ava/reading/ui/screens/HomeScreen.kt": "f028acb0671e5677269126203f3829a4180c1858f7ab792c5d136e145ee5829c",
-    "android/app/src/main/java/com/ava/reading/ui/screens/LessonScreens.kt": "826dd3b453f1934b692f0689e3a942821dabec7621695c3b0207335ca1cb959b",
+    "android/app/src/main/java/com/ava/reading/ui/screens/LessonScreens.kt": "516de61872aa9b4baf58e0c7b0a64b09e6be2a7265dccbf505e730ab61b2b84b",
     "android/app/src/main/java/com/ava/reading/ui/screens/PracticeScreen.kt": "fb13eacc5528aa0cc292262a1195961755b4f041b6659ae934ac1253bd4ca3b2",
     "android/app/src/main/java/com/ava/reading/ui/screens/ProfileScreens.kt": "4d862a7f3a96e45b673e321dc1d41dba405b0e470d41b2cbe992b17947fea414",
     "android/app/src/main/java/com/ava/reading/ui/screens/StoryScreens.kt": "c17a5d40b30a9bb3b485747021ceefba4cc4d566d1413e4d90cfc2cc7d685235",
@@ -231,13 +230,13 @@
     "android/app/src/test/java/com/ava/reading/AllKindsFixture.kt": "3ffeddae4df378f43b894f0cd8e485c194366b73c69548fe4a12245200206af4",
     "android/app/src/test/java/com/ava/reading/AllKindsUiTest.kt": "2d788fbab143ec3e356abfa3b34c35ad53b84e4998c6ef18d93c8e943540e487",
     "android/app/src/test/java/com/ava/reading/AndroidNarratorTest.kt": "98bed95cf4dcdcb7599eb5b5989d12c0fd94fb8a9b9af7f642f05a266cde1c2c",
-    "android/app/src/test/java/com/ava/reading/AvaViewModelTest.kt": "e4dc1f9980bd7232fdcd9f99e87a48216d4f49c1ceadbc4de976c1931eda3cfa",
+    "android/app/src/test/java/com/ava/reading/AvaViewModelTest.kt": "ab45fb387fa3bc687001c5f32f6dc04498771e9cd52d8111928696ef1a841626",
     "android/app/src/test/java/com/ava/reading/ContentRepositoryTest.kt": "469e46ff8c30d7e58251e9446d419157359adbcf7e7528eecc181b8cac69b670",
     "android/app/src/test/java/com/ava/reading/JourneyUiTest.kt": "cafda460c1fc60b3aad88d9c79bcf542a4b516a5e26f031b6ca32a39e70cdbb0",
     "android/app/src/test/java/com/ava/reading/MainActivityTest.kt": "69683433418e35c87b9ae2b75394baaa044adf48cfcc1238ad814df0f5ba4be8",
     "android/app/src/test/java/com/ava/reading/ModelTest.kt": "30d3bc3c9ab97f352cd0dffaf776b9e6fd586aeead0a98fbb18a7c2a74a5d9c0",
     "android/app/src/test/java/com/ava/reading/NativeUiTest.kt": "83d666bbe6cad1100a9b4e0ead3f58ac82f92be341b6e719ed5df9ee2d819c04",
-    "android/app/src/test/java/com/ava/reading/WidthsUiTest.kt": "4742a46692c2c308e1570570ce6f38b56af03ef1b5575f3881edb6a3c06c013f",
+    "android/app/src/test/java/com/ava/reading/WidthsUiTest.kt": "dc607899b52993aedf64c76c89b826576b0d77731f44e89dd6a84956e2f78269",
     "cms/payload/package.json": "8e5b8331700807e8a0f20fab9dfebb81a8154a5ca94bdc9f6dad4835abdef49f",
     "cms/payload/pnpm-lock.yaml": "832389dd11e705f34e6fffb8142929cacdc6ccb210b6d77d8564d4f573e4ee49",
     "cms/payload/src/collections/AudioAssets.ts": "ca32782174c633f7793afd4ad3f3a4191a047d0c1ed1c6fdb1e659a09f819050",
@@ -269,7 +268,7 @@
     "harness/WORKLOG.md": "e8ad2d636a1e5d8d3dba832bcc9ab0ce6cb1a1c2de16ab4c701be281dc48b098",
     "harness/ZCODE_SYSTEM_PROMPT_FA.md": "10c32b0ba0a960f7d6b39e3cee3e2304f0b67e9adeff4024dfc235e55cda2143",
     "harness/cli.py": "125e9d20ac10a9f218ee9e3365e89e9cc520e5334f33140981939879bec2303b",
-    "harness/roadmap.json": "79ac6e66032fbee816ec16fecbf01d4030b5024a78e2d58273029b85ed94716f",
+    "harness/roadmap.json": "76925c8d3571ab590370e8fd5e9987754d303f59ac1f5091fed36837d8b8770d",
     "harness/roadmap.schema.json": "9f5542ecb05fe957f48f2389399e0b51b56161a4007bf1bdaf7bd6d9181bdff3",
     "harness/validate.py": "177dd2009d85d256d33a1031658399156712ff9f1e0c4df076be3ef2d5910530",
     "scripts/audit-project.py": "2103ac529ca7c9bff985703f13663df930cc95016e0244387f52eb789d0068af",
