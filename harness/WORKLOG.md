@@ -780,3 +780,11 @@ Next action:
 - Task بعدی: `060-curriculum-specs` — in_progress؛ dependency پژوهش تکمیل شد.
 - Scope بعدی: `docs/**` و `harness/**`؛ تغییر `design/content.fa.json`، schema، شناسه‌ها یا کد اجرایی هنوز خارج از محدوده است.
 - Next: مطالعه Activity Engine و Content Contract و تهیه مشخصات قابل‌اجرا برای هر درس/فعالیت با هدف، پیش‌نیاز، محرک، پاسخ، distractor، hint، feedback، asset/audio و معیار پایان.
+
+
+## ۲۰۲۶-۱۲-۱۲ — بازیابی سند مرجع مادر
+
+- در انتقال وضعیت task پژوهش، محتوای `docs/AVA_MASTER_SOURCE_FA.md` به‌اشتباه با مقدار `undefined` و یک خلاصه کوتاه جایگزین شد؛ این خطا در بازخوانی HEAD تشخیص داده شد.
+- بازیابی از نسخه سالم همان سند در commit `61a552327cc8d108125554bd24d82d818f40a9de` انجام شد؛ طول نسخه بازیابی‌شده ۲۶٬۴۵۶ کاراکتر بود و سپس پیوند پژوهش و وضعیت taskها دوباره افزوده شد.
+- هیچ کد یا داده canonical تغییر نکرد. فایل‌های دیگر در بازبینی سالم بودند؛ Worklog و roadmap حفظ شدند.
+- این commit فقط `docs/AVA_MASTER_SOURCE_FA.md` را بازیابی و این Worklog را ثبت می‌کند.
