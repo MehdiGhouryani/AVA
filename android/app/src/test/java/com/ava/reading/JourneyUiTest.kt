@@ -81,7 +81,7 @@ class JourneyUiTest {
         render(v);idle()
 
         ui.onNodeWithText("نشانه‌ها و صداها").performScrollTo().assertIsDisplayed()
-        ui.onNodeWithText("دوستی با نشانه‌ها").performScrollTo().assertIsDisplayed()
+        ui.onAllNodesWithText("دوستی با نشانه‌ها").assertCountEquals(2)
         ui.onNodeWithText("صداهای واژه").performScrollTo().assertIsDisplayed()
         ui.onNodeWithText("اول و آخر واژه").assertDoesNotExist()
 
@@ -90,7 +90,7 @@ class JourneyUiTest {
         answerAllTasks(v)
         ui.onNodeWithText("بازگشت به باغ").performScrollTo().performClick()
         ui.waitForIdle()
-        ui.onNodeWithText("راز نقطه‌ها").performScrollTo().assertIsDisplayed()
+        ui.onAllNodesWithText("راز نقطه‌ها").assertCountEquals(2)
 
         ui.onNodeWithText("شروع تمرین").performScrollTo().performClick()
         ui.waitForIdle()
@@ -100,7 +100,7 @@ class JourneyUiTest {
 
         ui.onNodeWithText("نشانه‌ها و صداها").performScrollTo().assertIsDisplayed()
         ui.onNodeWithText("دوستی با نشانه‌ها").assertDoesNotExist()
-        ui.onNodeWithText("اول و آخر واژه").performScrollTo().assertIsDisplayed()
+        ui.onAllNodesWithText("اول و آخر واژه").assertCountEquals(2)
         ui.onNodeWithText("نشانه‌ها و صداها").performScrollTo().performClick()
         ui.onNodeWithText("دوستی با نشانه‌ها").performScrollTo().assertIsDisplayed()
     }

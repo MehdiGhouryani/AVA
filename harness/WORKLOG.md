@@ -2098,3 +2098,14 @@
 - علت: `contentDescription` سفارشی روی parent با `mergeDescendants=true` متن فرزند را از text semantics قابل جست‌وجو/اعلان جایگزین می‌کرد.
 - اصلاح: contentDescription سفارشی حذف شد؛ متن عنوان درس و status از Textهای واقعی خوانده می‌شوند و فقط `stateDescription` روی Surface افزوده می‌شود.
 - CI مجدد لازم است؛ این task هنوز completed نیست.
+
+
+## ۲۰۲۶-۱۲-۱۲ — تثبیت semantics و تست‌های مسیر Home
+
+- CI run `48977761006` روی commit `8308062865784ec67c4cf34649e6d1d75dc874cd`:
+  - audit/repository hygiene موفق.
+  - Native: ۱۵۸ تست اجرا شد؛ دو شکست.
+  - Journey شکست در line 84 به علت duplicate text: عنوان درس جاری هم در hero و هم در row مسیر نمایش داده می‌شود؛ تست به‌اشتباه `onNodeWithText` یکتا فرض کرده بود.
+  - NativeUiTest شکست در line 55 چون حذف contentDescription سفارشی، semantics قفل‌شدهٔ قبلی را حذف کرده بود.
+- اصلاح: label دسترس‌پذیری ردیف اکنون عنوان درس + وضعیت را اعلام می‌کند؛ NativeUiTest با label دقیق جدید هم‌راستا شد. Journey برای عنوان تکراری hero/row از `onAllNodesWithText` و count دقیق استفاده می‌کند.
+- این تغییر semantics را حفظ و معنادارتر می‌کند؛ CI مجدد برای تأیید لازم است.

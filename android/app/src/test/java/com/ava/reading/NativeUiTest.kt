@@ -52,7 +52,7 @@ class NativeUiTest {
         render({AvaState(route=Route.Home,restoring=false)},AvaActions(continueLearning={continued=true}))
         ui.onNodeWithText("شروع تمرین").assertIsDisplayed().performClick();assertTrue(continued)
         ui.onAllNodesWithText("دوستی با نشانه‌ها").assertCountEquals(2)
-        ui.onNodeWithContentDescription("مرحلهٔ ۲، پس از مرحلهٔ قبل").assertIsNotEnabled()
+        ui.onNodeWithContentDescription("راز نقطه‌ها، مرحلهٔ ۲، پس از مرحلهٔ قبل").assertIsNotEnabled()
         snapshot("home-fresh")
     }
     @Test fun tabsOnlyAppearOnRootDestinationsAndNavigate() {
