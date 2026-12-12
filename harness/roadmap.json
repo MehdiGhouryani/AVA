@@ -51,7 +51,7 @@
           "id": "060-master-source",
           "titleFa": "ایجاد سند مرجع مادر و هم‌ترازی اسناد پروژه",
           "priority": "P0",
-          "status": "in_progress",
+          "status": "completed",
           "automationAllowed": true,
           "dependsOn": [],
           "readFirst": [
@@ -115,7 +115,7 @@
           "id": "060-curriculum-research",
           "titleFa": "پژوهش عمیق سوادآموزی فارسی و بازبینی نقشه یادگیری",
           "priority": "P0",
-          "status": "blocked",
+          "status": "in_progress",
           "automationAllowed": true,
           "dependsOn": [
             "060-master-source"

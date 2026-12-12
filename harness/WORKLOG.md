@@ -714,3 +714,29 @@ Next action:
 - Blocked by: gateهای `python3 scripts/harness.py validate` و `python3 scripts/audit-project.py` برای commit جدید هنوز اجرا/تأیید نشده‌اند.
 - Evidence paths: `docs/AVA_MASTER_SOURCE_FA.md`، `harness/roadmap.json`، CI baseline `46656018274`.
 - Next action: بررسی CI commit این تغییر و ثبت نتیجه واقعی؛ سپس ادامه با `060-curriculum-research`.
+
+
+## ۲۰۲۶-۱۲-۱۲ — تأیید CI و بستن task مرجع مادر
+
+- Task ID: `060-master-source` — وضعیت نهایی: `completed`.
+- Commit بررسی‌شده: `61a552327cc8d108125554bd24d82d818f40a9de` روی `main`.
+- GitHub Actions run: `48924137939` — conclusion: `success`؛ چهار job موفق.
+- Native: resource sync clean؛ ۱۵۶ تست، ۰ failure، ۰ error، ۰ skipped؛ `lintDebug` با `BUILD SUCCESSFUL`.
+- Web prototype: TypeScript و Vite build موفق.
+- Payload CMS: typecheck، tests و build موفق.
+- Contracts/assets/audit: content migration، content/audio/CMS contracts، Payload audit، Harness، bundle tamper tests، activity kinds، docs check (۰ مشکل) و project audit همگی موفق.
+- Audit output: `Project audit passed`؛ ۱۰ design reference، ۳ skill hash، فونت و generated resources تأیید شدند.
+- لینک شواهد: https://github.com/MehdiGhouryani/AVA/actions/runs/48924137939
+- هیچ APK/AAB یا QA دستگاه/کودک در این اجرا ساخته/انجام نشد.
+- نتیجه: پذیرش task مرجع مادر و دو gate آن در CI تأیید شد؛ task بعدی طبق dependency، `060-curriculum-research` است.
+
+## ۲۰۲۶-۱۲-۱۲ — آغاز پژوهش سوادآموزی فارسی
+
+- Task ID: `060-curriculum-research` — `in_progress`؛ dependency `060-master-source` اکنون completed است.
+- Baseline: `main` در `61a552327cc8d108125554bd24d82d818f40a9de`.
+- دامنه: فقط `docs/**` و `harness/**`؛ هیچ محتوای canonical، شناسه، renderer یا برنامه انتشار تغییر نمی‌کند.
+- فایل‌های موجود مطالعه‌شده: `design/content.fa.json` (۱ سطح، ۳ واحد، ۶ درس، ۱۷ فعالیت؛ `approvedForRelease=false`)، `docs/CURRICULUM_BLUEPRINT_FA.md`، `docs/LEVEL1_SEQUENCE_FA.md`، `docs/EDUCATOR_REVIEW_PACK_FA.md`، `docs/RESEARCH_FA.md` و مهارت `ava-duolingo-learning`.
+- پژوهش‌های اولیه بررسی‌شده: راهنمای رسمی سازمان پژوهش و برنامه‌ریزی آموزشی (۱۴۰۱–۰۲)، Rahbari & Sénéchal (2010)، Bakhtiar et al. (2021)، Mohseni & McBride (2020)، Akbari et al. (2019)، Zarifian & Fotuhi (2020)، Hermena (2021) و Changizi et al. (2026).
+- نکتهٔ مهم زمینه‌ای: شبکه رشد سازمان پژوهش، کتاب نو نگاشت «فارسی می‌خوانم» پایه اول را در ۱۴۰۵ معرفی می‌کند و گزارش‌های ۱۴۰۵ از گسترش برنامه درسی مدرسه‌ای از ۸ مدرسه آزمایشی به حدود ۲۰۰ مدرسه منتخب خبر می‌دهند. نسخهٔ برنامه هدف AVA باید پیش از تثبیت mapping مشخص شود.
+- خروجی در حال تهیه: ثبت شواهد با نمونه/روش/محدودیت، تحلیل آوا/نویسه/اعراب/اتصال، ممیزی طرح ۱۰ واحدی و پرسش‌های باز برای متخصص.
+- Commands: در این مرحله هنوز gateهای پژوهش اجرا نشده‌اند؛ CI قبلی فقط برای task قبلی معتبر است.
