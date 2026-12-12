@@ -2109,3 +2109,17 @@
   - NativeUiTest شکست در line 55 چون حذف contentDescription سفارشی، semantics قفل‌شدهٔ قبلی را حذف کرده بود.
 - اصلاح: label دسترس‌پذیری ردیف اکنون عنوان درس + وضعیت را اعلام می‌کند؛ NativeUiTest با label دقیق جدید هم‌راستا شد. Journey برای عنوان تکراری hero/row از `onAllNodesWithText` و count دقیق استفاده می‌کند.
 - این تغییر semantics را حفظ و معنادارتر می‌کند؛ CI مجدد برای تأیید لازم است.
+
+
+## ۲۰۲۶-۱۲-۱۲ — تکمیل task 062-home-learning-path
+
+- Task `062-home-learning-path`: completed.
+- Final implementation commit: `e2e78efe844d98363e3ab4a21cb733d394ba4365`.
+- CI run `48978118187`: all 4 jobs success; Native ۱۵۸ tests, ۰ failures, ۰ errors, ۰ skipped; lintDebug success; resource sync/audit/Harness success; Web build and Payload CMS typecheck/tests/build success.
+- `HomeScreen.kt`: unit-based path from `ContentSnapshot.levels`; current unit expanded; completed units collapsed but expandable; future units summarized/locked; lesson rows preserve current/done/locked states and accessibility labels.
+- `Progression.kt`: added `unitPathNodes` with hierarchy order and unit progress.
+- Tests: added unit-path progression test and end-to-end Home Journey covering current/future/completed unit behavior; total Native tests now ۱۵۸.
+- No canonical content, IDs, schema, unlock/resume logic, reducer, artwork, permissions or network behavior changed.
+- Current canonical seed remains ۳ units/۶ lessons/۱۷ activities; ۱۰ units/۴۴ lessons are not fabricated.
+- Next task `062-lesson-details`: ready.
+- Real-device/TalkBack QA and child usability review remain human gates.

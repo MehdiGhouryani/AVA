@@ -386,3 +386,14 @@ Payload برای prototype از حالت ADR خارج و به سورس اجرا�
 - Task `061-db-s3-integration` پس از تکمیل Entry/Auth به‌عنوان task بعدی P0 شروع شد.
 - دامنهٔ این task فقط CMS و evidence/هارنس است؛ اپ Android و قرارداد محتوای کودک تغییر نمی‌کنند.
 - گیت‌ها باید با Compose واقعی، PostgreSQL و MinIO خصوصی، احراز هویت bootstrap و persistence پس از restart اثبات شوند.
+
+
+## تکمیل برنامه اجرایی و اولین برش مسیر یادگیری — ۲۰۲۶-۱۲-۱۲
+
+- برنامه اجرایی `docs/IMPLEMENTATION_EXECUTION_PLAN_FA.md` ثبت شد؛ ۹ task مستقل برای فاز ۰۶۲ و human gate مشاهده کودک تعریف شدند.
+- `061-db-s3-integration` طبق ADR-0004 به بعد از v1 موکول شد؛ `061-educator-review` همچنان human gate است.
+- `062-home-learning-path` در commit `e2e78efe844d98363e3ab4a21cb733d394ba4365` تکمیل شد: مسیر Home بر اساس hierarchy واقعی Unit/lesson گروه‌بندی شد؛ واحد جاری باز، واحدهای کامل جمع‌شده و قابل بازکردن، و واحدهای آینده خلاصه/قفل هستند.
+- Seed واقعی فعلی ۳ واحد و ۶ درس است؛ برنامهٔ ۱۰ واحد/۴۴ درس هنوز محتوای canonical ندارد و در UI جعل نشده است.
+- CI run `48978118187`: هر ۴ job موفق؛ ۱۵۸ Native tests، صفر failure/error/skip؛ lint، resource sync، repository audit/Harness، web build و CMS typecheck/tests/build موفق.
+- `062-lesson-details` اکنون نخستین task آمادهٔ بعدی است.
+- QA دستگاه واقعی، TalkBack، educator review، حقوق صوت و مشاهده کودک همچنان human gates هستند.

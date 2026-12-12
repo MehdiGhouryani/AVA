@@ -695,7 +695,7 @@
           "id": "062-home-learning-path",
           "titleFa": "بازطراحی مسیر باغ با گروه‌بندی واحدها و وضعیت‌های ادامه",
           "priority": "P0",
-          "status": "in_progress",
+          "status": "completed",
           "automationAllowed": true,
           "dependsOn": [
             "060-implementation-plan",
@@ -736,7 +736,9 @@
             "docs/LEARNING_UX_SPEC_FA.md",
             "android/app/src/test/java/com/ava/reading/JourneyUiTest.kt",
             "docs/NATIVE_VERIFICATION.json",
-            "harness/WORKLOG.md"
+            "harness/WORKLOG.md",
+            "android/app/src/main/java/com/ava/reading/content/Progression.kt",
+            "android/app/src/test/java/com/ava/reading/ProgressionTest.kt"
           ],
           "gates": [
             {
@@ -769,7 +771,7 @@
           "id": "062-lesson-details",
           "titleFa": "ساده‌سازی صفحه جزئیات درس و خلاصه نوع فعالیت",
           "priority": "P0",
-          "status": "blocked",
+          "status": "ready",
           "automationAllowed": true,
           "dependsOn": [
             "062-home-learning-path"
