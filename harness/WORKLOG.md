@@ -809,3 +809,14 @@ Next action:
 - یافته‌های مهم: `dots_02` از distractorهای پیش از معرفی استفاده می‌کند؛ `final_ab` از د استفاده می‌کند؛ `blend_bad/build_bad` به ا و د نیاز دارند؛ `word_baba` matching با مدل آشکار است؛ `sound_mim` و distractor و هنوز نقش/معرفی معتبر ندارند.
 - هیچ داده canonical یا کدی تغییر نکرد.
 - این تکمیل نیز نیازمند اجرای CI روی commit جدید است.
+
+
+## ۲۰۲۶-۱۲-۱۲ — بستن مشخصات درس/فعالیت و آغاز UX آموزشی
+
+- Task `060-curriculum-specs`: completed.
+- آخرین commit task: `cde2ba59a2ee4461b5cb4d2dfc71403ae2083282`.
+- CI run `48927813580`: job Contracts/assets/repository hygiene موفق؛ `Harness valid: 22 tasks across 6 phases`; `Docs check: 0 problem(s)`; `Project audit passed`. سایر jobها جداگانه پیگیری می‌شوند؛ در این ثبت، نتیجه کامل workflow ادعا نشده است.
+- شواهد: `docs/LESSON_ACTIVITY_SPECS_FA.md` شامل ۶ درس/۱۷ فعالیت canonical با ID ثابت و ۳۸ درس/۱۵۰ فعالیت پیشنهادی با candidate ID است؛ برای شش درس موجود پیش‌نیاز دقیق و ledger معرفی صریح اضافه شد.
+- محدودیت‌ها و blockers مستندند؛ هیچ محتوا/شناسه/renderer/schema تغییر نکرده و `approvedForRelease=false` باقی است.
+- Task بعدی `060-learning-ux`: in_progress؛ dependency تکمیل شد.
+- Scope این task: مستندات UX، screen matrix، design system و playbook؛ هنوز کد UI تغییر نمی‌کند.

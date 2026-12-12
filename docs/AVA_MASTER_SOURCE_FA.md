@@ -478,3 +478,13 @@ AVA زمانی از نظر محصول/مهندسی آماده اعلام تکم�
 - IDهای فعلی ثابت‌اند؛ IDهای جدید فقط candidate هستند.
 - مشخصات با ActivityRegistry/schema فعلی محدود شده‌اند؛ Match، Segment و PositionalForm برای استفاده آموزشی/انتشار مستقل آماده نیستند.
 - هیچ فعالیت جدیدی به content.fa.json منتقل نشده و `approvedForRelease=false` حفظ می‌شود.
+
+
+## وضعیت taskهای فاز ۰۶۰ — بازبینی دوم
+
+- `060-master-source`: completed.
+- `060-curriculum-research`: completed؛ گزارش پژوهش فارسی ثبت و gateهای audit موفق.
+- `060-curriculum-specs`: completed؛ مشخصات ۴۴ درس/۱۶۷ فعالیت در `docs/LESSON_ACTIVITY_SPECS_FA.md` ثبت شد. CI audit run `48927813580`: Harness معتبر، Docs check صفر مشکل و Project Audit موفق.
+- `060-learning-ux`: in_progress؛ طراحی حالت‌به‌حالت مسیر یادگیری و صفحه‌های آموزشی آغاز می‌شود.
+- `060-repository-hygiene` و `060-implementation-plan`: blocked تا تکمیل پیش‌نیازهایشان.
+- Human gates EDU-01…EDU-14 همچنان باز هستند؛ تکمیل مشخصات به معنی approval آموزشی یا انتشار نیست.

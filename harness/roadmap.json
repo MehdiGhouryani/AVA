@@ -166,7 +166,7 @@
           "id": "060-curriculum-specs",
           "titleFa": "تدوین مشخصات کامل درس و فعالیت‌های آموزشی",
           "priority": "P0",
-          "status": "in_progress",
+          "status": "completed",
           "automationAllowed": true,
           "dependsOn": [
             "060-curriculum-research"
@@ -218,7 +218,7 @@
           "id": "060-learning-ux",
           "titleFa": "طراحی UX/UI آموزشی و تعامل کودک برای مسیر یادگیری",
           "priority": "P0",
-          "status": "blocked",
+          "status": "in_progress",
           "automationAllowed": true,
           "dependsOn": [
             "060-curriculum-specs"
