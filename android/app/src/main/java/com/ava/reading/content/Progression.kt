@@ -35,6 +35,33 @@ fun pathNodes(completed: Set<String>,lessons: List<Lesson> = Catalog.lessons): L
     }
 }
 
+/** Unit-level learning path, preserving the canonical Level → Unit → Lesson order. */
+enum class UnitPathState { Done, Current, Locked }
+data class UnitPathNode(
+    val unit: UnitNode,
+    val order: Int,
+    val state: UnitPathState,
+    val completedLessons: Int,
+    val totalLessons: Int
+)
+
+/** Only the unit containing the first unfinished lesson is current; completed units remain replayable and later units stay locked. */
+fun unitPathNodes(completed: Set<String>,levels: List<Level>): List<UnitPathNode> {
+    val units=levels.sortedBy {it.order}.flatMap {level->level.units.sortedBy {it.order}}
+    val orderedLessons=units.flatMap {unit->unit.lessons.sortedBy {it.order}}
+    val currentId=nextLesson(completed,orderedLessons)?.id
+    return units.mapIndexed {index,unit->
+        val total=unit.lessons.size
+        val done=unit.lessons.count {it.id in completed}
+        val state=when {
+            total>0 && done==total->UnitPathState.Done
+            unit.lessons.any {it.id==currentId}->UnitPathState.Current
+            else->UnitPathState.Locked
+        }
+        UnitPathNode(unit,index+1,state,done,total)
+    }
+}
+
 /** Weeks run Saturday to Friday. A day is done when the child completed a lesson that day; an empty day carries no penalty. */
 data class FlowerDay(val date: LocalDate,val done: Boolean,val isToday: Boolean,val isFuture: Boolean)
 data class FlowerWeek(val days: List<FlowerDay>) {

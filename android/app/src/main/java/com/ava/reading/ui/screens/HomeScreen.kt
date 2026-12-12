@@ -25,6 +25,9 @@ import com.ava.reading.ui.theme.LayoutThresholds
     val resumable=resumableLesson(s.learner.activeLesson,s.learner.completed,s.lessons)
     val next=resumable ?: nextLesson(s.learner.completed,s.lessons)
     val completed=knownLessonCount(s.learner.completed,s.lessons)
+    val unitNodes=unitPathNodes(s.learner.completed,s.content.levels)
+    val lessonsByUnit=pathNodes(s.learner.completed,s.lessons).groupBy {it.lesson.unitId}
+    var expandedCompletedUnits by remember {mutableStateOf(emptySet<String>())}
     Scene("bg.garden") {
         BoxWithConstraints(Modifier.fillMaxSize()) {
         val compact=maxWidth<LayoutThresholds.compactWidth || LocalDensity.current.fontScale>1.15f
@@ -50,27 +53,107 @@ import com.ava.reading.ui.theme.LayoutThresholds
                 if(next==null)s.lessons.firstOrNull()?.let {first->Secondary(txt("explore_again"),{a.openLesson(first.id)})}
             }
             SoftCard(padding=16.dp,gap=8.dp) {
-                Text(txt("path_title"),Modifier.fillMaxWidth().semantics {heading()},style=MaterialTheme.typography.headlineMedium.copy(fontWeight=FontWeight.Normal),color=AvaColors.deep,textAlign=TextAlign.Center);Text(txt("path_body"),style=MaterialTheme.typography.bodySmall,color=AvaColors.soft,textAlign=TextAlign.Center)
-                LinearProgressIndicator(progress={completed.toFloat()/s.lessons.size},modifier=Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(8.dp)),color=AvaColors.green,trackColor=AvaColors.line)
+                Text(txt("path_title"),Modifier.fillMaxWidth().semantics {heading()},style=MaterialTheme.typography.headlineMedium.copy(fontWeight=FontWeight.Normal),color=AvaColors.deep,textAlign=TextAlign.Center)
+                Text(txt("path_body"),style=MaterialTheme.typography.bodySmall,color=AvaColors.soft,textAlign=TextAlign.Center)
+                LinearProgressIndicator(progress={if(s.lessons.isEmpty())0f else completed.toFloat()/s.lessons.size},modifier=Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(8.dp)),color=AvaColors.green,trackColor=AvaColors.line)
             }
-            pathNodes(s.learner.completed,s.lessons).forEach {node->
-                val l=node.lesson;val index=node.order-1
-                val current=node.state==PathNodeState.Current;val done=node.state==PathNodeState.Done;val enabled=node.state!=PathNodeState.Locked
-                val status=txt(if(done)"done" else if(current)"next_step" else "locked_step")
-                val desc=txt("path_status","index" to fa(node.order),"status" to status)
-                Surface(onClick={a.openLesson(l.id)},enabled=enabled,shape=RoundedCornerShape(32.dp),color=if(current)AvaColors.cream else AvaColors.surface.copy(alpha=if(enabled)1f else .94f),
-                    border=if(current)BorderStroke(3.dp,AvaColors.green) else null,
-                    modifier=Modifier.fillMaxWidth().padding(start=if(index%2==0)0.dp else 20.dp,end=if(index%2==0)20.dp else 0.dp).semantics {contentDescription=desc}) {
-                    Row(Modifier.padding(if(current)24.dp else 16.dp).heightIn(min=if(current)72.dp else 64.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(16.dp)) {
-                        Box(Modifier.size(if(current)72.dp else 48.dp).background(if(enabled)AvaColors.green else AvaColors.disabled,RoundedCornerShape(100.dp)),contentAlignment=Alignment.Center) {
-                            if(!enabled)Icon(Icons.Outlined.Lock,null,tint=AvaColors.muted) else if(done)Icon(Icons.Outlined.Check,null,tint=androidx.compose.ui.graphics.Color.White) else Text(fa(node.order),style=MaterialTheme.typography.headlineMedium,color=androidx.compose.ui.graphics.Color.White)
-                        }
-                        Column(Modifier.weight(1f)) {Text(l.title,style=if(current)MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodyLarge,color=AvaColors.deep);Text(status,style=MaterialTheme.typography.bodySmall,color=AvaColors.deep)}
+            unitNodes.forEach {unitNode->
+                val done=unitNode.state==UnitPathState.Done
+                val current=unitNode.state==UnitPathState.Current
+                val expanded=current || (done && unitNode.unit.id in expandedCompletedUnits)
+                UnitPathHeader(unitNode,expanded) {
+                    if(done) {
+                        val id=unitNode.unit.id
+                        expandedCompletedUnits=if(id in expandedCompletedUnits) expandedCompletedUnits-id else expandedCompletedUnits+id
                     }
+                }
+                if(expanded) lessonsByUnit[unitNode.unit.id].orEmpty().forEach {lessonNode->
+                    LessonPathRow(lessonNode,a)
                 }
             }
             Menu(txt("story_link"),Icons.Outlined.AutoStories,{a.navigate(Route.Library)},txt("story_link_body"))
         }
+        }
+    }
+}
+
+@Composable private fun UnitPathHeader(node: UnitPathNode,expanded: Boolean,onToggle: ()->Unit) {
+    val done=node.state==UnitPathState.Done
+    val current=node.state==UnitPathState.Current
+    val status=txt(if(done)"done" else if(current)"next_step" else "locked_step")
+    val progress=txt("completed_count","count" to fa(node.completedLessons),"total" to fa(node.totalLessons))
+    Surface(
+        onClick=onToggle,
+        enabled=done,
+        shape=RoundedCornerShape(28.dp),
+        color=if(current)AvaColors.cream else AvaColors.surface,
+        border=if(current)BorderStroke(2.dp,AvaColors.green) else null,
+        modifier=Modifier.fillMaxWidth().semantics(mergeDescendants=true) {
+            heading()
+            stateDescription=when {
+                done -> if(expanded)txt("faq_expanded") else txt("faq_collapsed")
+                current -> status
+                else -> status
+            }
+        }
+    ) {
+        Row(
+            Modifier.fillMaxWidth().heightIn(min=if(current)80.dp else 64.dp).padding(horizontal=16.dp,vertical=12.dp),
+            verticalAlignment=Alignment.CenterVertically,
+            horizontalArrangement=Arrangement.spacedBy(14.dp)
+        ) {
+            Box(
+                Modifier.size(if(current)56.dp else 44.dp).background(if(node.state==UnitPathState.Locked)AvaColors.disabled else AvaColors.green,RoundedCornerShape(100.dp)),
+                contentAlignment=Alignment.Center
+            ) {
+                when(node.state) {
+                    UnitPathState.Done -> Icon(Icons.Outlined.Check,null,tint=androidx.compose.ui.graphics.Color.White)
+                    UnitPathState.Current -> Text(fa(node.order),style=MaterialTheme.typography.titleLarge,color=androidx.compose.ui.graphics.Color.White)
+                    UnitPathState.Locked -> Icon(Icons.Outlined.Lock,null,tint=AvaColors.muted)
+                }
+            }
+            Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(2.dp)) {
+                Text(node.unit.title,style=if(current)MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodyLarge,color=AvaColors.deep)
+                Text(progress,style=MaterialTheme.typography.bodySmall,color=AvaColors.deep)
+                Text(status,style=MaterialTheme.typography.bodySmall,color=AvaColors.deep)
+            }
+            if(done) Icon(if(expanded)Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,null,tint=AvaColors.deep)
+        }
+    }
+}
+
+@Composable private fun LessonPathRow(node: PathNode,a: AvaActions) {
+    val lesson=node.lesson
+    val current=node.state==PathNodeState.Current
+    val done=node.state==PathNodeState.Done
+    val enabled=node.state!=PathNodeState.Locked
+    val status=txt(if(done)"done" else if(current)"next_step" else "locked_step")
+    val description=txt("path_status","index" to fa(node.order),"status" to status)
+    Surface(
+        onClick={a.openLesson(lesson.id)},
+        enabled=enabled,
+        shape=RoundedCornerShape(28.dp),
+        color=if(current)AvaColors.cream else AvaColors.surface,
+        border=if(current)BorderStroke(2.dp,AvaColors.green) else null,
+        modifier=Modifier.fillMaxWidth().semantics(mergeDescendants=true) {
+            contentDescription=description
+            stateDescription=status
+        }
+    ) {
+        Row(
+            Modifier.fillMaxWidth().padding(if(current)20.dp else 14.dp).heightIn(min=if(current)72.dp else 64.dp),
+            verticalAlignment=Alignment.CenterVertically,
+            horizontalArrangement=Arrangement.spacedBy(14.dp)
+        ) {
+            Box(Modifier.size(if(current)64.dp else 44.dp).background(if(enabled)AvaColors.green else AvaColors.disabled,RoundedCornerShape(100.dp)),contentAlignment=Alignment.Center) {
+                if(!enabled)Icon(Icons.Outlined.Lock,null,tint=AvaColors.muted)
+                else if(done)Icon(Icons.Outlined.Check,null,tint=androidx.compose.ui.graphics.Color.White)
+                else Text(fa(node.order),style=MaterialTheme.typography.titleLarge,color=androidx.compose.ui.graphics.Color.White)
+            }
+            Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(2.dp)) {
+                Text(lesson.title,style=if(current)MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodyLarge,color=AvaColors.deep)
+                Text(status,style=MaterialTheme.typography.bodySmall,color=AvaColors.deep)
+            }
         }
     }
 }

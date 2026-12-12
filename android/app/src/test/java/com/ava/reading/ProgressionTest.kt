@@ -7,7 +7,7 @@ import java.time.DayOfWeek
 import java.time.LocalDate
 
 class ProgressionTest {
-    private fun lesson(id: String)=Lesson(id,"درس $id","هدف $id",1,"unit",listOf(Task("t_$id",TaskKind.Recognize,"ب",choices=listOf("آ","ب","پ"))))
+    private fun lesson(id: String,unitId: String="unit")=Lesson(id,"درس $id","هدف $id",1,unitId,listOf(Task("t_$id",TaskKind.Recognize,"ب",choices=listOf("آ","ب","پ"))))
     private val lessons=listOf(lesson("a"),lesson("b"),lesson("c"))
 
     @Test fun discoveriesAreDerivedInLessonOrderAndIgnoreUnknownIds() {
@@ -41,6 +41,32 @@ class ProgressionTest {
     @Test fun anOutOfOrderCompletionStaysDoneWhileTheFirstGapIsCurrent() {
         assertEquals(listOf(PathNodeState.Current,PathNodeState.Locked,PathNodeState.Done),pathNodes(setOf("c"),lessons).map {it.state})
         assertEquals(1,pathNodes(setOf("c"),lessons).count {it.state==PathNodeState.Current})
+    }
+
+
+    @Test fun unitPathFollowsHierarchyAndOpensOnlyTheCurrentUnit() {
+        val first=UnitNode("u1","واحد یک",1,listOf(lesson("a","u1"),lesson("b","u1")))
+        val second=UnitNode("u2","واحد دو",2,listOf(lesson("c","u2"),lesson("d","u2")))
+        val levels=listOf(Level("l1","سطح یک",1,listOf(second,first)))
+
+        val start=unitPathNodes(emptySet(),levels)
+        assertEquals(listOf("u1","u2"),start.map {it.unit.id})
+        assertEquals(listOf(UnitPathState.Current,UnitPathState.Locked),start.map {it.state})
+        assertEquals(listOf(0,0),start.map {it.completedLessons})
+        assertEquals(listOf(2,2),start.map {it.totalLessons})
+        assertEquals(listOf(1,2),start.map {it.order})
+
+        val afterFirstUnit=unitPathNodes(setOf("a","b"),levels)
+        assertEquals(listOf(UnitPathState.Done,UnitPathState.Current),afterFirstUnit.map {it.state})
+        assertEquals(2,afterFirstUnit.first().completedLessons)
+
+        val outOfOrder=unitPathNodes(setOf("c"),levels)
+        assertEquals(listOf(UnitPathState.Current,UnitPathState.Locked),outOfOrder.map {it.state})
+        assertEquals(1,outOfOrder.last().completedLessons)
+
+        val complete=unitPathNodes(setOf("a","b","c","d","unknown"),levels)
+        assertEquals(listOf(UnitPathState.Done,UnitPathState.Done),complete.map {it.state})
+        assertTrue(unitPathNodes(emptySet(),emptyList()).isEmpty())
     }
 
     @Test fun weeksRunSaturdayToFriday() {

@@ -2060,3 +2060,16 @@
 - Seed فعلی فقط ۳ واحد و ۶ درس دارد؛ ۱۰ واحد/۴۴ درس برنامه توسعه‌اند و نباید به‌صورت محتوای ساختگی نمایش داده شوند. پیاده‌سازی باید با hierarchy موجود scale شود و تعداد فعلی را صادقانه نشان دهد.
 - Planned: گروه‌بندی unit-based، باز بودن واحد جاری، جمع‌شدن واحدهای تکمیل‌شده با امکان بازکردن، و نمایش خلاصه/قفل برای واحدهای آینده؛ حفظ stable IDs، unlock/resume و progress.
 - No product code changed yet; implementation and tests are in progress.
+
+
+## ۲۰۲۶-۱۲-۱۲ — پیاده‌سازی مسیر یادگیری گروه‌بندی‌شده (در انتظار CI)
+
+- Task `062-home-learning-path`: `in_progress`.
+- Baseline: `46a556faf1854ffb2735aad3bb4c803e084da86f`.
+- Changed: `HomeScreen.kt` اکنون Level/Unit/lesson را به گروه‌های واحدی تبدیل می‌کند؛ واحد جاری باز است، واحدهای کامل جمع می‌شوند و با لمس قابل بازشدن‌اند، واحدهای آینده فقط خلاصه قفل‌شده دارند؛ lessonهای داخل واحد جاری/بازشده با وضعیت current/done/locked نمایش داده می‌شوند.
+- Added pure helper `unitPathNodes` در `Progression.kt` برای حفظ ترتیب hierarchy، شمارش درس‌های کامل و تعیین state واحد بر اساس اولین درس ناتمام.
+- Added unit tests برای ترتیب hierarchy، current/locked/done، تکمیل خارج از ترتیب، شمارنده و ورودی خالی.
+- Added Journey UI test برای گروه‌بندی سه واحد فعلی، جمع‌شدن واحد اول پس از تکمیل درس‌هایش و بازکردن دوباره آن.
+- Scope preserved: هیچ lesson/task ID، content JSON، schema، unlock/resume reducer، artwork یا محتوای پیشنهادی تغییر نکرد.
+- Seed فعلی همچنان ۳ واحد/۶ درس است؛ ۱۰ واحد/۴۴ درس تا زمان ورود محتوای canonical واقعی به‌صورت ساختگی نمایش داده نمی‌شود.
+- Resource sync/audit/Gradle tests/lint برای این commit هنوز اجرا نشده‌اند؛ CI بعد از push معیار تأیید است.
