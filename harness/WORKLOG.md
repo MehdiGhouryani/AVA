@@ -2082,3 +2082,11 @@
 - Native compile: `HomeScreen.kt:94` تابع Composable `txt()` داخل lambda غیر-Composable مربوط به `Modifier.semantics` فراخوانی شده بود.
 - اصلاح: شمار سورس در `PROJECT_STATE.md` به ۱۵۸ به‌روزرسانی شد؛ state labelهای دسترس‌پذیری پیش از lambda محاسبه می‌شوند و فقط مقدار string داخل semantics قرار می‌گیرد.
 - Native tests در run شکست‌خورده اجرا نشدند؛ هنوز هیچ pass برای ۱۵۸ تست ادعا نمی‌شود. اجرای مجدد CI لازم است.
+
+
+## ۲۰۲۶-۱۲-۱۲ — اصلاح رندر درس‌های داخل واحد
+
+- CI run `48977365029` روی commit `d82de9f1319ab4fe9969bef15598d11ddce4a114` compile موفق داشت؛ ۱۵۸ تست اجرا شد و فقط Journey تازه در خط ۸۴ شکست خورد، چون lesson row زیر header واحد پیدا نشد.
+- علت رندر: children از grouping فهرست تخت `s.lessons` با `lesson.unitId` lookup می‌شدند؛ UI اکنون lessonهای همان `UnitNode.lessons` را با stable lesson ID به `PathNode` نگاشت می‌کند. ترتیب canonical واحد حفظ می‌شود و lookup به یکسان‌بودن کلید group متکی نیست.
+- این اصلاح صرفاً presentation lookup است؛ hierarchy، unlock، progress و stable IDs دست‌نخورده‌اند.
+- اجرای مجدد Journey/Native tests و audit در CI بعدی لازم است.

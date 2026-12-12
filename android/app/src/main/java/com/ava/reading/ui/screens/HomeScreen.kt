@@ -26,7 +26,7 @@ import com.ava.reading.ui.theme.LayoutThresholds
     val next=resumable ?: nextLesson(s.learner.completed,s.lessons)
     val completed=knownLessonCount(s.learner.completed,s.lessons)
     val unitNodes=unitPathNodes(s.learner.completed,s.content.levels)
-    val lessonsByUnit=pathNodes(s.learner.completed,s.lessons).groupBy {it.lesson.unitId}
+    val lessonNodesById=pathNodes(s.learner.completed,s.lessons).associateBy {it.lesson.id}
     var expandedCompletedUnits by remember {mutableStateOf(emptySet<String>())}
     Scene("bg.garden") {
         BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -67,7 +67,7 @@ import com.ava.reading.ui.theme.LayoutThresholds
                         expandedCompletedUnits=if(id in expandedCompletedUnits) expandedCompletedUnits-id else expandedCompletedUnits+id
                     }
                 }
-                if(expanded) lessonsByUnit[unitNode.unit.id].orEmpty().forEach {lessonNode->
+                if(expanded) unitNode.unit.lessons.sortedBy {it.order}.mapNotNull {lessonNodesById[it.id]}.forEach {lessonNode->
                     LessonPathRow(lessonNode,a)
                 }
             }
