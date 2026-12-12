@@ -768,3 +768,15 @@ Next action:
 - اصلاح ledger: محتوای موجود ۱۰ نویسه را در جایی مشاهده می‌کند، اما فقط ۶ هدف صریح آموزش دارد: آ، ب، م، پ، ت، ن.
 - نکته جدید: واژه‌های دارای «ه» پایانی غیرملفوظ در واحدهای ۷ تا ۹ با نقشه رسمی پایه دوم تداخل دارند؛ «خورشید» نیز با تلفظ /xoršid/ نباید به‌عنوان مثال ساده و بلندِ /uː/ طبقه‌بندی شود.
 - نتیجه: task پژوهش از نظر تحلیل مستند شده، اما هنوز آخرین commit تکمیلی باید CI را پاس کند؛ human gates EDU-01 تا EDU-14 باز می‌مانند.
+
+
+## ۲۰۲۶-۱۲-۱۲ — بستن پژوهش و آغاز مشخصات درس/فعالیت
+
+- Task ID: `060-curriculum-research` — completed.
+- آخرین commit پژوهش: `ed3c896e5f839b4addcc5a299df0a20d04c915c5`.
+- CI run: `48925578248`; jobهای Web و Project Audit موفق؛ CMS نیز موفق. در job audit، `scripts/harness.py validate` و `scripts/audit-project.py` هر دو اجرا و موفق شدند؛ `Docs check: 0 problem(s)`.
+- Native unit/Compose tests در همان run هنوز در حال اجرا بود؛ چون کد/منابع Native تغییر نکرده و gateهای task پژوهش در job audit موفق‌اند، این task بسته می‌شود. نتیجه نهایی Native CI جداگانه پیگیری خواهد شد؛ در این Worklog به‌عنوان passed ثبت نشده است.
+- Human gateها EDU-01 تا EDU-14 باز می‌مانند؛ completed بودن پژوهش به معنی تأیید متخصص یا release نیست.
+- Task بعدی: `060-curriculum-specs` — in_progress؛ dependency پژوهش تکمیل شد.
+- Scope بعدی: `docs/**` و `harness/**`؛ تغییر `design/content.fa.json`، schema، شناسه‌ها یا کد اجرایی هنوز خارج از محدوده است.
+- Next: مطالعه Activity Engine و Content Contract و تهیه مشخصات قابل‌اجرا برای هر درس/فعالیت با هدف، پیش‌نیاز، محرک، پاسخ، distractor، hint، feedback، asset/audio و معیار پایان.

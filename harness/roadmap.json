@@ -115,7 +115,7 @@
           "id": "060-curriculum-research",
           "titleFa": "پژوهش عمیق سوادآموزی فارسی و بازبینی نقشه یادگیری",
           "priority": "P0",
-          "status": "in_progress",
+          "status": "completed",
           "automationAllowed": true,
           "dependsOn": [
             "060-master-source"
@@ -166,7 +166,7 @@
           "id": "060-curriculum-specs",
           "titleFa": "تدوین مشخصات کامل درس و فعالیت‌های آموزشی",
           "priority": "P0",
-          "status": "blocked",
+          "status": "in_progress",
           "automationAllowed": true,
           "dependsOn": [
             "060-curriculum-research"
