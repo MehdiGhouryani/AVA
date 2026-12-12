@@ -40,4 +40,8 @@ python3 scripts/harness.py run-gates 061-db-s3-integration
 
 ## اولویت جاری
 
-هارنس دو کار مستقل P0 را آماده می‌داند: integration واقعی Payload/DB/S3 و اجرای Native toolchain. فاز ۰٫۷٫۰ تا بسته‌شدن dependencyهای مربوط خودکار باز نمی‌شود.
+- `061-native-toolchain`: completed.
+- `061-db-s3-integration`: طبق ADR-0004 تا پس از نسخهٔ ۱ به‌تعویق افتاده و در roadmap `blocked` است؛ این task حذف یا completed نشده.
+- `061-educator-review`: human_gate و نیازمند بازبین واقعی.
+- `062-home-learning-path`: نخستین task آمادهٔ Native UX پس از تکمیل برنامهٔ اجرایی.
+- سایر taskهای ۰۶۲ فقط پس از تکمیل dependencyها ready می‌شوند؛ status دقیق از `roadmap.json` خوانده شود.

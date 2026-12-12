@@ -330,7 +330,7 @@
           "id": "060-implementation-plan",
           "titleFa": "تبدیل مشخصات آموزشی و UX به برش‌های پیاده‌سازی قابل‌آزمون",
           "priority": "P1",
-          "status": "in_progress",
+          "status": "completed",
           "automationAllowed": true,
           "dependsOn": [
             "060-curriculum-specs",
@@ -397,7 +397,7 @@
           "id": "061-db-s3-integration",
           "titleFa": "integration واقعی Payload با PostgreSQL و MinIO",
           "priority": "P0",
-          "status": "in_progress",
+          "status": "blocked",
           "automationAllowed": true,
           "dependsOn": [],
           "readFirst": [
@@ -421,7 +421,8 @@
           "evidenceFiles": [
             "docs/PROGRESS_FA.md",
             "docs/NATIVE_VERIFICATION.json",
-            "harness/WORKLOG.md"
+            "harness/WORKLOG.md",
+            "docs/adr/0004-content-delivery-v1-bundled-fa.md"
           ],
           "gates": [
             {
@@ -548,7 +549,12 @@
         "کامپوننت‌های مشترک R01 به‌صورت واقعی در wrapperهای صفحه مصرف شوند و قراردادهای قدیمی حفظ شوند.",
         "گالری و تست‌ها حالت‌های اصلی، RTL، semantics و وضعیت‌های فعال/غیرفعال را پوشش دهند.",
         "منبع artwork، manifest، drawable تولیدی و Art mapping با یکدیگر منطبق باشند.",
-        "Sync منابع، audit پروژه، تست‌های Native و lint روی commit نهایی موفق باشند."
+        "Sync منابع، audit پروژه، تست‌های Native و lint روی commit نهایی موفق باشند.",
+        "Home مسیر ۱۰ واحد/۴۴ درس را با گروه‌بندی واحدی، stateهای شروع/ادامه/پایان و یک CTA نمایش دهد.",
+        "LessonDetails، پوسته درس، rendererهای دیداری/شنیداری/TokenBuild، feedback و Practice با state tests تکمیل شوند.",
+        "Breakpoint، RTL، fontScale، TalkBack semantics و reduced motion در تست‌های خودکار پوشش داده شوند.",
+        "Match/Segment/PositionalForm و asset task-level تأییدنشده وارد محتوای release نشوند.",
+        "QA دستگاه و child usability review در فاز ۰۸۰ به‌عنوان human gate انجام شوند؛ CI جایگزین آن‌ها نیست."
       ],
       "tasks": [
         {
@@ -657,6 +663,687 @@
             "harness/WORKLOG.md",
             "docs/design/UI_UX_BACKLOG_NON_LESSON_FA.md",
             "harness/roadmap.json"
+          ],
+          "gates": [
+            {
+              "cwd": ".",
+              "command": [
+                "python3",
+                "scripts/sync-android-resources.py",
+                "--check"
+              ]
+            },
+            {
+              "cwd": ".",
+              "command": [
+                "python3",
+                "scripts/audit-project.py"
+              ]
+            },
+            {
+              "cwd": "android",
+              "command": [
+                "./gradlew",
+                "testDebugUnitTest",
+                "lintDebug",
+                "--no-daemon"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "062-home-learning-path",
+          "titleFa": "بازطراحی مسیر باغ با گروه‌بندی واحدها و وضعیت‌های ادامه",
+          "priority": "P0",
+          "status": "ready",
+          "automationAllowed": true,
+          "dependsOn": [
+            "060-implementation-plan",
+            "060-learning-ux",
+            "062-uiux-foundation",
+            "062-entry-auth-ui"
+          ],
+          "readFirst": [
+            "AGENTS.md",
+            "docs/AVA_MASTER_SOURCE_FA.md",
+            "docs/LEARNING_UX_SPEC_FA.md",
+            "harness/phases/062_UI_UX_FOUNDATION_FA.md",
+            "docs/PROJECT_MAP_FA.md",
+            "android/app/src/main/java/com/ava/reading/ui/screens/HomeScreen.kt",
+            "android/app/src/main/java/com/ava/reading/content/Progression.kt",
+            "android/app/src/main/java/com/ava/reading/content/Models.kt",
+            "android/app/src/test/java/com/ava/reading/JourneyUiTest.kt"
+          ],
+          "allowedPaths": [
+            "android/app/src/main/java/com/ava/reading/ui/screens/HomeScreen.kt",
+            "android/app/src/main/java/com/ava/reading/content/Progression.kt",
+            "android/app/src/main/java/com/ava/reading/content/Models.kt",
+            "android/app/src/test/**",
+            "docs/**",
+            "harness/**",
+            "PROJECT_STATE.md",
+            "docs/NATIVE_VERIFICATION.json"
+          ],
+          "acceptance": [
+            "lessonها از hierarchy واقعی Unit/Lesson مشتق شوند؛ ID، ترتیب، unlock و resume فعلی تغییر نکند.",
+            "مسیر ۴۴ درس به ۱۰ گروه واحد تقسیم شود؛ واحد جاری برجسته، واحدهای قبلی جمع‌شونده و واحدهای آینده کم‌جزئیات/قفل باشند.",
+            "برای شروع، نیمه‌تمام، درس بعدی و پایان مسیر state مشخص و فقط یک CTA اصلی وجود داشته باشد.",
+            "قفل فقط با opacity/رنگ نشان داده نشود؛ متن و semantics داشته باشد.",
+            "در عرض‌های ۳۲۰/۳۶۰/۳۹۰/۴۱۲dp و ارتفاع کوتاه، node و متن clip یا فشرده نشود.",
+            "تست Journey برای مسیر خالی، نیمه‌تمام، واحد جاری، واحد قفل و پایان مسیر اضافه شود."
+          ],
+          "evidenceFiles": [
+            "docs/LEARNING_UX_SPEC_FA.md",
+            "android/app/src/test/java/com/ava/reading/JourneyUiTest.kt",
+            "docs/NATIVE_VERIFICATION.json",
+            "harness/WORKLOG.md"
+          ],
+          "gates": [
+            {
+              "cwd": ".",
+              "command": [
+                "python3",
+                "scripts/sync-android-resources.py",
+                "--check"
+              ]
+            },
+            {
+              "cwd": ".",
+              "command": [
+                "python3",
+                "scripts/audit-project.py"
+              ]
+            },
+            {
+              "cwd": "android",
+              "command": [
+                "./gradlew",
+                "testDebugUnitTest",
+                "lintDebug",
+                "--no-daemon"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "062-lesson-details",
+          "titleFa": "ساده‌سازی صفحه جزئیات درس و خلاصه نوع فعالیت",
+          "priority": "P0",
+          "status": "blocked",
+          "automationAllowed": true,
+          "dependsOn": [
+            "062-home-learning-path"
+          ],
+          "readFirst": [
+            "AGENTS.md",
+            "docs/AVA_MASTER_SOURCE_FA.md",
+            "docs/LEARNING_UX_SPEC_FA.md",
+            "harness/phases/062_UI_UX_FOUNDATION_FA.md",
+            "docs/LESSON_ACTIVITY_SPECS_FA.md",
+            "android/app/src/main/java/com/ava/reading/ui/screens/LessonScreens.kt",
+            "android/app/src/main/java/com/ava/reading/ui/screens/Components.kt"
+          ],
+          "allowedPaths": [
+            "android/app/src/main/java/com/ava/reading/ui/screens/LessonScreens.kt",
+            "android/app/src/main/java/com/ava/reading/ui/screens/Components.kt",
+            "android/app/src/test/**",
+            "docs/**",
+            "harness/**",
+            "PROJECT_STATE.md",
+            "docs/NATIVE_VERIFICATION.json"
+          ],
+          "acceptance": [
+            "preview هدف/پاسخ هر task حذف یا به خلاصه تعداد نوع فعالیت تبدیل شود؛ target پیش از شروع افشا نشود.",
+            "هدف درس، تعداد فعالیت و خلاصه دیدن/شنیدن/ساختن در hierarchy خوانا نمایش داده شوند.",
+            "حالت شروع/ادامه/بازی دوباره از state واقعی تعیین شود و یک CTA برجسته داشته باشد.",
+            "تصویر آوا در اندازه مصوب و بدون تزئین اضافه باقی بماند.",
+            "عرض ۳۲۰dp، fontScale ۱٫۳/۱٫۵ و درس دارای ۲ تا ۶ فعالیت در تست پوشش داده شوند."
+          ],
+          "evidenceFiles": [
+            "docs/LEARNING_UX_SPEC_FA.md",
+            "android/app/src/test/java/com/ava/reading/JourneyUiTest.kt",
+            "docs/NATIVE_VERIFICATION.json",
+            "harness/WORKLOG.md"
+          ],
+          "gates": [
+            {
+              "cwd": ".",
+              "command": [
+                "python3",
+                "scripts/sync-android-resources.py",
+                "--check"
+              ]
+            },
+            {
+              "cwd": ".",
+              "command": [
+                "python3",
+                "scripts/audit-project.py"
+              ]
+            },
+            {
+              "cwd": "android",
+              "command": [
+                "./gradlew",
+                "testDebugUnitTest",
+                "lintDebug",
+                "--no-daemon"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "062-learning-shell",
+          "titleFa": "یکپارچه‌سازی پوسته درس، progress، footer و برگشت امن",
+          "priority": "P0",
+          "status": "blocked",
+          "automationAllowed": true,
+          "dependsOn": [
+            "062-lesson-details"
+          ],
+          "readFirst": [
+            "AGENTS.md",
+            "docs/AVA_MASTER_SOURCE_FA.md",
+            "docs/LEARNING_UX_SPEC_FA.md",
+            "harness/phases/062_UI_UX_FOUNDATION_FA.md",
+            "docs/ACTIVITY_ENGINE_FA.md",
+            "android/app/src/main/java/com/ava/reading/ui/screens/LessonScreens.kt",
+            "android/app/src/main/java/com/ava/reading/ui/screens/Components.kt",
+            "android/app/src/main/java/com/ava/reading/ui/screens/AvaApp.kt",
+            "android/app/src/main/java/com/ava/reading/content/Exercise.kt"
+          ],
+          "allowedPaths": [
+            "android/app/src/main/java/com/ava/reading/ui/screens/LessonScreens.kt",
+            "android/app/src/main/java/com/ava/reading/ui/screens/Components.kt",
+            "android/app/src/main/java/com/ava/reading/ui/screens/AvaApp.kt",
+            "android/app/src/test/**",
+            "docs/**",
+            "harness/**",
+            "PROJECT_STATE.md",
+            "docs/NATIVE_VERIFICATION.json"
+          ],
+          "acceptance": [
+            "Header، شمارنده/progress، prompt، stimulus، response، feedback و footer ترتیب ثابت داشته باشند.",
+            "محتوای سؤال scroll شود و footer اقدام اصلی در دسترس بماند؛ CTA موازی نمایش داده نشود.",
+            "برگشت از درس ناتمام confirmation امن داشته باشد و ادامه درس انتخاب پیش‌فرض باشد.",
+            "SavedStateHandle/SessionSnapshot و owner درس/مرور بدون regression حفظ شوند.",
+            "تست idle/selected/hint/wrong/correct/skip/restore/exit-confirmation پوشش داده شود."
+          ],
+          "evidenceFiles": [
+            "docs/LEARNING_UX_SPEC_FA.md",
+            "android/app/src/test/java/com/ava/reading/JourneyUiTest.kt",
+            "docs/NATIVE_VERIFICATION.json",
+            "harness/WORKLOG.md",
+            "docs/ACTIVITY_ENGINE_FA.md"
+          ],
+          "gates": [
+            {
+              "cwd": ".",
+              "command": [
+                "python3",
+                "scripts/sync-android-resources.py",
+                "--check"
+              ]
+            },
+            {
+              "cwd": ".",
+              "command": [
+                "python3",
+                "scripts/audit-project.py"
+              ]
+            },
+            {
+              "cwd": "android",
+              "command": [
+                "./gradlew",
+                "testDebugUnitTest",
+                "lintDebug",
+                "--no-daemon"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "062-visual-choice-renderers",
+          "titleFa": "بهبود rendererهای انتخاب دیداری Recognize و DotFamily",
+          "priority": "P0",
+          "status": "blocked",
+          "automationAllowed": true,
+          "dependsOn": [
+            "062-learning-shell"
+          ],
+          "readFirst": [
+            "AGENTS.md",
+            "docs/AVA_MASTER_SOURCE_FA.md",
+            "docs/LEARNING_UX_SPEC_FA.md",
+            "harness/phases/062_UI_UX_FOUNDATION_FA.md",
+            "docs/LESSON_ACTIVITY_SPECS_FA.md",
+            "docs/ACTIVITY_ENGINE_FA.md",
+            "android/app/src/main/java/com/ava/reading/ui/screens/LessonScreens.kt",
+            "android/app/src/main/java/com/ava/reading/content/ActivityRegistry.kt",
+            "android/app/src/main/java/com/ava/reading/content/Exercise.kt"
+          ],
+          "allowedPaths": [
+            "android/app/src/main/java/com/ava/reading/ui/screens/LessonScreens.kt",
+            "android/app/src/main/java/com/ava/reading/content/ActivityRegistry.kt",
+            "android/app/src/main/java/com/ava/reading/content/Exercise.kt",
+            "android/app/src/test/**",
+            "docs/**",
+            "harness/**",
+            "PROJECT_STATE.md",
+            "docs/NATIVE_VERIFICATION.json"
+          ],
+          "acceptance": [
+            "Recognize و DotFamily با هدف دیداری واضح و گزینه‌های قابل لمس حداقل ۶۴dp اجرا شوند.",
+            "idle/selected/wrong/correct/retry/skip semantics و بازخورد روشن داشته باشند.",
+            "DotFamily نقطه‌ها را با شکل نویسه و اندازه یکسان نشان دهد؛ تفاوت صرفاً رنگی نباشد.",
+            "asset تزئینی یا assetRefs غیرقابل‌نمایش اضافه نشود.",
+            "شناسه و محتوای canonical تغییر نکند؛ reducer و Compose tests وضعیت‌ها را پوشش دهند."
+          ],
+          "evidenceFiles": [
+            "docs/LEARNING_UX_SPEC_FA.md",
+            "android/app/src/test/java/com/ava/reading/JourneyUiTest.kt",
+            "docs/NATIVE_VERIFICATION.json",
+            "harness/WORKLOG.md",
+            "docs/LESSON_ACTIVITY_SPECS_FA.md"
+          ],
+          "gates": [
+            {
+              "cwd": ".",
+              "command": [
+                "python3",
+                "scripts/sync-android-resources.py",
+                "--check"
+              ]
+            },
+            {
+              "cwd": ".",
+              "command": [
+                "python3",
+                "scripts/audit-project.py"
+              ]
+            },
+            {
+              "cwd": ".",
+              "command": [
+                "python3",
+                "scripts/test-activity-kinds.py"
+              ]
+            },
+            {
+              "cwd": "android",
+              "command": [
+                "./gradlew",
+                "testDebugUnitTest",
+                "lintDebug",
+                "--no-daemon"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "062-audio-choice-renderers",
+          "titleFa": "تفکیک Listen و Initial/Final با صوت و fallback درست",
+          "priority": "P0",
+          "status": "blocked",
+          "automationAllowed": true,
+          "dependsOn": [
+            "062-learning-shell",
+            "061-educator-review"
+          ],
+          "readFirst": [
+            "AGENTS.md",
+            "docs/AVA_MASTER_SOURCE_FA.md",
+            "docs/LEARNING_UX_SPEC_FA.md",
+            "harness/phases/062_UI_UX_FOUNDATION_FA.md",
+            "docs/LESSON_ACTIVITY_SPECS_FA.md",
+            "docs/PERSIAN_LITERACY_RESEARCH_FA.md",
+            "docs/ACTIVITY_ENGINE_FA.md",
+            "android/app/src/main/java/com/ava/reading/ui/screens/LessonScreens.kt",
+            "android/app/src/main/java/com/ava/reading/content/AudioPlayback.kt",
+            "design/strings.fa.json",
+            "android/app/src/main/java/com/ava/reading/content/TextIds.kt"
+          ],
+          "allowedPaths": [
+            "android/app/src/main/java/com/ava/reading/ui/screens/LessonScreens.kt",
+            "android/app/src/main/java/com/ava/reading/content/AudioPlayback.kt",
+            "android/app/src/main/java/com/ava/reading/content/TextIds.kt",
+            "design/strings.fa.json",
+            "android/app/src/test/**",
+            "docs/**",
+            "harness/**",
+            "PROJECT_STATE.md",
+            "docs/NATIVE_VERIFICATION.json"
+          ],
+          "acceptance": [
+            "Listen پس از تصمیم متخصص درباره نام حرف در برابر واج، متن و صوت هم‌راستا داشته باشد.",
+            "InitialSound و FinalSound prompt مستقل داشته باشند؛ recordingText/fallback واژه محرک باشد، نه نویسه پاسخ.",
+            "replay، voice خاموش/غایب، hint نوشتاری و تکمیل بدون صوت تست شوند.",
+            "هیچ فایل صوتی انسانی یا approval صوتی جعل نشود؛ FakeAudioPlayback برای تست استفاده شود.",
+            "کلیدهای تازه در strings.fa.json ثبت و TextIds فقط با generator رسمی پروژه به‌روزرسانی شود."
+          ],
+          "evidenceFiles": [
+            "docs/LEARNING_UX_SPEC_FA.md",
+            "android/app/src/test/java/com/ava/reading/JourneyUiTest.kt",
+            "docs/NATIVE_VERIFICATION.json",
+            "harness/WORKLOG.md",
+            "docs/LESSON_ACTIVITY_SPECS_FA.md",
+            "design/strings.fa.json"
+          ],
+          "gates": [
+            {
+              "cwd": ".",
+              "command": [
+                "python3",
+                "scripts/sync-android-resources.py",
+                "--check"
+              ]
+            },
+            {
+              "cwd": ".",
+              "command": [
+                "python3",
+                "scripts/validate-audio-inventory.py"
+              ]
+            },
+            {
+              "cwd": ".",
+              "command": [
+                "python3",
+                "scripts/validate-content-contract.py"
+              ]
+            },
+            {
+              "cwd": ".",
+              "command": [
+                "python3",
+                "scripts/audit-project.py"
+              ]
+            },
+            {
+              "cwd": "android",
+              "command": [
+                "./gradlew",
+                "testDebugUnitTest",
+                "lintDebug",
+                "--no-daemon"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "062-token-build-ux",
+          "titleFa": "بهبود تجربه چیدن token و تفکیک آن از blending واجی",
+          "priority": "P0",
+          "status": "blocked",
+          "automationAllowed": true,
+          "dependsOn": [
+            "062-learning-shell",
+            "061-educator-review"
+          ],
+          "readFirst": [
+            "AGENTS.md",
+            "docs/AVA_MASTER_SOURCE_FA.md",
+            "docs/LEARNING_UX_SPEC_FA.md",
+            "harness/phases/062_UI_UX_FOUNDATION_FA.md",
+            "docs/LESSON_ACTIVITY_SPECS_FA.md",
+            "docs/ACTIVITY_ENGINE_FA.md",
+            "android/app/src/main/java/com/ava/reading/ui/screens/LessonScreens.kt",
+            "android/app/src/main/java/com/ava/reading/content/Exercise.kt",
+            "android/app/src/main/java/com/ava/reading/content/Models.kt"
+          ],
+          "allowedPaths": [
+            "android/app/src/main/java/com/ava/reading/ui/screens/LessonScreens.kt",
+            "android/app/src/main/java/com/ava/reading/content/Exercise.kt",
+            "android/app/src/main/java/com/ava/reading/content/Models.kt",
+            "android/app/src/test/**",
+            "docs/**",
+            "harness/**",
+            "PROJECT_STATE.md",
+            "docs/NATIVE_VERIFICATION.json"
+          ],
+          "acceptance": [
+            "BuildWord با target، token tray، پاسخ جزئی، undo و بررسی پاسخ hierarchy روشن داشته باشد.",
+            "renderer فعلی که target را آشکار می‌کند به‌عنوان بازسازی نوشتاری/چینش معرفی شود؛ blending واجی ادعا نشود.",
+            "اگر متخصص blending واجی را لازم دانست، renderer/reducer مستقل و migration جدا تعریف شود؛ در این task نوع جدید اضافه نشود.",
+            "stateهای empty/partial/complete/undo/wrong/correct/restore تست شوند.",
+            "stable IDs، ذخیره progress و schema فعلی بدون migration تغییر نکنند."
+          ],
+          "evidenceFiles": [
+            "docs/LEARNING_UX_SPEC_FA.md",
+            "android/app/src/test/java/com/ava/reading/JourneyUiTest.kt",
+            "docs/NATIVE_VERIFICATION.json",
+            "harness/WORKLOG.md",
+            "docs/ACTIVITY_ENGINE_FA.md",
+            "docs/LESSON_ACTIVITY_SPECS_FA.md"
+          ],
+          "gates": [
+            {
+              "cwd": ".",
+              "command": [
+                "python3",
+                "scripts/sync-android-resources.py",
+                "--check"
+              ]
+            },
+            {
+              "cwd": ".",
+              "command": [
+                "python3",
+                "scripts/audit-project.py"
+              ]
+            },
+            {
+              "cwd": "android",
+              "command": [
+                "./gradlew",
+                "testDebugUnitTest",
+                "lintDebug",
+                "--no-daemon"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "062-feedback-result",
+          "titleFa": "اصلاح بازخورد، skip و متن پایان درس بدون ادعای mastery",
+          "priority": "P0",
+          "status": "blocked",
+          "automationAllowed": true,
+          "dependsOn": [
+            "062-visual-choice-renderers",
+            "062-audio-choice-renderers",
+            "062-token-build-ux"
+          ],
+          "readFirst": [
+            "AGENTS.md",
+            "docs/AVA_MASTER_SOURCE_FA.md",
+            "docs/LEARNING_UX_SPEC_FA.md",
+            "harness/phases/062_UI_UX_FOUNDATION_FA.md",
+            "docs/LESSON_ACTIVITY_SPECS_FA.md",
+            "android/app/src/main/java/com/ava/reading/ui/screens/LessonScreens.kt",
+            "design/strings.fa.json",
+            "android/app/src/main/java/com/ava/reading/content/Exercise.kt"
+          ],
+          "allowedPaths": [
+            "android/app/src/main/java/com/ava/reading/ui/screens/LessonScreens.kt",
+            "design/strings.fa.json",
+            "android/app/src/main/java/com/ava/reading/content/TextIds.kt",
+            "android/app/src/main/java/com/ava/reading/content/Exercise.kt",
+            "android/app/src/test/**",
+            "docs/**",
+            "harness/**",
+            "PROJECT_STATE.md",
+            "docs/NATIVE_VERIFICATION.json"
+          ],
+          "acceptance": [
+            "درست/نادرست/تلاش مجدد/skip/پایان پیام حمایتی، کوتاه و چندوجهی داشته باشند.",
+            "skip فقط پس از دو خطا و بدون جریمه باشد؛ رنگ به‌تنهایی وضعیت را منتقل نکند.",
+            "تا زمانی که progress مدل skipped مستقل ندارد، UI تعداد skip یا تکمیل مستقل همه taskها را ادعا نکند.",
+            "feedback با live region polite و reduced motion سازگار باشد.",
+            "متن «تسلط پیدا کردی/همه را یاد گرفتی» برای تکمیل task استفاده نشود."
+          ],
+          "evidenceFiles": [
+            "docs/LEARNING_UX_SPEC_FA.md",
+            "android/app/src/test/java/com/ava/reading/JourneyUiTest.kt",
+            "docs/NATIVE_VERIFICATION.json",
+            "harness/WORKLOG.md",
+            "docs/LESSON_ACTIVITY_SPECS_FA.md",
+            "design/strings.fa.json"
+          ],
+          "gates": [
+            {
+              "cwd": ".",
+              "command": [
+                "python3",
+                "scripts/sync-android-resources.py",
+                "--check"
+              ]
+            },
+            {
+              "cwd": ".",
+              "command": [
+                "python3",
+                "scripts/audit-project.py"
+              ]
+            },
+            {
+              "cwd": "android",
+              "command": [
+                "./gradlew",
+                "testDebugUnitTest",
+                "lintDebug",
+                "--no-daemon"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "062-practice-review",
+          "titleFa": "شفاف‌سازی صفحه مرور و حذف ادعای نادرست آموخته‌ها",
+          "priority": "P1",
+          "status": "blocked",
+          "automationAllowed": true,
+          "dependsOn": [
+            "062-feedback-result"
+          ],
+          "readFirst": [
+            "AGENTS.md",
+            "docs/AVA_MASTER_SOURCE_FA.md",
+            "docs/LEARNING_UX_SPEC_FA.md",
+            "harness/phases/062_UI_UX_FOUNDATION_FA.md",
+            "docs/LEARNING_UX_SPEC_FA.md",
+            "android/app/src/main/java/com/ava/reading/ui/screens/PracticeScreen.kt",
+            "android/app/src/main/java/com/ava/reading/content/Models.kt",
+            "design/strings.fa.json"
+          ],
+          "allowedPaths": [
+            "android/app/src/main/java/com/ava/reading/ui/screens/PracticeScreen.kt",
+            "android/app/src/main/java/com/ava/reading/content/Models.kt",
+            "android/app/src/main/java/com/ava/reading/content/TextIds.kt",
+            "design/strings.fa.json",
+            "android/app/src/test/**",
+            "docs/**",
+            "harness/**",
+            "PROJECT_STATE.md",
+            "docs/NATIVE_VERIFICATION.json"
+          ],
+          "acceptance": [
+            "عنوان «آموخته‌ها» به «بازی‌های مرحله‌های قبلی» یا متن دقیق هم‌معنا تغییر کند؛ mastery ادعا نشود.",
+            "متن مرور کوتاه موارد نیازمند تمرین دوباره را بدون شرمندگی معرفی کند.",
+            "planner فعلی حداکثر ۵ task را حفظ کند و spaced repetition نامیده نشود.",
+            "حالت empty با CTA ادامه باغ و حالت‌های mix/mistakes/prior tasks تست شوند.",
+            "ترتیب، stable task keys و progress موجود حفظ شوند."
+          ],
+          "evidenceFiles": [
+            "docs/LEARNING_UX_SPEC_FA.md",
+            "android/app/src/test/java/com/ava/reading/JourneyUiTest.kt",
+            "docs/NATIVE_VERIFICATION.json",
+            "harness/WORKLOG.md",
+            "design/strings.fa.json"
+          ],
+          "gates": [
+            {
+              "cwd": ".",
+              "command": [
+                "python3",
+                "scripts/sync-android-resources.py",
+                "--check"
+              ]
+            },
+            {
+              "cwd": ".",
+              "command": [
+                "python3",
+                "scripts/audit-project.py"
+              ]
+            },
+            {
+              "cwd": "android",
+              "command": [
+                "./gradlew",
+                "testDebugUnitTest",
+                "lintDebug",
+                "--no-daemon"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "062-responsive-accessibility",
+          "titleFa": "یکپارچه‌سازی breakpoint، RTL، فونت و دسترس‌پذیری مسیر یادگیری",
+          "priority": "P0",
+          "status": "blocked",
+          "automationAllowed": true,
+          "dependsOn": [
+            "062-home-learning-path",
+            "062-lesson-details",
+            "062-learning-shell",
+            "062-visual-choice-renderers",
+            "062-audio-choice-renderers",
+            "062-token-build-ux",
+            "062-feedback-result",
+            "062-practice-review"
+          ],
+          "readFirst": [
+            "AGENTS.md",
+            "docs/AVA_MASTER_SOURCE_FA.md",
+            "docs/LEARNING_UX_SPEC_FA.md",
+            "harness/phases/062_UI_UX_FOUNDATION_FA.md",
+            "docs/UX_CONFORMANCE_FA.md",
+            "docs/SCREEN_MATRIX_FA.md",
+            "android/app/src/main/java/com/ava/reading/ui/theme/AvaTheme.kt",
+            "android/app/src/main/java/com/ava/reading/ui/screens/HomeScreen.kt",
+            "android/app/src/main/java/com/ava/reading/ui/screens/LessonScreens.kt",
+            "android/app/src/main/java/com/ava/reading/ui/screens/PracticeScreen.kt"
+          ],
+          "allowedPaths": [
+            "android/app/src/main/java/com/ava/reading/ui/theme/AvaTheme.kt",
+            "android/app/src/main/java/com/ava/reading/ui/screens/HomeScreen.kt",
+            "android/app/src/main/java/com/ava/reading/ui/screens/LessonScreens.kt",
+            "android/app/src/main/java/com/ava/reading/ui/screens/PracticeScreen.kt",
+            "android/app/src/main/java/com/ava/reading/ui/screens/Components.kt",
+            "android/app/src/test/**",
+            "docs/**",
+            "harness/**",
+            "PROJECT_STATE.md",
+            "docs/NATIVE_VERIFICATION.json"
+          ],
+          "acceptance": [
+            "helper مشترک compact بر اساس width<360dp یا height<640dp یا fontScale>1.15 در تمام صفحه‌های learning استفاده شود.",
+            "عرض‌های ۳۲۰/۳۶۰/۳۹۰/۴۱۲dp، ارتفاع‌های ۵۶۰/۶۴۰/۸۴۴/۹۱۵dp و fontScaleهای ۱٫۰/۱٫۳/۱٫۵ تست شوند.",
+            "RTL، ارقام فارسی، ترتیب TalkBack، semantics و stateDescription برای locked/selected/completed بررسی شوند.",
+            "گزینه‌های کودک حداقل ۶۴dp، CTA اصلی ۷۲dp و فاصله لمس حداقل ۸dp باقی بماند.",
+            "reduced motion سیستم و درون‌برنامه، صوت خاموش/غایب و عدم clipping متن فارسی پوشش داده شوند.",
+            "Compose/Robolectric به‌عنوان تست خودکار گزارش شود؛ جای QA دستگاه واقعی را نگیرد."
+          ],
+          "evidenceFiles": [
+            "docs/LEARNING_UX_SPEC_FA.md",
+            "android/app/src/test/java/com/ava/reading/JourneyUiTest.kt",
+            "docs/NATIVE_VERIFICATION.json",
+            "harness/WORKLOG.md",
+            "docs/UX_CONFORMANCE_FA.md",
+            "docs/SCREEN_MATRIX_FA.md"
           ],
           "gates": [
             {
@@ -1144,7 +1831,8 @@
           "status": "human_gate",
           "automationAllowed": false,
           "dependsOn": [
-            "061-native-toolchain"
+            "061-native-toolchain",
+            "062-responsive-accessibility"
           ],
           "readFirst": [
             "docs/DEVICE_QA_FA.md",
@@ -1236,7 +1924,8 @@
           "dependsOn": [
             "080-human-audio-rights",
             "080-device-accessibility-qa",
-            "080-account-privacy-operations"
+            "080-account-privacy-operations",
+            "080-child-usability-review"
           ],
           "readFirst": [
             "AGENTS.md",
@@ -1291,6 +1980,58 @@
                 "testDebugUnitTest",
                 "lintDebug",
                 "--no-daemon"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "080-child-usability-review",
+          "titleFa": "بازبینی انسانی تجربه یادگیری با کودک و متخصص آموزش",
+          "priority": "P0",
+          "status": "human_gate",
+          "automationAllowed": false,
+          "dependsOn": [
+            "062-responsive-accessibility",
+            "061-educator-review"
+          ],
+          "readFirst": [
+            "AGENTS.md",
+            "docs/AVA_MASTER_SOURCE_FA.md",
+            "docs/LEARNING_UX_SPEC_FA.md",
+            "docs/EDUCATOR_REVIEW_PACK_FA.md",
+            "docs/PROJECT_STATE.md"
+          ],
+          "allowedPaths": [
+            "docs/**",
+            "harness/**"
+          ],
+          "acceptance": [
+            "دامنه سنی، هدف مشاهده، پروتکل، رضایت و نقش متخصص پیش از آزمون توسط مالک/متخصص تأیید شود.",
+            "مشاهده کودک در محیط مناسب و با رضایت/پروتکل مناسب انجام شود؛ داده شخصی غیرضروری ثبت نشود.",
+            "فهم prompt، تشخیص اقدام اصلی، خطا/تلاش مجدد، fallback صوت و جهت‌یابی مشاهده و ثبت شوند.",
+            "نتیجه به‌صورت مشاهده و محدودیت نمونه گزارش شود؛ تعمیم اثربخشی یا mastery مجاز نیست.",
+            "فقط بازبین انسانی می‌تواند این gate را ببندد؛ عامل کدنویسی حق بستن آن را ندارد."
+          ],
+          "evidenceFiles": [
+            "docs/LEARNING_UX_SPEC_FA.md",
+            "docs/UX_CONFORMANCE_FA.md",
+            "docs/PROJECT_STATE.md",
+            "harness/WORKLOG.md"
+          ],
+          "gates": [
+            {
+              "cwd": ".",
+              "command": [
+                "python3",
+                "scripts/audit-project.py"
+              ]
+            },
+            {
+              "cwd": ".",
+              "command": [
+                "python3",
+                "scripts/harness.py",
+                "validate"
               ]
             }
           ]

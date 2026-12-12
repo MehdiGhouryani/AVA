@@ -847,3 +847,17 @@ Next action:
 - Corrected asset count in master source: ۱۷ artwork + Vazirmatn.
 - Project map clarified ۲۲ operational destinations plus Splash.
 - Next task `060-implementation-plan`: in_progress.
+
+
+## ۲۰۲۶-۱۲-۱۲ — تکمیل برنامه اجرایی و تعریف برش‌های Native learning UX
+
+- Task `060-implementation-plan`: completed.
+- Baseline: `881af3baa8dc18e8083f0dcbab88067696aa4a5d`.
+- Created `docs/IMPLEMENTATION_EXECUTION_PLAN_FA.md`: ترتیب فازها، dependency graph، ۹ برش Native، acceptance، allowedPaths، test gates، migration rules و human gates.
+- Added ۹ task به فاز ۰۶۲: Home path، LessonDetails، learning shell، visual choices، audio choices، TokenBuild، feedback/result، Practice/review و responsive/accessibility.
+- `062-home-learning-path` ready است؛ فقط این task در چرخه بعد اجرا شود. ۸ task دیگر طبق dependency blocked هستند.
+- `080-child-usability-review` به‌عنوان human_gate اضافه شد؛ `080-device-accessibility-qa` و `080-release-readiness` به dependencyهای جدید متصل شدند.
+- `061-db-s3-integration` از in_progress به blocked تغییر کرد تا با ADR-0004 هم‌تراز شود: تحویل bundle برای v1 پذیرفته شده و CMS/S3 به بعد از v1 موکول است. این task حذف یا completed نشده است.
+- `061-educator-review` همچنان human_gate است؛ هیچ approval آموزشی/تلفظ/حقوق صوت ثبت نشده است.
+- هیچ Native code، canonical content، schema یا artwork تغییر نکرد.
+- Baseline CI قبل از این برنامه: run `48929126673` روی `881af3baa8dc18e8083f0dcbab88067696aa4a5d` موفق بود؛ این نتیجه فقط baseline است و gateهای commit برنامه را پوشش نمی‌دهد.

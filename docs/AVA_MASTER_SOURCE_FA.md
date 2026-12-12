@@ -508,3 +508,12 @@ AVA زمانی از نظر محصول/مهندسی آماده اعلام تکم�
 - `060-implementation-plan`: in_progress؛ برش‌های کدنویسی و ترتیب gateها تدوین می‌شوند.
 - آخرین CI کامل موفق: run `48928540858` روی commit `15d6a430278eda793f320029acd76fca4c937383`؛ ۱۵۶ Native tests، صفر failure/error/skip، lint و چهار job workflow موفق.
 - Asset manifest فعلی: ۱۷ artwork (۱۶ raster و یک VectorDrawable) به‌علاوهٔ فونت Vazirmatn؛ Android mirrorها خروجی تولیدی از public هستند.
+
+
+## برنامه اجرایی پیاده‌سازی — ۲۰۲۶-۱۲-۱۲
+
+- `docs/IMPLEMENTATION_EXECUTION_PLAN_FA.md` مشخصات آموزشی و UX را به برش‌های کوچک و قابل‌تست تبدیل می‌کند.
+- فاز ۰۶۲ اکنون ۹ task یادگیری Native دارد؛ نخستین task آماده `062-home-learning-path` است.
+- `061-db-s3-integration` طبق ADR-0004 برای بعد از v1 deferred/blocked است؛ این تعویق به معنی تکمیل integration نیست.
+- `061-educator-review` و گیت‌های حقوق صوت، QA دستگاه و مشاهده کودک انسانی باقی می‌مانند.
+- این برنامه به‌تنهایی مجوز تغییر محتوای canonical یا `approvedForRelease` نیست.

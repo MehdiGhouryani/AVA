@@ -7,6 +7,7 @@
 | PERSIAN_LITERACY_RESEARCH_FA.md | پژوهش سوادآموزی فارسی، منابع اولیه و ممیزی علمی/آموزشی طرح ۱۰ واحدی |
 | LESSON_ACTIVITY_SPECS_FA.md | مشخصات هدف، پیش‌نیاز، تعامل، distractor، صوت، fallback و معیار پایان برای ۴۴ درس/۱۶۷ فعالیت |
 | LEARNING_UX_SPEC_FA.md | UX/UI مسیر یادگیری، wireframe صفحه‌ها، stateها و تعامل کودک |
+| IMPLEMENTATION_EXECUTION_PLAN_FA.md | برش‌های اجرایی، dependency، acceptance، gateها و human review از UX تا QA |
 | ../README.md | معرفی مخزن، معماری و راه‌اندازی سریع |
 | AVA_MASTER_ROADMAP_FA.md | دامنه، فازها و دروازه‌های تکمیل |
 | PAGE_DESIGN_PLAN_FA.md | ممیزی تصاویر، مشخصات صفحه‌به‌صفحه و ترتیب تکمیل |
