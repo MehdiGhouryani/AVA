@@ -754,3 +754,17 @@ Next action:
 - Commands/gates: در این مرحله هنوز `scripts/harness.py validate` و `scripts/audit-project.py` برای commit جدید اجرا نشده‌اند؛ نتیجه CI قبلی فقط task مرجع مادر را پوشش می‌دهد.
 - Human gate: EDU-01 تا EDU-12 برای مخاطب، نسخه curriculum، اعراب، نقش و/ی، شکل‌های پیوسته، دامنه الفبا، نگارش، واژگان، صوت و طول درس باز هستند.
 - Next action: CI commit پژوهش را بررسی و gateها را تأیید کن؛ سپس بسته مشخصات هر درس/فعالیت را بر اساس همین یافته‌ها تدوین کن.
+
+
+## ۲۰۲۶-۱۲-۱۲ — تکمیل شواهد پژوهش و بازبینی دقیق‌تر پایه‌ها
+
+- Task ID: `060-curriculum-research` — همچنان `in_progress` تا اجرای CI روی آخرین اصلاحات.
+- CI روی commit `a8c4ece3b36fe414418668d987d34950c25f5eef`: run `48925182491` با conclusion `success`; هر چهار job موفق.
+- Native: ۱۵۶ تست، ۰ failure، ۰ error، ۰ skipped؛ resource sync clean؛ Android lint موفق.
+- Contracts/audit: Harness valid (۲۲ task/۶ فاز)، content/audio/CMS contracts، Payload audit، activity kinds، docs check (۰ مشکل) و Project Audit موفق؛ ۱۰ design reference و ۳ skill hash تأیید شدند.
+- شواهد تکمیلی: نقشه رسمی در ص. ۶۹ اهداف پایه اول (هجا و واج آغاز/میانه/پایان، مصوت/صامت، حرف‌آگاهی، صداکشی، روخوانی، نوشتن) را از مفاهیم پایه دوم (ه غیرملفوظ/ملفوظ و واو معدوله) جدا می‌کند. منبع: https://www.roshd.ir/Portals/15/PDF/ebtedaee%20.pdf#page=69
+- افزوده شد: فراتحلیل Skene et al. (2022)؛ در early literacy تفاوت معناداری بین guided play و direct instruction نشان داده نشد. بازی نباید جای آموزش صریح را بگیرد.
+- افزوده شد: معرفی رسمی شبکه رشد برای کتاب نو نگاشت فارسی اول و گزارش ثانویه گسترش برنامه درسی مدرسه‌ای در ۱۴۰۵؛ target curriculum باید نسخه‌دار باشد.
+- اصلاح ledger: محتوای موجود ۱۰ نویسه را در جایی مشاهده می‌کند، اما فقط ۶ هدف صریح آموزش دارد: آ، ب، م، پ، ت، ن.
+- نکته جدید: واژه‌های دارای «ه» پایانی غیرملفوظ در واحدهای ۷ تا ۹ با نقشه رسمی پایه دوم تداخل دارند؛ «خورشید» نیز با تلفظ /xoršid/ نباید به‌عنوان مثال ساده و بلندِ /uː/ طبقه‌بندی شود.
+- نتیجه: task پژوهش از نظر تحلیل مستند شده، اما هنوز آخرین commit تکمیلی باید CI را پاس کند؛ human gates EDU-01 تا EDU-14 باز می‌مانند.
