@@ -801,3 +801,11 @@ Next action:
 - هیچ canonical JSON/schema/renderer/assets/audio inventory تغییر نکرد.
 - بازیابی master source از commit سالم `61a552327cc8d108125554bd24d82d818f40a9de` قبلاً انجام و در Worklog ثبت شده است.
 - Gateهای این commit هنوز اجرا نشده‌اند.
+
+
+## ۲۰۲۶-۱۲-۱۲ — تکمیل پیش‌نیازهای شش درس موجود
+
+- به `docs/LESSON_ACTIVITY_SPECS_FA.md` جدول دقیق پیش‌نیاز، توالی task و ledger معرفی صریح برای هر شش درس canonical افزوده شد.
+- یافته‌های مهم: `dots_02` از distractorهای پیش از معرفی استفاده می‌کند؛ `final_ab` از د استفاده می‌کند؛ `blend_bad/build_bad` به ا و د نیاز دارند؛ `word_baba` matching با مدل آشکار است؛ `sound_mim` و distractor و هنوز نقش/معرفی معتبر ندارند.
+- هیچ داده canonical یا کدی تغییر نکرد.
+- این تکمیل نیز نیازمند اجرای CI روی commit جدید است.
