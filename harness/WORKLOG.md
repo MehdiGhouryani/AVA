@@ -2073,3 +2073,12 @@
 - Scope preserved: هیچ lesson/task ID، content JSON، schema، unlock/resume reducer، artwork یا محتوای پیشنهادی تغییر نکرد.
 - Seed فعلی همچنان ۳ واحد/۶ درس است؛ ۱۰ واحد/۴۴ درس تا زمان ورود محتوای canonical واقعی به‌صورت ساختگی نمایش داده نمی‌شود.
 - Resource sync/audit/Gradle tests/lint برای این commit هنوز اجرا نشده‌اند؛ CI بعد از push معیار تأیید است.
+
+
+## ۲۰۲۶-۱۲-۱۲ — اصلاح خطاهای CI در task 062-home-learning-path
+
+- CI run `48977194538` روی commit `ee3b330da4759bf92e09f1fca1e125430e02b4e9` شکست خورد.
+- Repository audit: `check-docs.py` اختلاف snapshot داشت؛ `PROJECT_STATE.md` عدد ۱۵۶ را ثبت کرده بود، اما سورس پس از افزودن ProgressionTest و JourneyUiTest دارای ۱۵۸ annotation بود.
+- Native compile: `HomeScreen.kt:94` تابع Composable `txt()` داخل lambda غیر-Composable مربوط به `Modifier.semantics` فراخوانی شده بود.
+- اصلاح: شمار سورس در `PROJECT_STATE.md` به ۱۵۸ به‌روزرسانی شد؛ state labelهای دسترس‌پذیری پیش از lambda محاسبه می‌شوند و فقط مقدار string داخل semantics قرار می‌گیرد.
+- Native tests در run شکست‌خورده اجرا نشدند؛ هنوز هیچ pass برای ۱۵۸ تست ادعا نمی‌شود. اجرای مجدد CI لازم است.

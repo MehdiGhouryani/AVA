@@ -17,7 +17,7 @@
 
 - نسخهٔ Native: **۰٫۶٫۱** · versionCode **۱۶** · minSdk **۲۶** · targetSdk **۳۵**.
 - دامنهٔ محتوای توسعه: ۱ سطح، ۳ واحد، ۶ درس، ۱۷ فعالیت، ۲ قصه و ۹ صفحه؛ `approvedForRelease=false`.
-- تعداد تست‌های Native در سورس: **۱۵۶**.
+- تعداد تست‌های Native در سورس: **۱۵۸**.
 - رشته‌های Android تولیدی: **۲۹۵**.
 - آخرین CI سبز روی `main`: [run 46654375451](https://github.com/MehdiGhouryani/AVA/actions/runs/46654375451)، commit `f796658618d1e363443d0b89a3c8d8544a5f083e`، تاریخ **۲۰۲۶-۱۲-۰۱**.
 - آخرین اجرای Native روی main: **۱۵۶ تست واقعی، ۰ شکست، ۰ خطا، ۰ skip**؛ `testDebugUnitTest` و `lintDebug` هر دو موفق با AGP 9.3.1، Gradle 9.7.0، Kotlin داخلی AGP، Compose plugin 2.4.21، JDK 17، SDK Platform 35 و Build Tools 36.0.0.
@@ -106,3 +106,12 @@ python3 scripts/harness.py next
 - `060-implementation-plan`: in_progress؛ برنامهٔ برش‌های کدنویسی و ترتیب gateها در حال تدوین است.
 - آخرین CI کامل: [run 48928540858](https://github.com/MehdiGhouryani/AVA/actions/runs/48928540858) — چهار job موفق؛ ۱۵۶ Native tests، صفر failure/error/skip و lint موفق.
 - تعداد artwork در manifest: ۱۷؛ به‌علاوهٔ فونت Vazirmatn. محتوا همچنان `approvedForRelease=false`.
+
+
+## مسیر یادگیری گروه‌بندی‌شده — ۲۰۲۶-۱۲-۱۲
+
+- Task `062-home-learning-path`: `in_progress`؛ پیاده‌سازی روی `main` در commit `ee3b330da4759bf92e09f1fca1e125430e02b4e9`.
+- Home از hierarchy موجود `ContentSnapshot.levels → units → lessons` استفاده می‌کند؛ seed فعلی ۳ واحد/۶ درس است، نه ۱۰/۴۴.
+- دو تست تازه در سورس افزوده شده‌اند؛ تعداد annotationهای Native اکنون ۱۵۸ است. اجرای موفق این دو تست هنوز تأیید نشده.
+- CI run `48977194538` به دو علت شکست خورد: snapshot تعداد تست در این فایل عقب بود (۱۵۶ در برابر ۱۵۸ سورس) و label ترجمه‌شده در lambda غیر-Composable مربوط به semantics فراخوانی شده بود.
+- snapshot به ۱۵۸ اصلاح شد و labelهای accessibility پیش از ورود به semantics محاسبه می‌شوند؛ CI اصلاحی هنوز اجرا نشده است.

@@ -82,6 +82,7 @@ import com.ava.reading.ui.theme.LayoutThresholds
     val current=node.state==UnitPathState.Current
     val status=txt(if(done)"done" else if(current)"next_step" else "locked_step")
     val progress=txt("completed_count","count" to fa(node.completedLessons),"total" to fa(node.totalLessons))
+    val stateLabel=if(done)if(expanded)txt("faq_expanded") else txt("faq_collapsed") else status
     Surface(
         onClick=onToggle,
         enabled=done,
@@ -90,11 +91,7 @@ import com.ava.reading.ui.theme.LayoutThresholds
         border=if(current)BorderStroke(2.dp,AvaColors.green) else null,
         modifier=Modifier.fillMaxWidth().semantics(mergeDescendants=true) {
             heading()
-            stateDescription=when {
-                done -> if(expanded)txt("faq_expanded") else txt("faq_collapsed")
-                current -> status
-                else -> status
-            }
+            stateDescription=stateLabel
         }
     ) {
         Row(
