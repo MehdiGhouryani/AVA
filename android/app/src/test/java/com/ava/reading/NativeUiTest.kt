@@ -168,6 +168,23 @@ class NativeUiTest {
         snapshot("story-complete-320-large")
     }
     @Config(qualifiers="w320dp-h560dp-mdpi")
+    @Test fun unfinishedLessonOffersExplicitKeepPlayingAndReturnActions() {
+        var state by mutableStateOf(AvaState(route=Route.Lesson,confirmation=Confirmation.ExitLesson))
+        var exitCount=0
+        render({state},AvaActions(
+            back={state=state.copy(confirmation=Confirmation.ExitLesson)},
+            confirm={state=state.copy(confirmation=it)},
+            confirmAction={exitCount++;state=state.copy(route=Route.Home,confirmation=null)}
+        ),width=320,height=560,font=1.3f)
+        ui.onNodeWithText("ادامهٔ تمرین").assertIsDisplayed().performClick()
+        ui.runOnIdle {assertEquals(Route.Lesson,state.route);assertEquals(0,exitCount)}
+        ui.onNodeWithText("فعلاً از تمرین بیرون برویم؟").assertDoesNotExist()
+        ui.onNodeWithContentDescription("برگشت").performClick()
+        ui.onNodeWithText("بازگشت به باغ").assertIsDisplayed().performClick()
+        ui.runOnIdle {assertEquals(Route.Home,state.route);assertEquals(1,exitCount)}
+    }
+
+    @Config(qualifiers="w320dp-h560dp-mdpi")
     @Test fun resetRequiresConfirmationAndCancelDoesNotReset() {
         var state by mutableStateOf(AvaState(route=Route.Settings));var reset=false
         render({state},AvaActions(confirm={state=state.copy(confirmation=it)},confirmAction={reset=true}),width=320,height=560)

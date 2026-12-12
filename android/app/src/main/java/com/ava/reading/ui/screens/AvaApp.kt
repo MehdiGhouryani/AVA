@@ -46,12 +46,20 @@ private fun isSystemMotionOff(context: android.content.Context)=android.provider
         s.legal?.let {privacy->AlertDialog(onDismissRequest={a.legal(null)},title={Text(txt(if(privacy)"privacy" else "terms"))},text={Text(txt(if(privacy)"privacy_body" else "terms_body"))},confirmButton={TextButton({a.legal(null)},Modifier.heightIn(min=64.dp)) {Text(txt("close"))}})}
         s.confirmation?.let {kind->
             val key=when(kind) {Confirmation.ExitLesson->"exit";Confirmation.ResetProgress->"reset";Confirmation.Logout->"logout"}
-            AlertDialog(onDismissRequest={a.confirm(null)},title={Text(txt(key+"_title"))},text={Text(txt(key+"_body"))},
-                // The confirm slot is the primary action (filled, 72 dp); the
-                // dismiss slot is the secondary one. They were swapped: cancel
-                // sat in the primary slot, so in RTL the left button read
-                // "فعلاً نه" and a wrong tap could reset a child's progress.
-                confirmButton={Button(a.confirmAction,Modifier.heightIn(min=72.dp)) {Text(txt("yes"))}},dismissButton={OutlinedButton({a.confirm(null)},Modifier.heightIn(min=64.dp)) {Text(txt("cancel"))}})
+            val stayingInLesson=kind==Confirmation.ExitLesson
+            val keepLearning={a.confirm(null)}
+            AlertDialog(onDismissRequest=keepLearning,title={Text(txt(key+"_title"))},text={Text(txt(key+"_body"))},
+                confirmButton={
+                    // In an unfinished lesson, the prominent action keeps the child in the game.
+                    Button(if(stayingInLesson) keepLearning else a.confirmAction,Modifier.heightIn(min=72.dp)) {
+                        Text(txt(if(stayingInLesson) "resume" else "yes"))
+                    }
+                },
+                dismissButton={
+                    OutlinedButton(if(stayingInLesson) a.confirmAction else keepLearning,Modifier.heightIn(min=64.dp)) {
+                        Text(txt(if(!stayingInLesson) "cancel" else if(s.reviewing) "practice" else "home"))
+                    }
+                })
         }
         s.notice?.let {message->AlertDialog(onDismissRequest={a.notice(null)},text={Text(txt(message))},confirmButton={TextButton({a.notice(null)},Modifier.heightIn(min=64.dp)) {Text(txt("close"))}})}
     }

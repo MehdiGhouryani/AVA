@@ -4,9 +4,9 @@
   "date": "2026-12-12",
   "delivery": "final source package; APK explicitly authorized but environment-blocked",
   "provenance": "Continued from AVA 0.6.0; prior progress and verification preserved under docs/history.",
-  "latestCommand": "Native source currently contains 160 @Test annotations (158 passed in previous main CI run 48979217568; 2 new shell regression tests pending next CI); testDebugUnitTest and lintDebug are required before task completion.",
+  "latestCommand": "Native source currently contains 161 @Test annotations (158 passed in previous main CI run 48979217568; 3 shell regression tests pending next CI); testDebugUnitTest and lintDebug are required before task completion.",
   "latestResult": "2026-12-12 — main CI run 48979217568 on commit e970a8758da26721caed810c3b75a23f37a495c4: all 4 jobs succeeded. Native testDebugUnitTest: 158 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug BUILD SUCCESSFUL. Resource sync and full repository audit passed; Harness validated 32 tasks across 6 phases and docs check reported 0 problems. Root web prototype build and Payload CMS frozen install/typecheck/tests/build succeeded. No APK/AAB was built; no physical-device or child usability QA is claimed.",
-  "nativeTestCount": 160,
+  "nativeTestCount": 161,
   "nativeTestsExecuted": true,
   "nativeTestSources": [
     {
@@ -41,7 +41,7 @@
     },
     {
       "name": "NativeUiTest",
-      "tests": 44,
+      "tests": 45,
       "execution": "passed 2026-12-12 in main CI run 48979217568 as part of 158 JUnit tests, 0 failures, 0 errors and 0 skipped; includes the compact 320dp LessonDetails regression verifying task targets stay hidden before start."
     },
     {

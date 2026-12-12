@@ -2180,3 +2180,11 @@
 - `AvaViewModelTest` تست لغو ExitLesson را اضافه کرد؛ dialog بسته می‌شود و route، exercise index، task جاری و persisted activeIndex حفظ می‌شوند.
 - سؤال فعلی از قبل content-only scroll، footer ثابت، progress متن/نوار، feedback polite live region، skip gate و system/header back confirmation داشت؛ reducer و session logic عمداً بازنویسی نشدند.
 - Native tests/lint/audit برای commit جدید هنوز اجرا نشده‌اند.
+
+## ۲۰۲۶-۱۲-۱۲ — خروج امن و واضح از تمرین آوا
+
+- Task: `062-learning-shell` روی `main`؛ baseline: `d8f1c12`. وضعیت تا دریافت خروجی Native همچنان `in_progress`.
+- در کد، دکمهٔ پررنگ «بله، ادامه بده» در عمل از درس خارج می‌کرد. اکنون دکمهٔ پررنگ ۷۲dp «ادامهٔ تمرین» است و بستن دیالوگ همان سؤال را نگه می‌دارد؛ خروج با دکمهٔ فرعی ۶۴dp «بازگشت به باغ» یا «مرور» انجام می‌شود. رفتار reset/logout و ذخیرهٔ جلسه تغییر نکرد.
+- تصمیم طراحی: برگشت نباید کودک را بی‌دلیل از تمرین جدا کند. [Android Compose Semantics](https://developer.android.com/develop/ui/compose/accessibility/semantics) مبنای کنترل نام قابل خواندن کنش‌هاست؛ [چارچوب یادگیری در اپ‌های آموزشی](https://doi.org/10.1177/1529100615569721) پشتوانهٔ کاهش حواس‌پرتی در مسیر هدف آموزشی است، نه شاهد اثربخشی آوا.
+- یک تست Compose فارسی RTL در عرض ۳۲۰dp و fontScale=1.3 هر دو مسیر را می‌سنجد. `harness.py validate/status/next`، بررسی sync، ممیزی مخزن و `git diff --check` اجرا شدند و موفق بودند.
+- `harness.py run-gates 062-learning-shell`: sync و audit موفق؛ Gradle Wrapper پیش از اجرا با `Network is unreachable` در دانلود Gradle 9.7.0 متوقف شد. Native tests و lint محلی اجرا نشدند؛ نتیجهٔ CI همین تغییر جداگانه بررسی می‌شود.
