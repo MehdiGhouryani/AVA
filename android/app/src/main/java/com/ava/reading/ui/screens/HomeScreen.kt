@@ -125,17 +125,13 @@ import com.ava.reading.ui.theme.LayoutThresholds
     val done=node.state==PathNodeState.Done
     val enabled=node.state!=PathNodeState.Locked
     val status=txt(if(done)"done" else if(current)"next_step" else "locked_step")
-    val description=txt("path_status","index" to fa(node.order),"status" to status)
     Surface(
         onClick={a.openLesson(lesson.id)},
         enabled=enabled,
         shape=RoundedCornerShape(28.dp),
         color=if(current)AvaColors.cream else AvaColors.surface,
         border=if(current)BorderStroke(2.dp,AvaColors.green) else null,
-        modifier=Modifier.fillMaxWidth().semantics(mergeDescendants=true) {
-            contentDescription=description
-            stateDescription=status
-        }
+        modifier=Modifier.fillMaxWidth().semantics {stateDescription=status}
     ) {
         Row(
             Modifier.fillMaxWidth().padding(if(current)20.dp else 14.dp).heightIn(min=if(current)72.dp else 64.dp),

@@ -2090,3 +2090,11 @@
 - علت رندر: children از grouping فهرست تخت `s.lessons` با `lesson.unitId` lookup می‌شدند؛ UI اکنون lessonهای همان `UnitNode.lessons` را با stable lesson ID به `PathNode` نگاشت می‌کند. ترتیب canonical واحد حفظ می‌شود و lookup به یکسان‌بودن کلید group متکی نیست.
 - این اصلاح صرفاً presentation lookup است؛ hierarchy، unlock، progress و stable IDs دست‌نخورده‌اند.
 - اجرای مجدد Journey/Native tests و audit در CI بعدی لازم است.
+
+
+## ۲۰۲۶-۱۲-۱۲ — اصلاح semantics ردیف درس در Home
+
+- CI run `48977566802` روی commit `bd4e2da17bff3c833ea0b404c301191f2f59f4d5` نشان داد pure unit tests و compile موفق‌اند، اما Journey UI test در line 84 همچنان عنوان درس را در semantics پیدا نمی‌کند.
+- علت: `contentDescription` سفارشی روی parent با `mergeDescendants=true` متن فرزند را از text semantics قابل جست‌وجو/اعلان جایگزین می‌کرد.
+- اصلاح: contentDescription سفارشی حذف شد؛ متن عنوان درس و status از Textهای واقعی خوانده می‌شوند و فقط `stateDescription` روی Surface افزوده می‌شود.
+- CI مجدد لازم است؛ این task هنوز completed نیست.
