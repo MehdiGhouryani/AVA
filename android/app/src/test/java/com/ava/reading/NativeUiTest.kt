@@ -390,9 +390,10 @@ class NativeUiTest {
         snapshot("word-lesson-320-large")
     }
     @Config(qualifiers="w320dp-h560dp-mdpi")
-    @Test fun lessonIntroductionExplainsResumeAndPreviewsContent() {
-        val first=Catalog.lessons[0].id;var started=false
+    @Test fun lessonIntroductionSummarizesActivitiesWithoutRevealingTargets() {
+        val lesson=Catalog.lessons[0];val first=lesson.id;var started=false
         render({AvaState(route=Route.LessonDetails,selectedLesson=first,learner=Learner(activeLesson=first,activeIndex=1))},AvaActions(startLesson={started=true}),width=320,height=560,font=1.3f)
+        lesson.tasks.forEach {task->ui.onNodeWithText(task.target).assertDoesNotExist()}
         ui.onNodeWithText("ادامه از بازی ۲ از ۳").performScrollTo().assertIsDisplayed()
         ui.onNodeWithText("ادامهٔ تمرین").performScrollTo().performClick();assertTrue(started)
         snapshot("lesson-intro-resume-320")

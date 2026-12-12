@@ -2135,3 +2135,14 @@
 - Scope: حذف preview targetهای task؛ حفظ عنوان، هدف درس، تعداد و تنوع فعالیت، وضعیت resume/replay و CTA اصلی. فقط layout محلی LessonDetails در width/height/fontScale compact تنظیم می‌شود.
 - No lesson/task IDs, content JSON, schema, reducer, audio, route, artwork or authentication logic changes.
 - Tests and CI gates pending.
+
+
+## ۲۰۲۶-۱۲-۱۲ — پیاده‌سازی LessonDetails بدون target preview (در انتظار CI)
+
+- Task `062-lesson-details`: `in_progress`.
+- Baseline: `1c63788927a5964f2307084807c9b805aaf4e8c7`.
+- `LessonDetailsScreen`: preview هدف هر task و ردیف کارت‌های target حذف شد؛ عنوان/هدف درس، تعداد فعالیت، خلاصهٔ دیدن/شنیدن/ساختن، وضعیت resume/replay و CTA اصلی باقی ماندند.
+- Compact layout اکنون width<360dp، height<640dp یا fontScale>1.15 را لحاظ می‌کند.
+- NativeUiTest نام regression را به «خلاصه فعالیت بدون افشای target» تغییر داد و برای همهٔ targetهای درس assertDoesNotExist اضافه کرد؛ viewport=320×560dp و fontScale=1.3.
+- هیچ محتوا، شناسه، schema، reducer، artwork یا route تغییر نکرد.
+- Resource sync، audit، Native tests و lint هنوز باید روی commit اجرا شوند.

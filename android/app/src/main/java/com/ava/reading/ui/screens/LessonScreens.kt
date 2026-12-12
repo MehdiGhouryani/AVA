@@ -53,7 +53,7 @@ private fun kindKey(kind: TaskKind)=when(ActivityRegistry[kind].family) {
 
 @Composable fun LessonDetailsScreen(s: AvaState,a: AvaActions) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        val compact=maxHeight<LayoutThresholds.compactHeight || LocalDensity.current.fontScale>1.15f
+        val compact=maxWidth<LayoutThresholds.compactWidth || maxHeight<LayoutThresholds.compactHeight || LocalDensity.current.fontScale>1.15f
         val resuming=resumableLesson(s.learner.activeLesson,s.learner.completed,s.lessons)?.id==s.selectedLesson
         val recognize=s.lesson.tasks.count {ActivityRegistry[it.kind].family==ActivityFamily.Visual}
         val listen=s.lesson.tasks.count {ActivityRegistry[it.kind].family==ActivityFamily.Listening}
@@ -65,17 +65,6 @@ private fun kindKey(kind: TaskKind)=when(ActivityRegistry[kind].family) {
                 Text(s.lesson.goal,color=AvaColors.soft)
                 Text(txt("activities","count" to fa(s.lesson.tasks.size)),style=MaterialTheme.typography.bodySmall)
                 Text(txt("lesson_variety","recognize" to fa(recognize),"listen" to fa(listen),"build" to fa(build)),color=AvaColors.deep,style=MaterialTheme.typography.bodySmall)
-                Text(txt("lesson_preview"),color=AvaColors.deep,style=MaterialTheme.typography.bodySmall)
-                Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-                    s.lesson.tasks.forEach {task ->
-                        Surface(Modifier.weight(1f),shape=RoundedCornerShape(18.dp),color=AvaColors.surface) {
-                            Column(Modifier.padding(horizontal=8.dp,vertical=10.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(2.dp)) {
-                                Text(task.target,Modifier.heightIn(min=32.dp),style=MaterialTheme.typography.titleMedium,color=AvaColors.deep,textAlign=TextAlign.Center)
-                                Text(txt(kindKey(task.kind)),style=MaterialTheme.typography.labelSmall,color=AvaColors.soft,textAlign=TextAlign.Center)
-                            }
-                        }
-                    }
-                }
                 if(resuming) Text(txt("resume_step","current" to fa(s.learner.activeIndex.coerceIn(0,s.lesson.tasks.lastIndex)+1),"total" to fa(s.lesson.tasks.size)),color=AvaColors.deep)
                 Primary(txt(if(resuming)"resume" else if(s.selectedLesson in s.learner.completed)"replay" else "start"),a.startLesson)
             }
