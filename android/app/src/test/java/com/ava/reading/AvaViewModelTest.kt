@@ -62,8 +62,20 @@ class AvaViewModelTest {
     }
     @Test fun newUserStartsOnboardingAndSkipPersists()=runTest {val repo=MemoryLearnerRepository();val v=vm(repo);advanceTimeBy(1801);runCurrent();assertEquals(Route.Onboarding1,v.state.value.route);v.navigate(Route.Phone);runCurrent();assertTrue(repo.data.value.onboarded)}
     @Test fun phoneConsentAndSingleAutoVerificationFlow()=runTest {
-        val v=vm();runCurrent();v.navigate(Route.Phone);v.phone("۰۹۱۲۳۴۵۶۷۸۹");v.send();assertEquals("phone_consent_hint",v.state.value.message)
-        v.consent(true);v.send();runCurrent();assertEquals(Route.Otp,v.state.value.route);v.code("۱۲۳۴۵۶");runCurrent();advanceTimeBy(601);runCurrent();assertEquals(Route.Home,v.state.value.route);assertTrue(v.state.value.learner.signedIn)
+        val saved=SavedStateHandle(mapOf("phone" to "09123456789"))
+        val v=AvaViewModel(saved=saved,auth=MockAuthRepository(latency=0)).also {store.put("vm",it)}
+        runCurrent();v.navigate(Route.Phone)
+        assertEquals("",v.state.value.phone)
+        assertFalse(saved.contains("phone"))
+        v.phone("۰۹۱۲۳۴۵۶۷۸۹");assertFalse(saved.contains("phone"))
+        v.send();assertEquals("phone_consent_hint",v.state.value.message)
+        v.consent(true);v.send();runCurrent();assertEquals(Route.Otp,v.state.value.route)
+        v.back();assertEquals("09123456789",v.state.value.phone) // Edit number stays in the live flow.
+        v.send();runCurrent();assertEquals(Route.Otp,v.state.value.route)
+        v.code("۱۲۳۴۵۶");runCurrent();assertFalse(saved.contains("code"))
+        advanceTimeBy(601);runCurrent()
+        assertEquals(Route.Home,v.state.value.route);assertTrue(v.state.value.learner.signedIn)
+        assertEquals("",v.state.value.phone);assertEquals("",v.state.value.code)
     }
     @Test fun backDuringSuccessDelayDoesNotLoseLogin()=runTest {
         // Deep review round 2 (P1-1): the 600 ms pause after a successful OTP used to

@@ -43,7 +43,7 @@ class AvaViewModel(
     private val progressClock: () -> Long = System::currentTimeMillis,
     private val contentRepository: ContentRepository = LocalContentRepository()
 ) : ViewModel() {
-    private val mutable=MutableStateFlow(AvaState(phone=saved["phone"]?:"",consent=saved["consent"]?:false))
+    private val mutable=MutableStateFlow(AvaState(consent=saved["consent"]?:false))
     val state=mutable.asStateFlow()
     private var request: Job?=null
     private var ticker: Job?=null
@@ -54,6 +54,8 @@ class AvaViewModel(
     private var pending=0
     private val writes=Channel<Learner>(Channel.UNLIMITED)
     init {
+        // Old builds put the number in system-restorable state. Drop it on upgrade.
+        saved.remove<String>("phone")
         loadContent()
         viewModelScope.launch {
             // Single writer preserves user intent order. Each snapshot includes all preceding UI edits,
@@ -125,6 +127,7 @@ class AvaViewModel(
         request?.cancel();ticker?.cancel()
         if(route==Route.Phone && !mutable.value.learner.onboarded) save { it.copy(onboarded=true) }
         mutable.update { it.copy(route=route,busy=false,code="",message=null,legal=null,confirmation=null,
+            phone=if((route==Route.Phone || route==Route.Otp) && !it.learner.signedIn) it.phone else "",
             profileName=if(route==Route.EditProfile)it.learner.name else it.profileName,
             profileAvatar=if(route==Route.EditProfile)it.learner.avatar else it.profileAvatar) }
         if(route==Route.Otp) startTicker()
@@ -148,7 +151,7 @@ class AvaViewModel(
         }
         return true
     }
-    fun phone(value: String) { val v=normalizePhone(value);saved["phone"]=v;mutable.update { it.copy(phone=v,message=null) } }
+    fun phone(value: String) { val v=normalizePhone(value);mutable.update { it.copy(phone=v,message=null) } }
     fun consent(value: Boolean) { saved["consent"]=value;mutable.update { it.copy(consent=value,message=null) } }
     fun validatePhone() { if(mutable.value.phone.isNotEmpty() && !validPhone(mutable.value.phone)) mutable.update { it.copy(message="phone_error_invalid") } }
     fun legal(value: Boolean?) { mutable.update { it.copy(legal=value) } }

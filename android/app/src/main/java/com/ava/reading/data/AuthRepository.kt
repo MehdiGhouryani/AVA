@@ -30,7 +30,7 @@ class MockAuthRepository(private val clock: () -> Long = { System.nanoTime()/1_0
         if(clock() < lockUntil) return AuthResult.Locked
         val sent = sentAt ?: return AuthResult.Expired
         if(this.phone != phone || clock()-sent >= 300_000) return AuthResult.Expired
-        if(code=="123456") { wrong=0; return AuthResult.Success }
+        if(code=="123456") { reset(); return AuthResult.Success }
         wrong++
         if(wrong>=5) { lockUntil=clock()+120_000;wrong=0;return AuthResult.Locked }
         return AuthResult.Wrong
