@@ -2188,3 +2188,10 @@
 - تصمیم طراحی: برگشت نباید کودک را بی‌دلیل از تمرین جدا کند. [Android Compose Semantics](https://developer.android.com/develop/ui/compose/accessibility/semantics) مبنای کنترل نام قابل خواندن کنش‌هاست؛ [چارچوب یادگیری در اپ‌های آموزشی](https://doi.org/10.1177/1529100615569721) پشتوانهٔ کاهش حواس‌پرتی در مسیر هدف آموزشی است، نه شاهد اثربخشی آوا.
 - یک تست Compose فارسی RTL در عرض ۳۲۰dp و fontScale=1.3 هر دو مسیر را می‌سنجد. `harness.py validate/status/next`، بررسی sync، ممیزی مخزن و `git diff --check` اجرا شدند و موفق بودند.
 - `harness.py run-gates 062-learning-shell`: sync و audit موفق؛ Gradle Wrapper پیش از اجرا با `Network is unreachable` در دانلود Gradle 9.7.0 متوقف شد. Native tests و lint محلی اجرا نشدند؛ نتیجهٔ CI همین تغییر جداگانه بررسی می‌شود.
+
+
+## تکمیل پوستهٔ درس — ۲۰۲۶-۱۲-۱۳
+
+- `062-learning-shell` بر پایهٔ [CI 49029390918](https://github.com/MehdiGhouryani/AVA/actions/runs/49029390918) روی `3122494` بسته شد: sync، audit/Harness، Native (۱۶۱ تست، صفر شکست/خطا/skip)، lint، build وب و گیت CMS موفق.
+- آزمون‌های پوسته شامل فضای کوچک و متن بزرگ، ادامهٔ همان سؤال پس از لغو خروج، بازگشت صریح به باغ و مسیر معمول پاسخ/بازخورد هستند. این شواهد CI جای QA دستگاه/TalkBack یا مشاهدهٔ کودک نیستند.
+- `062-visual-choice-renderers` پس از باز شدن وابستگی آماده است؛ هیچ گیت انسانی تغییر نکرد.

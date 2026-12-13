@@ -407,3 +407,10 @@ Payload برای prototype از حالت ADR خارج و به سورس اجرا�
 - تست Native در ۳۲۰×۵۶۰dp و fontScale=1.3 عدم نمایش target پیش از شروع را تأیید می‌کند.
 - CI run `48979217568`: هر ۴ job موفق؛ ۱۵۸ Native tests، صفر failure/error/skip؛ lint، sync، audit/Harness، web و CMS موفق.
 - `062-learning-shell` اکنون نخستین task آماده بعدی است.
+
+
+## تکمیل پوستهٔ درس — ۲۰۲۶-۱۲-۱۳
+
+- `062-learning-shell` بر پایهٔ [CI 49029390918](https://github.com/MehdiGhouryani/AVA/actions/runs/49029390918) روی `3122494` بسته شد: sync، audit/Harness، Native (۱۶۱ تست، صفر شکست/خطا/skip)، lint، build وب و گیت CMS موفق.
+- آزمون‌های پوسته شامل فضای کوچک و متن بزرگ، ادامهٔ همان سؤال پس از لغو خروج، بازگشت صریح به باغ و مسیر معمول پاسخ/بازخورد هستند. این شواهد CI جای QA دستگاه/TalkBack یا مشاهدهٔ کودک نیستند.
+- `062-visual-choice-renderers` پس از باز شدن وابستگی آماده است؛ هیچ گیت انسانی تغییر نکرد.

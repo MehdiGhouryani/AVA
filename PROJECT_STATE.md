@@ -1,6 +1,6 @@
 # وضعیت جاری پروژه AVA
 
-**آخرین بازبینی:** ۲۰۲۶-۱۲-۱۲  
+**آخرین بازبینی:** ۲۰۲۶-۱۲-۱۳
 **مخزن:** `MehdiGhouryani/AVA` · شاخهٔ اصلی: `main`
 
 این فایل فقط snapshot عملیاتی کوتاه است. برای جزئیات و شواهد، اسناد canonical زیر را بخوانید؛ تاریخچهٔ آزمون‌ها در این فایل تکثیر نمی‌شود.
@@ -19,8 +19,8 @@
 - دامنهٔ محتوای توسعه: ۱ سطح، ۳ واحد، ۶ درس، ۱۷ فعالیت، ۲ قصه و ۹ صفحه؛ `approvedForRelease=false`.
 - تعداد تست‌های Native در سورس: **۱۶۱**.
 - رشته‌های Android تولیدی: **۲۹۵**.
-- آخرین CI سبز روی `main`: [run 48979217568](https://github.com/MehdiGhouryani/AVA/actions/runs/48979217568)، commit `e970a8758da26721caed810c3b75a23f37a495c4`، تاریخ **۲۰۲۶-۱۲-۱۲**.
-- آخرین اجرای Native روی main: **۱۵۸ تست واقعی، ۰ شکست، ۰ خطا، ۰ skip**؛ `testDebugUnitTest` و `lintDebug` هر دو در run 48979217568 موفق با AGP 9.3.1، Gradle 9.7.0، Kotlin داخلی AGP، Compose plugin 2.4.21، JDK 17، SDK Platform 35 و Build Tools 36.0.0.
+- آخرین CI سبز روی `main`: [run 49029390918](https://github.com/MehdiGhouryani/AVA/actions/runs/49029390918)، commit `31224942604b7f406fd063b7b7de5bad1c47ba3c`، تاریخ **۲۰۲۶-۱۲-۱۲**.
+- آخرین اجرای Native روی main: **۱۶۱ تست واقعی، ۰ شکست، ۰ خطا، ۰ skip**؛ `testDebugUnitTest` و `lintDebug` هر دو در run 49029390918 موفق با AGP 9.3.1، Gradle 9.7.0، Kotlin داخلی AGP، Compose plugin 2.4.21، JDK 17، SDK Platform 35 و Build Tools 36.0.0.
 - Sync منابع، audit/Harness، build وب و CMS typecheck/tests/build در همان run موفق‌اند.
 - همان اجرا: audit مخزن، Sync منابع، build وب و CMS typecheck/test/build همگی موفق؛ هیچ APK/AAB ساخته نشد.
 - Prototype وب: TypeScript 7.0.2، Vite 8 و `@vitejs/plugin-react` 6. CMS: Payload 3.92.1، Next 16.4.6، React 19.3.1، GraphQL 16.15.0، TypeScript 7.0.2، Vitest 5.1.2، `cross-env` 10.1.0 و pnpm 11.25.0.
@@ -141,10 +141,9 @@ python3 scripts/harness.py next
 - task بعدی `062-learning-shell` اکنون `ready` است؛ QA دستگاه/TalkBack و child review همچنان human gates هستند.
 
 
-## وضعیت task 062-learning-shell — ۲۰۲۶-۱۲-۱۲
+## تکمیل task 062-learning-shell — ۲۰۲۶-۱۲-۱۳
 
-- Task در حال اجرا روی `main`؛ دو regression test جدید اضافه شده‌اند، بنابراین سورس اکنون ۱۶۰ annotation تست Native دارد.
-- آخرین CI سبز قبل از این تغییرات، run `48979217568` با ۱۵۸ تست بود؛ نتیجهٔ ۱۶۰ تست جدید هنوز در انتظار CI است.
-- تغییرات: breakpoint عرضی Result؛ آزمون shell در ۳۲۰×۵۶۰dp و fontScale=1.5؛ آزمون لغو ExitLesson و حفظ task/session.
-
-- اصلاح UX خروج از درس: «ادامهٔ تمرین» اقدام اصلی و «بازگشت به باغ»/«مرور» اقدام فرعی است؛ یک تست UI برای هر دو مسیر اضافه شد.
+- دکمهٔ اصلیِ خروج از تمرین «ادامهٔ تمرین» است؛ بازگشت به باغ یا مرور کنش فرعی است.
+- آزمون‌ها حالت جمع‌وجور ۳۲۰×۵۶۰dp، فونت ۱٫۵، حفظ task/session پس از لغو و هر دو دکمهٔ خروج را پوشش می‌دهند.
+- [CI 49029390918](https://github.com/MehdiGhouryani/AVA/actions/runs/49029390918) روی `3122494`: هر چهار job موفق، ۱۶۱ تست Native بدون شکست/خطا/skip و lint موفق.
+- task بعدی `062-visual-choice-renderers` آماده است. هیچ محتوایی برای انتشار تأیید نشد؛ QA دستگاه و مشاهدهٔ کودک همچنان بازند.
