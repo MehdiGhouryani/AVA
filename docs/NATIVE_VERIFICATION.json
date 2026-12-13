@@ -5,7 +5,7 @@
   "delivery": "final source package; APK explicitly authorized but environment-blocked",
   "provenance": "Continued from AVA 0.6.0; prior progress and verification preserved under docs/history.",
   "latestCommand": "GitHub Actions: resource sync, repository audit, testDebugUnitTest, JUnit XML summary, lintDebug, web build and Payload typecheck/tests/build.",
-  "latestResult": "2026-12-13 — main CI run 49074564592 on a8183b7ef22cc8c6cb1156f97c0002f50c81769a: all four jobs passed; 162 Native JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug passed. No APK/AAB or device/child QA.",
+  "latestResult": "2026-12-13 — main CI run 49079732091 on da43cf802d751b1da17610a0ee184762bb7cf67b: all four jobs passed; 162 Native JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug passed. This run verified mock sign-in handling, not subsequent backup rule changes or device transfer.",
   "nativeTestCount": 162,
   "nativeTestsExecuted": true,
   "nativeTestSources": [
@@ -92,7 +92,7 @@
     "strictJson": "passed: 76 JSON files; duplicate object keys rejected by release validators",
     "python": "passed: compile validation",
     "uiContentBoundary": "passed static audit: zero direct Catalog reads in production screens",
-    "nativeUnitAndCompose": "passed 2026-11-07 on the owner's Windows machine (fresh --rerun-tasks gate, all 38 tasks re-executed, 13 XML files dated 2026-11-07): gradlew.bat testDebugUnitTest lintDebug --rerun-tasks -Pkotlin.compiler.execution.strategy=in-process --no-daemon -> 143 tests, 0 failures, 0 errors; lint BUILD SUCCESSFUL (JDK 17.0.20.1, Gradle 8.11.1, SDK D:/SDK); first real run was 2026-11-06 (140 tests, then 143 with the audio playback tests). R01 design-system increment 2026-11-11: same gate -> 154 tests (143 + 11 AvaComponentsTest), 0 failures, 0 errors; lint BUILD SUCCESSFUL + 2026-12-01 final CI run 46623685587 on main: AGP 9.3.1, Gradle 9.7.0, built-in Kotlin, Compose plugin 2.4.21, JDK 17, SDK Platform 35/Build Tools 36.0.0; 154 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug BUILD SUCCESSFUL. + 2026-12-01 PR #31 CI run 46644124125 on commit 69024b1102e2fca80281428433f187e94b4bcbb0: 155 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug BUILD SUCCESSFUL. + 2026-12-01 main CI run 46654375451 on commit f796658618d1e363443d0b89a3c8d8544a5f083e: 156 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug BUILD SUCCESSFUL. Main CI run 48978118187 on 2026-12-12: 158 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug BUILD SUCCESSFUL. Main CI run 48979217568 on 2026-12-12: 158 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug BUILD SUCCESSFUL. Main CI run 49029390918 on 2026-12-12: 161 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug passed. Main CI run 49074564592 on 2026-12-13: 162 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug passed.",
+    "nativeUnitAndCompose": "passed 2026-11-07 on the owner's Windows machine (fresh --rerun-tasks gate, all 38 tasks re-executed, 13 XML files dated 2026-11-07): gradlew.bat testDebugUnitTest lintDebug --rerun-tasks -Pkotlin.compiler.execution.strategy=in-process --no-daemon -> 143 tests, 0 failures, 0 errors; lint BUILD SUCCESSFUL (JDK 17.0.20.1, Gradle 8.11.1, SDK D:/SDK); first real run was 2026-11-06 (140 tests, then 143 with the audio playback tests). R01 design-system increment 2026-11-11: same gate -> 154 tests (143 + 11 AvaComponentsTest), 0 failures, 0 errors; lint BUILD SUCCESSFUL + 2026-12-01 final CI run 46623685587 on main: AGP 9.3.1, Gradle 9.7.0, built-in Kotlin, Compose plugin 2.4.21, JDK 17, SDK Platform 35/Build Tools 36.0.0; 154 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug BUILD SUCCESSFUL. + 2026-12-01 PR #31 CI run 46644124125 on commit 69024b1102e2fca80281428433f187e94b4bcbb0: 155 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug BUILD SUCCESSFUL. + 2026-12-01 main CI run 46654375451 on commit f796658618d1e363443d0b89a3c8d8544a5f083e: 156 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug BUILD SUCCESSFUL. Main CI run 48978118187 on 2026-12-12: 158 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug BUILD SUCCESSFUL. Main CI run 48979217568 on 2026-12-12: 158 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug BUILD SUCCESSFUL. Main CI run 49029390918 on 2026-12-12: 161 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug passed. Main CI run 49074564592 on 2026-12-13: 162 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug passed. Main CI run 49079732091 on 2026-12-13: 162 JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug passed.",
     "apkBuild": "not attempted: no APK/AAB requested (source-only increment); Gradle run is blocked in this sandbox by other_tcp Deny",
     "finalSourceHygiene": "passed: canonical paths documented; cache, node_modules, local SDK paths, secrets, keystores, APK/AAB and build outputs excluded from source ZIP",
     "manifestPermissions": "passed: no INTERNET or RECORD_AUDIO permission",
@@ -513,10 +513,40 @@
       "errors": 0,
       "skipped": 0,
       "apkBuilt": false
+    },
+    {
+      "date": "2026-12-13",
+      "workflow": "AVA repository quality",
+      "runId": 49079732091,
+      "commit": "da43cf802d751b1da17610a0ee184762bb7cf67b",
+      "runner": "ubuntu-latest",
+      "java": "Temurin 17.0.21",
+      "androidGradlePlugin": "9.3.1",
+      "gradle": "9.7.0",
+      "kotlinMode": "AGP built-in Kotlin",
+      "kotlinComposePlugin": "2.4.21",
+      "androidPlatform": "35",
+      "buildTools": "36.0.0",
+      "commands": [
+        "python3 scripts/sync-android-resources.py --check",
+        "python3 scripts/audit-project.py",
+        "./gradlew testDebugUnitTest --no-daemon --stacktrace",
+        "JUnit XML summary parser",
+        "./gradlew lintDebug --no-daemon --stacktrace",
+        "npm ci && npm run build",
+        "pnpm install --frozen-lockfile && pnpm typecheck && pnpm test && pnpm build"
+      ],
+      "result": "success",
+      "junitCountCaptured": true,
+      "testCount": 162,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "apkBuilt": false
     }
   ],
-  "latestMainCommit": "a8183b7ef22cc8c6cb1156f97c0002f50c81769a",
-  "latestCiRun": 49074564592,
+  "latestMainCommit": "da43cf802d751b1da17610a0ee184762bb7cf67b",
+  "latestCiRun": 49079732091,
   "latestPullRequestCiRun": 46644124125,
   "latestPullRequestCommit": "69024b1102e2fca80281428433f187e94b4bcbb0"
 }

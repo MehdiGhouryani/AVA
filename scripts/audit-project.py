@@ -8,6 +8,19 @@ assets=json.loads((root/'design/assets.manifest.json').read_text())['assets']
 schema=json.loads((root/'design/content.schema.json').read_text())
 assert schema['$id'].endswith('content-v3.json') and schema['properties']['schemaVersion']['const']==3
 ANDROID_NS='{http://schemas.android.com/apk/res/android}'
+app_dir=root/'android/app/src/main'
+application=ET.parse(app_dir/'AndroidManifest.xml').getroot().find('application')
+assert application is not None, 'Android application declaration missing'
+for attr,expected in {'allowBackup':'false','fullBackupContent':'false','dataExtractionRules':'@xml/data_extraction_rules'}.items():
+ assert application.get(ANDROID_NS+attr)==expected, f'Unexpected Android backup attribute: {attr}'
+extraction=ET.parse(app_dir/'res/xml/data_extraction_rules.xml').getroot()
+assert extraction.tag=='data-extraction-rules'
+for channel in ('cloud-backup','device-transfer'):
+ sections=extraction.findall(channel)
+ assert len(sections)==1, f'Expected exactly one {channel} block'
+ excludes={(elem.get('domain'),elem.get('path','').rstrip('/')) for elem in sections[0].findall('exclude')}
+ assert {('root','.'),('file','datastore')}.issubset(excludes), f'Private DataStore exclusion missing from {channel}'
+print('Android backup policy: private DataStore excluded from cloud backup and device transfer in source.')
 for a in assets:
  p=root/'public'/a['src'].lstrip('/')
  if p.suffix.lower()=='.xml':
