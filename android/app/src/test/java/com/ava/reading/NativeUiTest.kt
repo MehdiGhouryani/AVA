@@ -460,6 +460,31 @@ class NativeUiTest {
         ui.onNodeWithText("یک قدم تازه برداشتی!").assertExists()
     }
 
+    @Config(qualifiers="w320dp-h560dp-mdpi")
+    @Test fun dotFamilyOffersLargeChoicesAndSupportsRetryWithoutSound() {
+        var state by mutableStateOf(AvaState(route=Route.Lesson,selectedLesson="dots_02",learner=Learner(narration=false)))
+        render({state},AvaActions(
+            choose={state=state.copy(exercise=ExerciseReducer.choose(state.exercise,it,state.tasks))},
+            check={state=state.copy(exercise=ExerciseReducer.check(state.exercise,state.tasks))}
+        ),width=320,height=560,font=1.5f)
+        val radio=SemanticsMatcher.expectValue(SemanticsProperties.Role,Role.RadioButton)
+        ui.onAllNodes(radio).assertCountEquals(3)
+        ui.onNodeWithText("بررسی کن").assertIsNotEnabled()
+        ui.onNodeWithText("شنیدن").assertIsNotEnabled()
+        for(value in listOf("ب","ت")) {
+            ui.onNode(hasText(value) and radio).performScrollTo().assertHeightIsAtLeast(64.dp)
+                .assertWidthIsAtLeast(64.dp).performClick().assertIsSelected()
+            ui.onNodeWithText("بررسی کن").assertIsDisplayed().performClick()
+            ui.onNodeWithText("اشکالی ندارد؛ دوباره به نمونه نگاه کن.").assertIsDisplayed()
+        }
+        ui.onNodeWithText("رد کردن این قدم").assertIsDisplayed()
+        ui.onNode(hasText("پ") and radio).performScrollTo().performClick().assertIsSelected()
+        ui.onNodeWithText("بررسی کن").performClick()
+        ui.onNodeWithText("پیدایش کردی!").assertIsDisplayed()
+        ui.onNodeWithText("رد کردن این قدم").assertDoesNotExist()
+        ui.onNodeWithText("ادامه").assertIsDisplayed()
+    }
+
     @Test fun newActivityKindsReuseStableChoiceAndTokenRenderers() {
         fun content(task: Task): ContentSnapshot {
             val first=Catalog.levels.first();val firstUnit=first.units.first();val lesson=firstUnit.lessons.first().copy(tasks=listOf(task))

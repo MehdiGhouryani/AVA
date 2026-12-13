@@ -17,7 +17,7 @@
 
 - نسخهٔ Native: **۰٫۶٫۱** · versionCode **۱۶** · minSdk **۲۶** · targetSdk **۳۵**.
 - دامنهٔ محتوای توسعه: ۱ سطح، ۳ واحد، ۶ درس، ۱۷ فعالیت، ۲ قصه و ۹ صفحه؛ `approvedForRelease=false`.
-- تعداد تست‌های Native در سورس: **۱۶۱**.
+- تعداد تست‌های Native در سورس: **۱۶۲**.
 - رشته‌های Android تولیدی: **۲۹۵**.
 - آخرین CI سبز روی `main`: [run 49029390918](https://github.com/MehdiGhouryani/AVA/actions/runs/49029390918)، commit `31224942604b7f406fd063b7b7de5bad1c47ba3c`، تاریخ **۲۰۲۶-۱۲-۱۲**.
 - آخرین اجرای Native روی main: **۱۶۱ تست واقعی، ۰ شکست، ۰ خطا، ۰ skip**؛ `testDebugUnitTest` و `lintDebug` هر دو در run 49029390918 موفق با AGP 9.3.1، Gradle 9.7.0، Kotlin داخلی AGP، Compose plugin 2.4.21، JDK 17، SDK Platform 35 و Build Tools 36.0.0.
@@ -147,3 +147,7 @@ python3 scripts/harness.py next
 - آزمون‌ها حالت جمع‌وجور ۳۲۰×۵۶۰dp، فونت ۱٫۵، حفظ task/session پس از لغو و هر دو دکمهٔ خروج را پوشش می‌دهند.
 - [CI 49029390918](https://github.com/MehdiGhouryani/AVA/actions/runs/49029390918) روی `3122494`: هر چهار job موفق، ۱۶۱ تست Native بدون شکست/خطا/skip و lint موفق.
 - task بعدی `062-visual-choice-renderers` آماده است. هیچ محتوایی برای انتشار تأیید نشد؛ QA دستگاه و مشاهدهٔ کودک همچنان بازند.
+
+### بازی دیداری نشانه‌ها / نقطه‌ها (در حال اجرا)
+
+- نمونه و گزینه‌های نقطه‌ها با نویسهٔ واقعی و اندازهٔ یکسان نمایش داده می‌شوند. آزمون RTL در ۳۲۰dp با فونت ۱٫۵ به سورس اضافه شد؛ منتظر CI همین کامیت.

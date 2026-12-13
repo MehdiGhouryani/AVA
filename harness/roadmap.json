@@ -911,7 +911,7 @@
           "id": "062-visual-choice-renderers",
           "titleFa": "بهبود rendererهای انتخاب دیداری Recognize و DotFamily",
           "priority": "P0",
-          "status": "ready",
+          "status": "in_progress",
           "automationAllowed": true,
           "dependsOn": [
             "062-learning-shell"

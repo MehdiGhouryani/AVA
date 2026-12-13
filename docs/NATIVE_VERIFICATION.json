@@ -6,7 +6,7 @@
   "provenance": "Continued from AVA 0.6.0; prior progress and verification preserved under docs/history.",
   "latestCommand": "GitHub Actions: resource sync, repository audit, testDebugUnitTest, JUnit XML summary, lintDebug, web build and Payload typecheck/tests/build.",
   "latestResult": "2026-12-12 — main CI run 49029390918 on commit 31224942604b7f406fd063b7b7de5bad1c47ba3c: all four jobs passed; 161 Native JUnit tests, 0 failures, 0 errors, 0 skipped; lintDebug passed. No APK/AAB or device/child QA.",
-  "nativeTestCount": 161,
+  "nativeTestCount": 162,
   "nativeTestsExecuted": true,
   "nativeTestSources": [
     {
@@ -41,7 +41,7 @@
     },
     {
       "name": "NativeUiTest",
-      "tests": 45,
+      "tests": 46,
       "execution": "passed 2026-12-12 in main CI run 48979217568 as part of 158 JUnit tests, 0 failures, 0 errors and 0 skipped; includes the compact 320dp LessonDetails regression verifying task targets stay hidden before start."
     },
     {

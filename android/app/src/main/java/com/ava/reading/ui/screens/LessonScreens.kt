@@ -34,6 +34,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ava.reading.content.*
@@ -108,15 +109,23 @@ private fun kindKey(kind: TaskKind)=when(ActivityRegistry[kind].family) {
 }
 
 @Composable private fun RecognizeTask(task: Task,e: Exercise,narration: Boolean,compact: Boolean,a: AvaActions) {
+    val comparesDots=task.kind==TaskKind.DotFamily
+    // Keep sample and choices at the same scale: the dots, not typography or colour, are the clue.
+    val comparisonSize=if(comparesDots) 48.sp else TextUnit.Unspecified
     Title(txt(if(task.target.length>1)"word_choose" else "choose"))
-    TargetCard(task.target,task.audioRef,narration,compact,a)
-    ChoiceGroup(task,e,compact,a)
+    TargetCard(task.target,task.audioRef,narration,compact,a,glyphSize=comparisonSize)
+    val choiceSize=if(task.kind==TaskKind.Recognize && task.target.length==1) 40.sp else comparisonSize
+    ChoiceGroup(task,e,compact,a,glyphSize=choiceSize)
 }
 
-@Composable private fun TargetCard(target: String,audioRef: AudioRef?,narration: Boolean,compact: Boolean,a: AvaActions,showListen: Boolean=true) {
+@Composable private fun TargetCard(
+    target: String,audioRef: AudioRef?,narration: Boolean,compact: Boolean,a: AvaActions,
+    showListen: Boolean=true,glyphSize: TextUnit=TextUnit.Unspecified
+) {
+    val size=if(glyphSize!=TextUnit.Unspecified) glyphSize else if(target.length>1) 48.sp else 76.sp
     SoftCard(Modifier.fillMaxWidth(),padding=if(compact)12.dp else 20.dp,gap=4.dp) {
         Text(txt("target"),Modifier.align(Alignment.CenterHorizontally),style=MaterialTheme.typography.bodySmall)
-        Text(target,Modifier.align(Alignment.CenterHorizontally),fontSize=if(target.length>1)48.sp else 76.sp,color=AvaColors.deep,textAlign=TextAlign.Center)
+        Text(target,Modifier.align(Alignment.CenterHorizontally),fontSize=size,color=AvaColors.deep,textAlign=TextAlign.Center)
         if(showListen) TextButton({a.listen(AudioRequest(audioRef,target,AudioPurpose.Prompt))},Modifier.align(Alignment.CenterHorizontally).heightIn(min=64.dp),enabled=narration) {
             Icon(Icons.AutoMirrored.Outlined.VolumeUp,null);Spacer(Modifier.width(8.dp));Text(txt("listen"))
         }
@@ -248,24 +257,34 @@ private fun kindKey(kind: TaskKind)=when(ActivityRegistry[kind].family) {
     }
 }
 
-@Composable private fun ChoiceGroup(task: Task,e: Exercise,compact: Boolean,a: AvaActions) {
+@Composable private fun ChoiceGroup(
+    task: Task,e: Exercise,compact: Boolean,a: AvaActions,glyphSize: TextUnit=TextUnit.Unspecified
+) {
     val horizontal=!compact && task.choices.all {it.length==1}
+    val enabled=!(e.checked&&e.correct)
     if(horizontal) {
         Row(Modifier.fillMaxWidth().selectableGroup(),horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-            task.choices.forEach {value->LessonChoice(value,value==e.selected,!(e.checked&&e.correct),{a.choose(value)},Modifier.weight(1f))}
+            task.choices.forEach { value ->
+                LessonChoice(value,value==e.selected,enabled,{a.choose(value)},Modifier.weight(1f),glyphSize)
+            }
         }
     } else {
         Column(Modifier.fillMaxWidth().selectableGroup(),verticalArrangement=Arrangement.spacedBy(12.dp)) {
-            task.choices.forEach {value->LessonChoice(value,value==e.selected,!(e.checked&&e.correct),{a.choose(value)},Modifier.fillMaxWidth())}
+            task.choices.forEach { value ->
+                LessonChoice(value,value==e.selected,enabled,{a.choose(value)},Modifier.fillMaxWidth(),glyphSize)
+            }
         }
     }
 }
 
-@Composable private fun LessonChoice(value: String,selected: Boolean,enabled: Boolean,action: ()->Unit,modifier: Modifier) {
-    Surface(modifier.selectable(selected=selected,enabled=enabled,role=Role.RadioButton,onClick=action),shape=RoundedCornerShape(22.dp),color=if(selected)AvaColors.line else AvaColors.surface,
+@Composable private fun LessonChoice(
+    value: String,selected: Boolean,enabled: Boolean,action: ()->Unit,modifier: Modifier,glyphSize: TextUnit
+) {
+    val size=if(glyphSize!=TextUnit.Unspecified) glyphSize else if(value.length>1) 28.sp else 34.sp
+    Surface(modifier.heightIn(min=64.dp).selectable(selected=selected,enabled=enabled,role=Role.RadioButton,onClick=action),shape=RoundedCornerShape(22.dp),color=if(selected)AvaColors.line else AvaColors.surface,
         border=BorderStroke(if(selected)2.dp else 1.dp,if(selected)AvaColors.green else AvaColors.line)) {
         Box(contentAlignment=Alignment.Center) {
-            Text(value,Modifier.padding(horizontal=16.dp,vertical=12.dp).heightIn(min=40.dp),fontSize=if(value.length>1)28.sp else 34.sp,color=AvaColors.deep,textAlign=TextAlign.Center)
+            Text(value,Modifier.padding(horizontal=16.dp,vertical=12.dp).heightIn(min=40.dp),fontSize=size,color=AvaColors.deep,textAlign=TextAlign.Center)
             if(selected)Icon(Icons.Outlined.RadioButtonChecked,null,tint=AvaColors.green,modifier=Modifier.align(Alignment.TopEnd).padding(6.dp).size(16.dp))
         }
     }
