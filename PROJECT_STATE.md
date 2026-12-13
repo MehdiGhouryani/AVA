@@ -19,8 +19,8 @@
 - دامنهٔ محتوای توسعه: ۱ سطح، ۳ واحد، ۶ درس، ۱۷ فعالیت، ۲ قصه و ۹ صفحه؛ `approvedForRelease=false`.
 - تعداد تست‌های Native در سورس: **۱۶۲**.
 - رشته‌های Android تولیدی: **۲۹۵**.
-- آخرین CI سبز روی `main`: [run 49029390918](https://github.com/MehdiGhouryani/AVA/actions/runs/49029390918)، commit `31224942604b7f406fd063b7b7de5bad1c47ba3c`، تاریخ **۲۰۲۶-۱۲-۱۲**.
-- آخرین اجرای Native روی main: **۱۶۱ تست واقعی، ۰ شکست، ۰ خطا، ۰ skip**؛ `testDebugUnitTest` و `lintDebug` هر دو در run 49029390918 موفق با AGP 9.3.1، Gradle 9.7.0، Kotlin داخلی AGP، Compose plugin 2.4.21، JDK 17، SDK Platform 35 و Build Tools 36.0.0.
+- آخرین CI سبز روی `main`: [run 49074564592](https://github.com/MehdiGhouryani/AVA/actions/runs/49074564592)، commit `a8183b7ef22cc8c6cb1156f97c0002f50c81769a`، تاریخ **۲۰۲۶-۱۲-۱۳**.
+- آخرین اجرای Native روی main: **۱۶۲ تست واقعی، ۰ شکست، ۰ خطا، ۰ skip**؛ `testDebugUnitTest` و `lintDebug` هر دو در run 49074564592 موفق با AGP 9.3.1، Gradle 9.7.0، Kotlin داخلی AGP، Compose plugin 2.4.21، JDK 17، SDK Platform 35 و Build Tools 36.0.0.
 - Sync منابع، audit/Harness، build وب و CMS typecheck/tests/build در همان run موفق‌اند.
 - همان اجرا: audit مخزن، Sync منابع، build وب و CMS typecheck/test/build همگی موفق؛ هیچ APK/AAB ساخته نشد.
 - Prototype وب: TypeScript 7.0.2، Vite 8 و `@vitejs/plugin-react` 6. CMS: Payload 3.92.1، Next 16.4.6، React 19.3.1، GraphQL 16.15.0، TypeScript 7.0.2، Vitest 5.1.2، `cross-env` 10.1.0 و pnpm 11.25.0.
@@ -148,6 +148,8 @@ python3 scripts/harness.py next
 - [CI 49029390918](https://github.com/MehdiGhouryani/AVA/actions/runs/49029390918) روی `3122494`: هر چهار job موفق، ۱۶۱ تست Native بدون شکست/خطا/skip و lint موفق.
 - task بعدی `062-visual-choice-renderers` آماده است. هیچ محتوایی برای انتشار تأیید نشد؛ QA دستگاه و مشاهدهٔ کودک همچنان بازند.
 
-### بازی دیداری نشانه‌ها / نقطه‌ها (در حال اجرا)
+### تکمیل بازی دیداری نشانه‌ها / نقطه‌ها — ۲۰۲۶-۱۲-۱۳
 
-- نمونه و گزینه‌های نقطه‌ها با نویسهٔ واقعی و اندازهٔ یکسان نمایش داده می‌شوند. آزمون RTL در ۳۲۰dp با فونت ۱٫۵ به سورس اضافه شد؛ منتظر CI همین کامیت.
+- `062-visual-choice-renderers` تکمیل شد. نویسه‌ها با خودِ شکل و نقطه‌هایشان مقایسه می‌شوند: نمونه و گزینهٔ DotFamily هم‌اندازه‌اند، انتخاب‌ها فضای لمس ۶۴dp دارند و در صفحهٔ کوچک عمودی می‌شوند.
+- [CI 49074564592](https://github.com/MehdiGhouryani/AVA/actions/runs/49074564592) روی `a8183b7`: هر چهار job موفق؛ ۱۶۲ تست Native (صفر شکست/خطا/skip) و lint پاس شدند.
+- بخش شنیداری و ساخت واژه منتظر بازبینی آموزشی‌اند. فقط کار مستقل حریم خصوصی می‌تواند بدون تغییر ورود آزمایشی جلو برود. QA دستگاه، صدا و تأیید انتشار همچنان بازند.
