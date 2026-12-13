@@ -1873,7 +1873,7 @@
           "id": "080-account-privacy-operations",
           "titleFa": "حساب واقعی، حریم خصوصی و عملیات",
           "priority": "P1",
-          "status": "in_progress",
+          "status": "blocked",
           "automationAllowed": true,
           "dependsOn": [
             "061-native-toolchain"
